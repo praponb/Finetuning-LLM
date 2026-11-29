@@ -1,0 +1,75 @@
+start 2026-11-27 20:47:31
+gen error longpipe:ValueError: no partition / order column
+gen error longpipe:ValueError: nothing to look back
+7000 candidates -> long_v21/raw/cands.jsonl; generator errors {'longpipe:ValueError': 1230}
+gen error longpipe:ValueError: no partition / order column
+gen error longpipe:ValueError: nothing to look back
+180 candidates -> long_v21/raw/dev_cands.jsonl; generator errors {'longpipe:ValueError': 60}
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 20:47:36 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:47:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 20:47:36 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:47:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 20:47:36 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:47:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 20:47:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 20:47:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 20:47:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+status: {'rows': 22, 'null_col': 20, 'ok': 138}
+  longpipe         ok   138 /   180
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 20:48:52 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:48:52 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:48:52 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/27 20:48:52 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 20:48:52 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 20:48:52 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 20:48:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 20:48:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/27 20:48:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  500/7000 {'ok': 434, 'rows': 39, 'null_col': 27}
+  1000/7000 {'ok': 855, 'rows': 92, 'null_col': 53}
+  1500/7000 {'ok': 1293, 'rows': 124, 'null_col': 82, 'sql_error': 1}
+  2000/7000 {'ok': 1714, 'rows': 165, 'null_col': 119, 'sql_error': 2}
+  2500/7000 {'ok': 2143, 'rows': 202, 'null_col': 153, 'sql_error': 2}
+  3000/7000 {'ok': 2569, 'rows': 242, 'null_col': 187, 'sql_error': 2}
+  3500/7000 {'ok': 2990, 'rows': 288, 'null_col': 220, 'sql_error': 2}
+  4000/7000 {'ok': 3420, 'rows': 330, 'null_col': 248, 'sql_error': 2}
+  4500/7000 {'ok': 3858, 'rows': 366, 'null_col': 274, 'sql_error': 2}
+  5000/7000 {'ok': 4274, 'rows': 413, 'null_col': 311, 'sql_error': 2}
+  5500/7000 {'ok': 4682, 'rows': 465, 'null_col': 351, 'sql_error': 2}
+  6000/7000 {'ok': 5109, 'rows': 507, 'null_col': 382, 'sql_error': 2}
+  6500/7000 {'ok': 5527, 'rows': 553, 'null_col': 417, 'sql_error': 3}
+  7000/7000 {'ok': 5950, 'rows': 600, 'null_col': 447, 'sql_error': 3}
+status: {'ok': 5950, 'rows': 600, 'null_col': 447, 'sql_error': 3}
+  literals         ok  2632 /  2810
+  longpipe         ok  3318 /  4190
+end 2026-11-27 21:18:52

@@ -33,3 +33,8 @@ variants/apptest/*.log
 # q9g: the rank-96 adapters (~520 MB) are over GitHub's 100 MB limit (kept on the Mac mini; adapter_config.json tracked)
 adapters_q9g/adapters.safetensors
 adapters_q9g_init/adapters.safetensors
+# q9h: the rank-192 adapters (~1 GB) are over GitHub's 100 MB limit (kept on the Mac mini; adapter_config.json tracked);
+# the memory-test data is the 60 longest lines of data_q9h/train.jsonl
+adapters_q9h/adapters.safetensors
+adapters_q9h_init/adapters.safetensors
+q9h/memtest_data/

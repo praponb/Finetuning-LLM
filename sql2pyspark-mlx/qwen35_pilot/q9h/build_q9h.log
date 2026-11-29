@@ -1,0 +1,46 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 21:26:18 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/27 21:26:18 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/11/27 21:26:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+eval SQL strings: 2295; inside train: 0; valid/train overlap: 0
+{
+  "long_v21_longpipe": 3000,
+  "long_v21_literals": 1500,
+  "nested_v20_fresh": 1500,
+  "harness_v20_pilot_x3": 111,
+  "star_pool": 400,
+  "replay_q9e": 4500,
+  "replay_q9g": 1500,
+  "train": 12511,
+  "valid": 937,
+  "dev_long": 100,
+  "replay_fill_for_short": 0,
+  "dropped": {
+    "nested_dup_sql": 4030,
+    "replay_pool_in_valid": 0
+  },
+  "eval_sql_inside_train": 0,
+  "valid_train_overlap": 0,
+  "new_pair_tokens": {
+    "median": 1755,
+    "p95": 2816,
+    "max": 3749
+  },
+  "sampled_train_max_tokens": 3478,
+  "spot_check_long_v21": {
+    "ok": 200
+  },
+  "spot_check_replay": {
+    "checked": 200,
+    "ok": 200,
+    "stem_columns_renamed_for_check": 9,
+    "candidates": 2274
+  }
+}

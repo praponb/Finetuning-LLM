@@ -1,0 +1,1942 @@
+start 2026-11-27 21:53:34 +0700
+[train_resumable] segment 1: iterations 1..9600 (qwen35_pilot/lora_config_q9h.yaml)
+Loading configuration file qwen35_pilot/lora_config_q9h.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from ./qwen35_pilot/adapters_q9h_init/adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 9600
+Iter 1: Val loss 0.023, Val took 292.378s
+Iter 50: Train loss 0.022, Learning Rate 1.990e-06, It/sec 0.141, Tokens/sec 75.387, Trained Tokens 26810, Peak mem 17.107 GB
+Iter 100: Train loss 0.009, Learning Rate 3.160e-06, It/sec 0.117, Tokens/sec 71.446, Trained Tokens 57317, Peak mem 17.352 GB
+Iter 150: Train loss 0.006, Learning Rate 4.240e-06, It/sec 0.138, Tokens/sec 73.047, Trained Tokens 83845, Peak mem 17.352 GB
+Iter 200: Train loss 0.011, Learning Rate 5.410e-06, It/sec 0.135, Tokens/sec 72.267, Trained Tokens 110699, Peak mem 17.352 GB
+Iter 200: Saved adapter weights to qwen35_pilot/adapters_q9h/adapters.safetensors and qwen35_pilot/adapters_q9h/0000200_adapters.safetensors.
+Iter 250: Train loss 0.014, Learning Rate 6.490e-06, It/sec 0.134, Tokens/sec 69.430, Trained Tokens 136665, Peak mem 18.939 GB
+Iter 300: Train loss 0.009, Learning Rate 7.660e-06, It/sec 0.136, Tokens/sec 69.334, Trained Tokens 162246, Peak mem 19.255 GB
+Iter 350: Train loss 0.008, Learning Rate 8.740e-06, It/sec 0.121, Tokens/sec 69.336, Trained Tokens 190784, Peak mem 19.255 GB
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 200/9600 iterations saved
+[train_resumable] segment 2: iterations 201..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg2.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg2.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0000200_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 9400
+Iter 1: Val loss 0.008, Val took 128.439s
+Iter 50: Train loss 0.011, Learning Rate 6.490e-06, It/sec 0.140, Tokens/sec 72.025, Trained Tokens 25722, Peak mem 19.541 GB
+Iter 100: Train loss 0.008, Learning Rate 7.660e-06, It/sec 0.123, Tokens/sec 72.360, Trained Tokens 55220, Peak mem 19.541 GB
+Iter 150: Train loss 0.026, Learning Rate 8.740e-06, It/sec 0.121, Tokens/sec 69.430, Trained Tokens 83846, Peak mem 19.541 GB
+Iter 200: Train loss 0.015, Learning Rate 9.910e-06, It/sec 0.158, Tokens/sec 72.334, Trained Tokens 106758, Peak mem 19.541 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg2/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg2/0000200_adapters.safetensors.
+Iter 250: Train loss 0.018, Learning Rate 1.000e-05, It/sec 0.129, Tokens/sec 70.388, Trained Tokens 134040, Peak mem 19.541 GB
+Iter 300: Train loss 0.025, Learning Rate 9.998e-06, It/sec 0.128, Tokens/sec 67.684, Trained Tokens 160506, Peak mem 19.743 GB
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 400/9600 iterations saved
+[train_resumable] segment 3: iterations 401..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg3.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg3.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0000400_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 9200
+Iter 1: Val loss 0.016, Val took 119.495s
+Iter 50: Train loss 0.018, Learning Rate 9.999e-06, It/sec 0.133, Tokens/sec 72.693, Trained Tokens 27282, Peak mem 18.393 GB
+Iter 100: Train loss 0.026, Learning Rate 9.997e-06, It/sec 0.114, Tokens/sec 72.337, Trained Tokens 59016, Peak mem 18.393 GB
+Iter 150: Train loss 0.036, Learning Rate 9.994e-06, It/sec 0.137, Tokens/sec 73.856, Trained Tokens 85880, Peak mem 18.393 GB
+Iter 200: Train loss 0.020, Learning Rate 9.989e-06, It/sec 0.100, Tokens/sec 70.490, Trained Tokens 121191, Peak mem 21.945 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg3/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg3/0000200_adapters.safetensors.
+Iter 250: Train loss 0.016, Learning Rate 9.984e-06, It/sec 0.143, Tokens/sec 73.381, Trained Tokens 146878, Peak mem 21.945 GB
+Iter 300: Train loss 0.021, Learning Rate 9.976e-06, It/sec 0.135, Tokens/sec 72.444, Trained Tokens 173663, Peak mem 21.945 GB
+Iter 350: Train loss 0.018, Learning Rate 9.967e-06, It/sec 0.139, Tokens/sec 71.861, Trained Tokens 199474, Peak mem 21.945 GB
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 72, in chunk_gated_delta
+    attn = mx.where(tril, (qi @ ki.swapaxes(-1, -2)) * decay[:, :, i], 0.0)
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 600/9600 iterations saved
+[train_resumable] segment 4: iterations 601..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg4.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg4.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0000600_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 9000
+Iter 1: Val loss 0.021, Val took 133.586s
+Iter 50: Train loss 0.020, Learning Rate 9.988e-06, It/sec 0.143, Tokens/sec 75.254, Trained Tokens 26366, Peak mem 16.526 GB
+Iter 100: Train loss 0.034, Learning Rate 9.986e-06, It/sec 0.116, Tokens/sec 72.488, Trained Tokens 57618, Peak mem 16.526 GB
+Iter 150: Train loss 0.022, Learning Rate 9.983e-06, It/sec 0.118, Tokens/sec 72.102, Trained Tokens 88082, Peak mem 16.663 GB
+Iter 200: Train loss 0.031, Learning Rate 9.978e-06, It/sec 0.132, Tokens/sec 73.028, Trained Tokens 115782, Peak mem 16.663 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg4/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg4/0000200_adapters.safetensors.
+Iter 250: Train loss 0.023, Learning Rate 9.972e-06, It/sec 0.139, Tokens/sec 72.843, Trained Tokens 142074, Peak mem 16.691 GB
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 258, in step
+    grad = tree_map(lambda x: x / grad_accum_steps, grad)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 52, in tree_map
+    return TreeType(*subtrees) if hasattr(tree, "_fields") else TreeType(subtrees)
+                                                                ~~~~~~~~^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 49, in <genexpr>
+    tree_map(fn, child, *(r[i] for r in rest), is_leaf=is_leaf)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 59, in tree_map
+    return fn(tree, *rest)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 258, in <lambda>
+    grad = tree_map(lambda x: x / grad_accum_steps, grad)
+                              ~~^~~~~~~~~~~~~~~~~~
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 800/9600 iterations saved
+[train_resumable] segment 5: iterations 801..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg5.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg5.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0000800_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 8800
+Iter 1: Val loss 0.021, Val took 154.176s
+Iter 50: Train loss 0.038, Learning Rate 9.955e-06, It/sec 0.139, Tokens/sec 71.346, Trained Tokens 25708, Peak mem 19.207 GB
+Iter 100: Train loss 0.041, Learning Rate 9.953e-06, It/sec 0.132, Tokens/sec 73.296, Trained Tokens 53529, Peak mem 19.207 GB
+Iter 150: Train loss 0.030, Learning Rate 9.950e-06, It/sec 0.096, Tokens/sec 70.045, Trained Tokens 90008, Peak mem 19.999 GB
+Iter 200: Train loss 0.022, Learning Rate 9.944e-06, It/sec 0.115, Tokens/sec 71.355, Trained Tokens 121093, Peak mem 19.999 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg5/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg5/0000200_adapters.safetensors.
+Iter 250: Train loss 0.019, Learning Rate 9.938e-06, It/sec 0.126, Tokens/sec 71.944, Trained Tokens 149755, Peak mem 19.999 GB
+Iter 300: Train loss 0.021, Learning Rate 9.929e-06, It/sec 0.111, Tokens/sec 72.224, Trained Tokens 182144, Peak mem 19.999 GB
+Iter 350: Train loss 0.028, Learning Rate 9.920e-06, It/sec 0.136, Tokens/sec 71.497, Trained Tokens 208482, Peak mem 19.999 GB
+Iter 400: Train loss 0.011, Learning Rate 9.909e-06, It/sec 0.135, Tokens/sec 74.657, Trained Tokens 236213, Peak mem 19.999 GB
+/opt/homebrew/Cellar/python@3.14/3.14.10/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-06_navfi'}
+  warnings.warn(
+[manual 2026-11-28 02:00:40 +0700] stopped at 1200/9600 (seg5 step 400 copied to 0001200): Metal resource-limit aborts every ~250-380 steps lost up to 180 steps each; restarting with --continue --segment-save-every 50 --segment-val-batches 25 --max-restarts 150
+start 2026-11-28 02:00:44 +0700
+[train_resumable] continuing from 0001200_adapters.safetensors
+[train_resumable] segment 6: iterations 1201..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg6.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg6.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0001200_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 8400
+Iter 1: Val loss 0.017, Val took 35.685s
+Iter 50: Train loss 0.030, Learning Rate 9.823e-06, It/sec 0.121, Tokens/sec 73.009, Trained Tokens 30163, Peak mem 18.054 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000050_adapters.safetensors.
+Iter 100: Train loss 0.038, Learning Rate 9.821e-06, It/sec 0.128, Tokens/sec 72.046, Trained Tokens 58219, Peak mem 20.581 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000100_adapters.safetensors.
+Iter 150: Train loss 0.027, Learning Rate 9.817e-06, It/sec 0.152, Tokens/sec 71.090, Trained Tokens 81678, Peak mem 20.581 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000150_adapters.safetensors.
+Iter 200: Train loss 0.029, Learning Rate 9.811e-06, It/sec 0.137, Tokens/sec 71.894, Trained Tokens 107892, Peak mem 20.581 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000200_adapters.safetensors.
+Iter 250: Train loss 0.025, Learning Rate 9.804e-06, It/sec 0.132, Tokens/sec 71.286, Trained Tokens 134945, Peak mem 20.581 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000250_adapters.safetensors.
+Iter 300: Train loss 0.022, Learning Rate 9.795e-06, It/sec 0.123, Tokens/sec 70.326, Trained Tokens 163437, Peak mem 20.581 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000300_adapters.safetensors.
+Iter 350: Train loss 0.012, Learning Rate 9.785e-06, It/sec 0.128, Tokens/sec 71.900, Trained Tokens 191630, Peak mem 20.581 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000350_adapters.safetensors.
+Iter 400: Train loss 0.030, Learning Rate 9.773e-06, It/sec 0.105, Tokens/sec 70.252, Trained Tokens 225029, Peak mem 20.581 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000400_adapters.safetensors.
+Iter 450: Train loss 0.029, Learning Rate 9.760e-06, It/sec 0.132, Tokens/sec 71.962, Trained Tokens 252268, Peak mem 20.581 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000450_adapters.safetensors.
+Iter 500: Train loss 0.019, Learning Rate 9.744e-06, It/sec 0.125, Tokens/sec 72.198, Trained Tokens 281103, Peak mem 20.581 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000500_adapters.safetensors.
+Iter 550: Train loss 0.015, Learning Rate 9.728e-06, It/sec 0.121, Tokens/sec 71.347, Trained Tokens 310644, Peak mem 20.921 GB
+Iter 550: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000550_adapters.safetensors.
+Iter 600: Train loss 0.014, Learning Rate 9.709e-06, It/sec 0.144, Tokens/sec 72.691, Trained Tokens 335931, Peak mem 20.921 GB
+Iter 600: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000600_adapters.safetensors.
+Iter 650: Train loss 0.012, Learning Rate 9.689e-06, It/sec 0.123, Tokens/sec 70.843, Trained Tokens 364682, Peak mem 20.921 GB
+Iter 650: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000650_adapters.safetensors.
+Iter 700: Train loss 0.007, Learning Rate 9.667e-06, It/sec 0.116, Tokens/sec 72.810, Trained Tokens 395975, Peak mem 20.921 GB
+Iter 700: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000700_adapters.safetensors.
+Iter 750: Train loss 0.014, Learning Rate 9.645e-06, It/sec 0.140, Tokens/sec 71.013, Trained Tokens 421261, Peak mem 20.921 GB
+Iter 750: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000750_adapters.safetensors.
+Iter 800: Train loss 0.013, Learning Rate 9.619e-06, It/sec 0.147, Tokens/sec 71.673, Trained Tokens 445624, Peak mem 20.921 GB
+Iter 800: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg6/0000800_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 2000/9600 iterations saved
+[train_resumable] segment 7: iterations 2001..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg7.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg7.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0002000_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 7600
+Iter 1: Val loss 0.012, Val took 38.003s
+Iter 50: Train loss 0.018, Learning Rate 9.308e-06, It/sec 0.122, Tokens/sec 72.849, Trained Tokens 29825, Peak mem 17.586 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000050_adapters.safetensors.
+Iter 100: Train loss 0.026, Learning Rate 9.305e-06, It/sec 0.155, Tokens/sec 72.219, Trained Tokens 53155, Peak mem 19.408 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000100_adapters.safetensors.
+Iter 150: Train loss 0.019, Learning Rate 9.301e-06, It/sec 0.112, Tokens/sec 70.713, Trained Tokens 84675, Peak mem 19.408 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000150_adapters.safetensors.
+Iter 200: Train loss 0.023, Learning Rate 9.294e-06, It/sec 0.158, Tokens/sec 72.062, Trained Tokens 107443, Peak mem 19.408 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000200_adapters.safetensors.
+Iter 250: Train loss 0.012, Learning Rate 9.286e-06, It/sec 0.120, Tokens/sec 71.719, Trained Tokens 137336, Peak mem 19.408 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000250_adapters.safetensors.
+Iter 300: Train loss 0.014, Learning Rate 9.276e-06, It/sec 0.122, Tokens/sec 70.544, Trained Tokens 166290, Peak mem 19.408 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000300_adapters.safetensors.
+Iter 350: Train loss 0.027, Learning Rate 9.264e-06, It/sec 0.104, Tokens/sec 69.808, Trained Tokens 199943, Peak mem 21.912 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000350_adapters.safetensors.
+Iter 400: Train loss 0.018, Learning Rate 9.250e-06, It/sec 0.116, Tokens/sec 71.460, Trained Tokens 230825, Peak mem 21.912 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000400_adapters.safetensors.
+Iter 450: Train loss 0.012, Learning Rate 9.235e-06, It/sec 0.142, Tokens/sec 72.213, Trained Tokens 256320, Peak mem 21.912 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg7/0000450_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 2450/9600 iterations saved
+[train_resumable] segment 8: iterations 2451..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg8.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg8.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0002450_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 7150
+Iter 1: Val loss 0.014, Val took 35.811s
+Iter 50: Train loss 0.027, Learning Rate 8.884e-06, It/sec 0.139, Tokens/sec 75.535, Trained Tokens 27101, Peak mem 17.352 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000050_adapters.safetensors.
+Iter 100: Train loss 0.027, Learning Rate 8.881e-06, It/sec 0.153, Tokens/sec 75.093, Trained Tokens 51618, Peak mem 20.198 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000100_adapters.safetensors.
+Iter 150: Train loss 0.024, Learning Rate 8.877e-06, It/sec 0.111, Tokens/sec 70.037, Trained Tokens 83036, Peak mem 20.198 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000150_adapters.safetensors.
+Iter 200: Train loss 0.015, Learning Rate 8.869e-06, It/sec 0.131, Tokens/sec 71.739, Trained Tokens 110355, Peak mem 20.198 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000200_adapters.safetensors.
+Iter 250: Train loss 0.019, Learning Rate 8.861e-06, It/sec 0.118, Tokens/sec 70.336, Trained Tokens 140074, Peak mem 20.198 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000250_adapters.safetensors.
+Iter 300: Train loss 0.013, Learning Rate 8.850e-06, It/sec 0.105, Tokens/sec 69.364, Trained Tokens 173098, Peak mem 20.198 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000300_adapters.safetensors.
+Iter 350: Train loss 0.014, Learning Rate 8.837e-06, It/sec 0.128, Tokens/sec 71.792, Trained Tokens 201062, Peak mem 20.198 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000350_adapters.safetensors.
+Iter 400: Train loss 0.010, Learning Rate 8.822e-06, It/sec 0.129, Tokens/sec 72.081, Trained Tokens 229078, Peak mem 20.198 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg8/0000400_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 2850/9600 iterations saved
+[train_resumable] segment 9: iterations 2851..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg9.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg9.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0002850_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 6750
+Iter 1: Val loss 0.011, Val took 44.287s
+Iter 50: Train loss 0.016, Learning Rate 8.434e-06, It/sec 0.134, Tokens/sec 72.933, Trained Tokens 27191, Peak mem 18.675 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/0000050_adapters.safetensors.
+Iter 100: Train loss 0.023, Learning Rate 8.431e-06, It/sec 0.123, Tokens/sec 70.571, Trained Tokens 55935, Peak mem 19.094 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/0000100_adapters.safetensors.
+Iter 150: Train loss 0.022, Learning Rate 8.426e-06, It/sec 0.144, Tokens/sec 71.713, Trained Tokens 80866, Peak mem 19.094 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/0000150_adapters.safetensors.
+Iter 200: Train loss 0.024, Learning Rate 8.418e-06, It/sec 0.112, Tokens/sec 70.814, Trained Tokens 112480, Peak mem 19.999 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/0000200_adapters.safetensors.
+Iter 250: Train loss 0.013, Learning Rate 8.409e-06, It/sec 0.114, Tokens/sec 68.856, Trained Tokens 142741, Peak mem 19.999 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg9/0000250_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 34, in _unit_lower_inv
+    top = mx.concatenate([a_inv, mx.zeros_like(m[..., :h, h:])], axis=-1)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 3100/9600 iterations saved
+[train_resumable] segment 10: iterations 3101..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg10.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg10.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0003100_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 6500
+Iter 1: Val loss 0.014, Val took 33.097s
+Iter 50: Train loss 0.019, Learning Rate 8.119e-06, It/sec 0.151, Tokens/sec 74.363, Trained Tokens 24646, Peak mem 16.527 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/0000050_adapters.safetensors.
+Iter 100: Train loss 0.031, Learning Rate 8.116e-06, It/sec 0.105, Tokens/sec 68.054, Trained Tokens 57092, Peak mem 19.408 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/0000100_adapters.safetensors.
+Iter 150: Train loss 0.015, Learning Rate 8.111e-06, It/sec 0.126, Tokens/sec 70.656, Trained Tokens 85068, Peak mem 19.408 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/0000150_adapters.safetensors.
+Iter 200: Train loss 0.018, Learning Rate 8.103e-06, It/sec 0.110, Tokens/sec 69.968, Trained Tokens 116748, Peak mem 21.265 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/0000200_adapters.safetensors.
+Iter 250: Train loss 0.010, Learning Rate 8.094e-06, It/sec 0.140, Tokens/sec 70.508, Trained Tokens 141958, Peak mem 21.265 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg10/0000250_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 3350/9600 iterations saved
+[train_resumable] segment 11: iterations 3351..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg11.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg11.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0003350_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 6250
+Iter 1: Val loss 0.024, Val took 31.837s
+Iter 50: Train loss 0.036, Learning Rate 7.789e-06, It/sec 0.135, Tokens/sec 71.263, Trained Tokens 26321, Peak mem 17.455 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000050_adapters.safetensors.
+Iter 100: Train loss 0.024, Learning Rate 7.785e-06, It/sec 0.096, Tokens/sec 68.776, Trained Tokens 62112, Peak mem 19.433 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000100_adapters.safetensors.
+Iter 150: Train loss 0.021, Learning Rate 7.780e-06, It/sec 0.127, Tokens/sec 70.568, Trained Tokens 90003, Peak mem 19.433 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000150_adapters.safetensors.
+Iter 200: Train loss 0.014, Learning Rate 7.772e-06, It/sec 0.099, Tokens/sec 70.765, Trained Tokens 125794, Peak mem 19.433 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000200_adapters.safetensors.
+Iter 250: Train loss 0.018, Learning Rate 7.762e-06, It/sec 0.127, Tokens/sec 70.300, Trained Tokens 153521, Peak mem 19.433 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000250_adapters.safetensors.
+Iter 300: Train loss 0.017, Learning Rate 7.749e-06, It/sec 0.131, Tokens/sec 70.789, Trained Tokens 180475, Peak mem 19.433 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000300_adapters.safetensors.
+Iter 350: Train loss 0.016, Learning Rate 7.735e-06, It/sec 0.132, Tokens/sec 72.445, Trained Tokens 207877, Peak mem 19.433 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg11/0000350_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 259, in step
+    optimizer.update(model, grad)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/optimizers/optimizers.py", line 29, in update
+    model.update(self.apply_gradients(gradients, model))
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/optimizers/optimizers.py", line 109, in apply_gradients
+    return tree_map(self.apply_single, gradients, parameters, self.state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 52, in tree_map
+    return TreeType(*subtrees) if hasattr(tree, "_fields") else TreeType(subtrees)
+                                                                ~~~~~~~~^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 49, in <genexpr>
+    tree_map(fn, child, *(r[i] for r in rest), is_leaf=is_leaf)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 59, in tree_map
+    return fn(tree, *rest)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/optimizers/optimizers.py", line 597, in apply_single
+    gradient, parameter * (1 - lr * self.weight_decay), state
+                           ~~^~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 3700/9600 iterations saved
+[train_resumable] segment 12: iterations 3701..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg12.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg12.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0003700_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 5900
+Iter 1: Val loss 0.021, Val took 37.821s
+Iter 50: Train loss 0.019, Learning Rate 7.289e-06, It/sec 0.143, Tokens/sec 72.036, Trained Tokens 25203, Peak mem 18.794 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000050_adapters.safetensors.
+Iter 100: Train loss 0.020, Learning Rate 7.286e-06, It/sec 0.150, Tokens/sec 70.606, Trained Tokens 48749, Peak mem 18.794 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000100_adapters.safetensors.
+Iter 150: Train loss 0.022, Learning Rate 7.280e-06, It/sec 0.139, Tokens/sec 71.829, Trained Tokens 74649, Peak mem 18.794 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000150_adapters.safetensors.
+Iter 200: Train loss 0.018, Learning Rate 7.272e-06, It/sec 0.147, Tokens/sec 70.902, Trained Tokens 98839, Peak mem 18.794 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000200_adapters.safetensors.
+Iter 250: Train loss 0.025, Learning Rate 7.261e-06, It/sec 0.117, Tokens/sec 70.814, Trained Tokens 129141, Peak mem 18.794 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000250_adapters.safetensors.
+Iter 300: Train loss 0.008, Learning Rate 7.248e-06, It/sec 0.136, Tokens/sec 70.990, Trained Tokens 155327, Peak mem 18.794 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000300_adapters.safetensors.
+Iter 350: Train loss 0.010, Learning Rate 7.233e-06, It/sec 0.100, Tokens/sec 69.963, Trained Tokens 190192, Peak mem 20.581 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000350_adapters.safetensors.
+Iter 400: Train loss 0.014, Learning Rate 7.215e-06, It/sec 0.113, Tokens/sec 70.040, Trained Tokens 221261, Peak mem 20.701 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000400_adapters.safetensors.
+Iter 450: Train loss 0.009, Learning Rate 7.196e-06, It/sec 0.124, Tokens/sec 68.634, Trained Tokens 249007, Peak mem 20.701 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000450_adapters.safetensors.
+Iter 500: Train loss 0.020, Learning Rate 7.172e-06, It/sec 0.129, Tokens/sec 70.863, Trained Tokens 276475, Peak mem 21.250 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000500_adapters.safetensors.
+Iter 550: Train loss 0.016, Learning Rate 7.149e-06, It/sec 0.127, Tokens/sec 70.675, Trained Tokens 304211, Peak mem 21.250 GB
+Iter 550: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg12/0000550_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 29, in inner_fn
+    return fn(*args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/chunked_loss.py", line 23, in chunked_loss
+    h = lm.model(inputs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 273, in __call__
+    hidden_states = layer(hidden_states, mask=mask, cache=c)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 36, in checkpointed_fn
+    return mx.checkpoint(inner_fn)(model.trainable_parameters(), *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  [Previous line repeated 1 more time]
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 34, in _unit_lower_inv
+    top = mx.concatenate([a_inv, mx.zeros_like(m[..., :h, h:])], axis=-1)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 4250/9600 iterations saved
+[train_resumable] segment 13: iterations 4251..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg13.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg13.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0004250_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 5350
+Iter 1: Val loss 0.013, Val took 29.482s
+Iter 50: Train loss 0.015, Learning Rate 6.455e-06, It/sec 0.170, Tokens/sec 76.394, Trained Tokens 22450, Peak mem 16.046 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000050_adapters.safetensors.
+Iter 100: Train loss 0.014, Learning Rate 6.452e-06, It/sec 0.132, Tokens/sec 69.886, Trained Tokens 48876, Peak mem 18.938 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000100_adapters.safetensors.
+Iter 150: Train loss 0.010, Learning Rate 6.446e-06, It/sec 0.118, Tokens/sec 69.118, Trained Tokens 78184, Peak mem 21.038 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000150_adapters.safetensors.
+Iter 200: Train loss 0.036, Learning Rate 6.437e-06, It/sec 0.149, Tokens/sec 72.635, Trained Tokens 102480, Peak mem 21.038 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000200_adapters.safetensors.
+Iter 250: Train loss 0.029, Learning Rate 6.426e-06, It/sec 0.118, Tokens/sec 71.599, Trained Tokens 132914, Peak mem 21.038 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000250_adapters.safetensors.
+Iter 300: Train loss 0.016, Learning Rate 6.411e-06, It/sec 0.177, Tokens/sec 71.802, Trained Tokens 153200, Peak mem 21.038 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg13/0000300_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 34, in _unit_lower_inv
+    top = mx.concatenate([a_inv, mx.zeros_like(m[..., :h, h:])], axis=-1)
+                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 4550/9600 iterations saved
+[train_resumable] segment 14: iterations 4551..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg14.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg14.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0004550_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 5050
+Iter 1: Val loss 0.009, Val took 35.234s
+Iter 50: Train loss 0.014, Learning Rate 5.979e-06, It/sec 0.105, Tokens/sec 71.748, Trained Tokens 34140, Peak mem 16.801 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000050_adapters.safetensors.
+Iter 100: Train loss 0.021, Learning Rate 5.975e-06, It/sec 0.121, Tokens/sec 71.652, Trained Tokens 63826, Peak mem 18.802 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000100_adapters.safetensors.
+Iter 150: Train loss 0.014, Learning Rate 5.969e-06, It/sec 0.118, Tokens/sec 71.557, Trained Tokens 94142, Peak mem 20.049 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000150_adapters.safetensors.
+Iter 200: Train loss 0.011, Learning Rate 5.960e-06, It/sec 0.131, Tokens/sec 70.791, Trained Tokens 121239, Peak mem 20.049 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000200_adapters.safetensors.
+Iter 250: Train loss 0.010, Learning Rate 5.949e-06, It/sec 0.099, Tokens/sec 68.298, Trained Tokens 155753, Peak mem 20.049 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000250_adapters.safetensors.
+Iter 300: Train loss 0.019, Learning Rate 5.934e-06, It/sec 0.141, Tokens/sec 71.801, Trained Tokens 181188, Peak mem 20.049 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000300_adapters.safetensors.
+Iter 350: Train loss 0.023, Learning Rate 5.918e-06, It/sec 0.109, Tokens/sec 69.879, Trained Tokens 213336, Peak mem 21.098 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000350_adapters.safetensors.
+Iter 400: Train loss 0.008, Learning Rate 5.897e-06, It/sec 0.093, Tokens/sec 69.147, Trained Tokens 250576, Peak mem 21.098 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000400_adapters.safetensors.
+Iter 450: Train loss 0.007, Learning Rate 5.876e-06, It/sec 0.122, Tokens/sec 70.704, Trained Tokens 279501, Peak mem 21.098 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000450_adapters.safetensors.
+Iter 500: Train loss 0.014, Learning Rate 5.851e-06, It/sec 0.118, Tokens/sec 67.635, Trained Tokens 308231, Peak mem 21.098 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000500_adapters.safetensors.
+Iter 550: Train loss 0.009, Learning Rate 5.825e-06, It/sec 0.118, Tokens/sec 71.443, Trained Tokens 338581, Peak mem 21.098 GB
+Iter 550: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000550_adapters.safetensors.
+Iter 600: Train loss 0.009, Learning Rate 5.794e-06, It/sec 0.158, Tokens/sec 72.310, Trained Tokens 361434, Peak mem 21.098 GB
+Iter 600: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg14/0000600_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 5150/9600 iterations saved
+[train_resumable] segment 15: iterations 5151..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg15.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg15.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0005150_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 4450
+Iter 1: Val loss 0.007, Val took 38.866s
+Iter 50: Train loss 0.009, Learning Rate 5.009e-06, It/sec 0.137, Tokens/sec 72.237, Trained Tokens 26343, Peak mem 18.879 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000050_adapters.safetensors.
+Iter 100: Train loss 0.014, Learning Rate 5.005e-06, It/sec 0.128, Tokens/sec 72.358, Trained Tokens 54715, Peak mem 18.879 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000100_adapters.safetensors.
+Iter 150: Train loss 0.018, Learning Rate 4.998e-06, It/sec 0.132, Tokens/sec 71.377, Trained Tokens 81831, Peak mem 18.879 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000150_adapters.safetensors.
+Iter 200: Train loss 0.011, Learning Rate 4.988e-06, It/sec 0.145, Tokens/sec 72.068, Trained Tokens 106695, Peak mem 18.879 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000200_adapters.safetensors.
+Iter 250: Train loss 0.021, Learning Rate 4.977e-06, It/sec 0.139, Tokens/sec 71.602, Trained Tokens 132489, Peak mem 18.879 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000250_adapters.safetensors.
+Iter 300: Train loss 0.016, Learning Rate 4.961e-06, It/sec 0.142, Tokens/sec 73.143, Trained Tokens 158306, Peak mem 18.879 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000300_adapters.safetensors.
+Iter 350: Train loss 0.011, Learning Rate 4.944e-06, It/sec 0.131, Tokens/sec 71.823, Trained Tokens 185748, Peak mem 18.879 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000350_adapters.safetensors.
+Iter 400: Train loss 0.015, Learning Rate 4.922e-06, It/sec 0.120, Tokens/sec 72.022, Trained Tokens 215800, Peak mem 18.879 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000400_adapters.safetensors.
+Iter 450: Train loss 0.011, Learning Rate 4.900e-06, It/sec 0.118, Tokens/sec 71.784, Trained Tokens 246164, Peak mem 18.879 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000450_adapters.safetensors.
+Iter 500: Train loss 0.015, Learning Rate 4.873e-06, It/sec 0.117, Tokens/sec 71.055, Trained Tokens 276651, Peak mem 18.879 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000500_adapters.safetensors.
+Iter 550: Train loss 0.005, Learning Rate 4.846e-06, It/sec 0.129, Tokens/sec 71.884, Trained Tokens 304555, Peak mem 19.094 GB
+Iter 550: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000550_adapters.safetensors.
+Iter 600: Train loss 0.008, Learning Rate 4.813e-06, It/sec 0.146, Tokens/sec 71.728, Trained Tokens 329109, Peak mem 19.094 GB
+Iter 600: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000600_adapters.safetensors.
+Iter 650: Train loss 0.005, Learning Rate 4.781e-06, It/sec 0.123, Tokens/sec 70.436, Trained Tokens 357670, Peak mem 20.532 GB
+Iter 650: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000650_adapters.safetensors.
+Iter 700: Train loss 0.004, Learning Rate 4.743e-06, It/sec 0.111, Tokens/sec 71.116, Trained Tokens 389787, Peak mem 20.532 GB
+Iter 700: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000700_adapters.safetensors.
+Iter 750: Train loss 0.006, Learning Rate 4.706e-06, It/sec 0.129, Tokens/sec 72.408, Trained Tokens 417820, Peak mem 20.532 GB
+Iter 750: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000750_adapters.safetensors.
+Iter 800: Train loss 0.009, Learning Rate 4.663e-06, It/sec 0.100, Tokens/sec 70.451, Trained Tokens 452991, Peak mem 20.532 GB
+Iter 800: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000800_adapters.safetensors.
+Iter 850: Train loss 0.005, Learning Rate 4.621e-06, It/sec 0.129, Tokens/sec 71.412, Trained Tokens 480670, Peak mem 20.532 GB
+Iter 850: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg15/0000850_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 6000/9600 iterations saved
+[train_resumable] segment 16: iterations 6001..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg16.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg16.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0006000_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 3600
+Iter 1: Val loss 0.009, Val took 31.332s
+Iter 50: Train loss 0.007, Learning Rate 3.658e-06, It/sec 0.171, Tokens/sec 73.059, Trained Tokens 21316, Peak mem 17.899 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000050_adapters.safetensors.
+Iter 100: Train loss 0.009, Learning Rate 3.654e-06, It/sec 0.128, Tokens/sec 69.622, Trained Tokens 48478, Peak mem 20.197 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000100_adapters.safetensors.
+Iter 150: Train loss 0.007, Learning Rate 3.647e-06, It/sec 0.122, Tokens/sec 72.280, Trained Tokens 78001, Peak mem 20.197 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000150_adapters.safetensors.
+Iter 200: Train loss 0.006, Learning Rate 3.636e-06, It/sec 0.123, Tokens/sec 72.534, Trained Tokens 107604, Peak mem 20.197 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000200_adapters.safetensors.
+Iter 250: Train loss 0.010, Learning Rate 3.624e-06, It/sec 0.108, Tokens/sec 69.459, Trained Tokens 139732, Peak mem 20.197 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000250_adapters.safetensors.
+Iter 300: Train loss 0.005, Learning Rate 3.607e-06, It/sec 0.103, Tokens/sec 70.793, Trained Tokens 174082, Peak mem 20.197 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg16/0000300_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 6300/9600 iterations saved
+[train_resumable] segment 17: iterations 6301..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg17.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg17.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0006300_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 3300
+Iter 1: Val loss 0.006, Val took 38.153s
+Iter 50: Train loss 0.012, Learning Rate 3.209e-06, It/sec 0.126, Tokens/sec 73.093, Trained Tokens 28994, Peak mem 16.952 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/0000050_adapters.safetensors.
+Iter 100: Train loss 0.010, Learning Rate 3.204e-06, It/sec 0.109, Tokens/sec 69.970, Trained Tokens 61085, Peak mem 18.656 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/0000100_adapters.safetensors.
+Iter 150: Train loss 0.009, Learning Rate 3.197e-06, It/sec 0.128, Tokens/sec 70.215, Trained Tokens 88430, Peak mem 19.208 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/0000150_adapters.safetensors.
+Iter 200: Train loss 0.005, Learning Rate 3.186e-06, It/sec 0.139, Tokens/sec 71.083, Trained Tokens 114062, Peak mem 19.208 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/0000200_adapters.safetensors.
+Iter 250: Train loss 0.012, Learning Rate 3.174e-06, It/sec 0.110, Tokens/sec 68.382, Trained Tokens 145268, Peak mem 20.050 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg17/0000250_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 258, in step
+    grad = tree_map(lambda x: x / grad_accum_steps, grad)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 52, in tree_map
+    return TreeType(*subtrees) if hasattr(tree, "_fields") else TreeType(subtrees)
+                                                                ~~~~~~~~^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 49, in <genexpr>
+    tree_map(fn, child, *(r[i] for r in rest), is_leaf=is_leaf)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 55, in tree_map
+    k: tree_map(fn, child, *(r[k] for r in rest), is_leaf=is_leaf)
+       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/utils.py", line 59, in tree_map
+    return fn(tree, *rest)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 258, in <lambda>
+    grad = tree_map(lambda x: x / grad_accum_steps, grad)
+                              ~~^~~~~~~~~~~~~~~~~~
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 6550/9600 iterations saved
+[train_resumable] segment 18: iterations 6551..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg18.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg18.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0006550_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 3050
+Iter 1: Val loss 0.006, Val took 35.246s
+Iter 50: Train loss 0.003, Learning Rate 2.853e-06, It/sec 0.114, Tokens/sec 72.497, Trained Tokens 31695, Peak mem 18.237 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000050_adapters.safetensors.
+Iter 100: Train loss 0.010, Learning Rate 2.849e-06, It/sec 0.127, Tokens/sec 72.185, Trained Tokens 60206, Peak mem 19.276 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000100_adapters.safetensors.
+Iter 150: Train loss 0.012, Learning Rate 2.841e-06, It/sec 0.162, Tokens/sec 73.540, Trained Tokens 82889, Peak mem 19.276 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000150_adapters.safetensors.
+Iter 200: Train loss 0.009, Learning Rate 2.830e-06, It/sec 0.145, Tokens/sec 72.308, Trained Tokens 107766, Peak mem 19.276 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000200_adapters.safetensors.
+Iter 250: Train loss 0.005, Learning Rate 2.817e-06, It/sec 0.107, Tokens/sec 70.129, Trained Tokens 140450, Peak mem 20.052 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000250_adapters.safetensors.
+Iter 300: Train loss 0.003, Learning Rate 2.800e-06, It/sec 0.111, Tokens/sec 71.176, Trained Tokens 172511, Peak mem 20.702 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000300_adapters.safetensors.
+Iter 350: Train loss 0.004, Learning Rate 2.781e-06, It/sec 0.149, Tokens/sec 73.116, Trained Tokens 197124, Peak mem 20.702 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000350_adapters.safetensors.
+Iter 400: Train loss 0.008, Learning Rate 2.758e-06, It/sec 0.115, Tokens/sec 68.826, Trained Tokens 227105, Peak mem 20.702 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000400_adapters.safetensors.
+Iter 450: Train loss 0.009, Learning Rate 2.733e-06, It/sec 0.123, Tokens/sec 71.371, Trained Tokens 256025, Peak mem 20.702 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000450_adapters.safetensors.
+Iter 500: Train loss 0.005, Learning Rate 2.704e-06, It/sec 0.120, Tokens/sec 70.522, Trained Tokens 285469, Peak mem 20.702 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg18/0000500_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 29, in inner_fn
+    return fn(*args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/chunked_loss.py", line 23, in chunked_loss
+    h = lm.model(inputs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 273, in __call__
+    hidden_states = layer(hidden_states, mask=mask, cache=c)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 36, in checkpointed_fn
+    return mx.checkpoint(inner_fn)(model.trainable_parameters(), *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  [Previous line repeated 1 more time]
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 7050/9600 iterations saved
+[train_resumable] segment 19: iterations 7051..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg19.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg19.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0007050_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 2550
+Iter 1: Val loss 0.010, Val took 32.507s
+Iter 50: Train loss 0.006, Learning Rate 2.191e-06, It/sec 0.146, Tokens/sec 73.082, Trained Tokens 25048, Peak mem 17.280 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000050_adapters.safetensors.
+Iter 100: Train loss 0.006, Learning Rate 2.186e-06, It/sec 0.095, Tokens/sec 69.325, Trained Tokens 61470, Peak mem 21.384 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000100_adapters.safetensors.
+Iter 150: Train loss 0.005, Learning Rate 2.179e-06, It/sec 0.111, Tokens/sec 70.029, Trained Tokens 93042, Peak mem 21.384 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000150_adapters.safetensors.
+Iter 200: Train loss 0.005, Learning Rate 2.168e-06, It/sec 0.134, Tokens/sec 71.466, Trained Tokens 119779, Peak mem 21.384 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000200_adapters.safetensors.
+Iter 250: Train loss 0.011, Learning Rate 2.154e-06, It/sec 0.144, Tokens/sec 72.000, Trained Tokens 144849, Peak mem 21.384 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000250_adapters.safetensors.
+Iter 300: Train loss 0.006, Learning Rate 2.137e-06, It/sec 0.110, Tokens/sec 70.587, Trained Tokens 176860, Peak mem 21.384 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000300_adapters.safetensors.
+Iter 350: Train loss 0.015, Learning Rate 2.117e-06, It/sec 0.148, Tokens/sec 70.710, Trained Tokens 200797, Peak mem 21.384 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg19/0000350_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 7400/9600 iterations saved
+[train_resumable] segment 20: iterations 7401..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg20.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg20.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0007400_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 2200
+Iter 1: Val loss 0.005, Val took 32.223s
+Iter 50: Train loss 0.003, Learning Rate 1.777e-06, It/sec 0.108, Tokens/sec 71.028, Trained Tokens 32939, Peak mem 19.573 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000050_adapters.safetensors.
+Iter 100: Train loss 0.005, Learning Rate 1.773e-06, It/sec 0.126, Tokens/sec 70.465, Trained Tokens 60963, Peak mem 19.573 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000100_adapters.safetensors.
+Iter 150: Train loss 0.008, Learning Rate 1.765e-06, It/sec 0.161, Tokens/sec 71.477, Trained Tokens 83134, Peak mem 19.573 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000150_adapters.safetensors.
+Iter 200: Train loss 0.005, Learning Rate 1.754e-06, It/sec 0.142, Tokens/sec 71.675, Trained Tokens 108388, Peak mem 19.573 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000200_adapters.safetensors.
+Iter 250: Train loss 0.004, Learning Rate 1.740e-06, It/sec 0.112, Tokens/sec 69.819, Trained Tokens 139607, Peak mem 19.573 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000250_adapters.safetensors.
+Iter 300: Train loss 0.009, Learning Rate 1.722e-06, It/sec 0.116, Tokens/sec 69.258, Trained Tokens 169467, Peak mem 19.573 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000300_adapters.safetensors.
+Iter 350: Train loss 0.003, Learning Rate 1.703e-06, It/sec 0.151, Tokens/sec 71.611, Trained Tokens 193224, Peak mem 20.725 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000350_adapters.safetensors.
+Iter 400: Train loss 0.005, Learning Rate 1.679e-06, It/sec 0.140, Tokens/sec 71.786, Trained Tokens 218938, Peak mem 20.725 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg20/0000400_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 29, in inner_fn
+    return fn(*args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/chunked_loss.py", line 23, in chunked_loss
+    h = lm.model(inputs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 273, in __call__
+    hidden_states = layer(hidden_states, mask=mask, cache=c)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 36, in checkpointed_fn
+    return mx.checkpoint(inner_fn)(model.trainable_parameters(), *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 7800/9600 iterations saved
+[train_resumable] segment 21: iterations 7801..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg21.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg21.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0007800_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 1800
+Iter 1: Val loss 0.005, Val took 35.840s
+Iter 50: Train loss 0.004, Learning Rate 1.368e-06, It/sec 0.142, Tokens/sec 71.924, Trained Tokens 25398, Peak mem 17.586 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000050_adapters.safetensors.
+Iter 100: Train loss 0.005, Learning Rate 1.363e-06, It/sec 0.120, Tokens/sec 69.822, Trained Tokens 54574, Peak mem 18.147 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000100_adapters.safetensors.
+Iter 150: Train loss 0.002, Learning Rate 1.356e-06, It/sec 0.137, Tokens/sec 71.059, Trained Tokens 80549, Peak mem 18.656 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000150_adapters.safetensors.
+Iter 200: Train loss 0.006, Learning Rate 1.344e-06, It/sec 0.114, Tokens/sec 69.553, Trained Tokens 110961, Peak mem 18.656 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000200_adapters.safetensors.
+Iter 250: Train loss 0.008, Learning Rate 1.331e-06, It/sec 0.117, Tokens/sec 70.623, Trained Tokens 141241, Peak mem 18.975 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000250_adapters.safetensors.
+Iter 300: Train loss 0.011, Learning Rate 1.313e-06, It/sec 0.125, Tokens/sec 69.325, Trained Tokens 169050, Peak mem 19.715 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000300_adapters.safetensors.
+Iter 350: Train loss 0.006, Learning Rate 1.293e-06, It/sec 0.155, Tokens/sec 72.118, Trained Tokens 192249, Peak mem 20.050 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000350_adapters.safetensors.
+Iter 400: Train loss 0.010, Learning Rate 1.270e-06, It/sec 0.183, Tokens/sec 73.925, Trained Tokens 212447, Peak mem 20.050 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000400_adapters.safetensors.
+Iter 450: Train loss 0.005, Learning Rate 1.245e-06, It/sec 0.128, Tokens/sec 72.131, Trained Tokens 240546, Peak mem 21.038 GB
+Iter 450: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000450_adapters.safetensors.
+Iter 500: Train loss 0.004, Learning Rate 1.216e-06, It/sec 0.114, Tokens/sec 70.996, Trained Tokens 271718, Peak mem 21.038 GB
+Iter 500: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg21/0000500_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 146, in __call__
+    a = self.in_proj_a(inputs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/lora.py", line 97, in __call__
+    z = (self.dropout(x) @ self.lora_a) @ self.lora_b
+         ~~~~~~~~~~~~^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/layers/dropout.py", line 35, in __call__
+    return (mask * x) * (1 / self._p_1)
+           ~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 8300/9600 iterations saved
+[train_resumable] segment 22: iterations 8301..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg22.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg22.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0008300_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 1300
+Iter 1: Val loss 0.004, Val took 34.328s
+Iter 50: Train loss 0.002, Learning Rate 9.591e-07, It/sec 0.141, Tokens/sec 73.446, Trained Tokens 26121, Peak mem 17.586 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000050_adapters.safetensors.
+Iter 100: Train loss 0.004, Learning Rate 9.542e-07, It/sec 0.108, Tokens/sec 69.414, Trained Tokens 58236, Peak mem 18.773 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000100_adapters.safetensors.
+Iter 150: Train loss 0.004, Learning Rate 9.466e-07, It/sec 0.114, Tokens/sec 70.371, Trained Tokens 89179, Peak mem 20.247 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000150_adapters.safetensors.
+Iter 200: Train loss 0.003, Learning Rate 9.351e-07, It/sec 0.138, Tokens/sec 72.116, Trained Tokens 115232, Peak mem 20.247 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000200_adapters.safetensors.
+Iter 250: Train loss 0.004, Learning Rate 9.215e-07, It/sec 0.103, Tokens/sec 71.171, Trained Tokens 149678, Peak mem 21.912 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000250_adapters.safetensors.
+Iter 300: Train loss 0.003, Learning Rate 9.040e-07, It/sec 0.132, Tokens/sec 72.402, Trained Tokens 177073, Peak mem 21.912 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000300_adapters.safetensors.
+Iter 350: Train loss 0.006, Learning Rate 8.853e-07, It/sec 0.144, Tokens/sec 71.910, Trained Tokens 202068, Peak mem 21.912 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000350_adapters.safetensors.
+Iter 400: Train loss 0.002, Learning Rate 8.628e-07, It/sec 0.134, Tokens/sec 69.201, Trained Tokens 227876, Peak mem 21.912 GB
+Iter 400: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg22/0000400_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 8700/9600 iterations saved
+[train_resumable] segment 23: iterations 8701..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg23.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg23.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0008700_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 900
+Iter 1: Val loss 0.004, Val took 38.228s
+Iter 50: Train loss 0.005, Learning Rate 7.213e-07, It/sec 0.112, Tokens/sec 72.544, Trained Tokens 32347, Peak mem 17.617 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000050_adapters.safetensors.
+Iter 100: Train loss 0.004, Learning Rate 7.164e-07, It/sec 0.138, Tokens/sec 72.564, Trained Tokens 58557, Peak mem 20.049 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000100_adapters.safetensors.
+Iter 150: Train loss 0.003, Learning Rate 7.088e-07, It/sec 0.125, Tokens/sec 71.969, Trained Tokens 87272, Peak mem 20.049 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000150_adapters.safetensors.
+Iter 200: Train loss 0.002, Learning Rate 6.975e-07, It/sec 0.109, Tokens/sec 70.632, Trained Tokens 119698, Peak mem 20.049 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000200_adapters.safetensors.
+Iter 250: Train loss 0.003, Learning Rate 6.846e-07, It/sec 0.119, Tokens/sec 70.394, Trained Tokens 149323, Peak mem 20.049 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000250_adapters.safetensors.
+Iter 300: Train loss 0.006, Learning Rate 6.683e-07, It/sec 0.105, Tokens/sec 68.544, Trained Tokens 181917, Peak mem 20.920 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000300_adapters.safetensors.
+Iter 350: Train loss 0.002, Learning Rate 6.515e-07, It/sec 0.170, Tokens/sec 71.830, Trained Tokens 203005, Peak mem 20.920 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg23/0000350_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 145, in __call__
+    b = self.in_proj_b(inputs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/lora.py", line 97, in __call__
+    z = (self.dropout(x) @ self.lora_a) @ self.lora_b
+         ~~~~~~~~~~~~^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/layers/dropout.py", line 33, in __call__
+    mask = mx.random.bernoulli(self._p_1, x.shape)
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 9050/9600 iterations saved
+[train_resumable] segment 24: iterations 9051..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg24.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg24.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0009050_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 550
+Iter 1: Val loss 0.006, Val took 34.358s
+Iter 50: Train loss 0.004, Learning Rate 5.828e-07, It/sec 0.107, Tokens/sec 70.479, Trained Tokens 33056, Peak mem 18.879 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000050_adapters.safetensors.
+Iter 100: Train loss 0.003, Learning Rate 5.779e-07, It/sec 0.127, Tokens/sec 71.605, Trained Tokens 61325, Peak mem 18.879 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000100_adapters.safetensors.
+Iter 150: Train loss 0.002, Learning Rate 5.706e-07, It/sec 0.130, Tokens/sec 71.693, Trained Tokens 88881, Peak mem 18.879 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000150_adapters.safetensors.
+Iter 200: Train loss 0.005, Learning Rate 5.603e-07, It/sec 0.167, Tokens/sec 72.633, Trained Tokens 110632, Peak mem 20.582 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000200_adapters.safetensors.
+Iter 250: Train loss 0.003, Learning Rate 5.493e-07, It/sec 0.144, Tokens/sec 71.855, Trained Tokens 135652, Peak mem 20.582 GB
+Iter 250: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000250_adapters.safetensors.
+Iter 300: Train loss 0.003, Learning Rate 5.368e-07, It/sec 0.153, Tokens/sec 71.870, Trained Tokens 159178, Peak mem 20.582 GB
+Iter 300: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000300_adapters.safetensors.
+Iter 350: Train loss 0.003, Learning Rate 5.256e-07, It/sec 0.134, Tokens/sec 70.932, Trained Tokens 185557, Peak mem 20.582 GB
+Iter 350: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg24/0000350_adapters.safetensors.
+Traceback (most recent call last):
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/lora_q35.py", line 36, in <module>
+    lora.main()
+    ~~~~~~~~~^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 369, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 341, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 295, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 319, in train
+    lvalue, toks, grad_accum = step(
+                               ~~~~^
+        batch,
+        ^^^^^^
+        grad_accum,
+        ^^^^^^^^^^^
+        it % grad_accum_steps == 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 250, in step
+    (lvalue, toks), grad = loss_value_and_grad(model, *batch)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 34, in inner_fn
+    return fn(model, *args, **kwargs)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 235, in __call__
+    r = self.linear_attn(self.input_layernorm(x), mask, cache)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py", line 183, in __call__
+    out, state = gated_delta_update(
+                 ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        use_kernel=not self.training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 86, in gated_delta_update
+    return chunk_gated_delta(q, k, v, log_g, beta, state)
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 64, in chunk_gated_delta
+    w = _unit_lower_inv(lower + mx.eye(C))                           # (I + L)^-1
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 32, in _unit_lower_inv
+    b_inv = _unit_lower_inv(m[..., h:, h:])
+  [Previous line repeated 1 more time]
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 31, in _unit_lower_inv
+    a_inv = _unit_lower_inv(m[..., :h, :h])
+  File "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/gd_chunked.py", line 29, in _unit_lower_inv
+    return mx.ones_like(m)
+           ~~~~~~~~~~~~^^^
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.
+[train_resumable] exit code 1; 9400/9600 iterations saved
+[train_resumable] segment 25: iterations 9401..9600 (/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg25.yaml)
+Loading configuration file /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.resume_seg25.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from qwen35_pilot/adapters_q9h/0009400_adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 200
+Iter 1: Val loss 0.004, Val took 36.729s
+Iter 50: Train loss 0.005, Learning Rate 5.098e-07, It/sec 0.145, Tokens/sec 75.318, Trained Tokens 25981, Peak mem 19.836 GB
+Iter 50: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/0000050_adapters.safetensors.
+Iter 100: Train loss 0.009, Learning Rate 5.059e-07, It/sec 0.122, Tokens/sec 71.534, Trained Tokens 55359, Peak mem 20.049 GB
+Iter 100: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/0000100_adapters.safetensors.
+Iter 150: Train loss 0.007, Learning Rate 5.020e-07, It/sec 0.129, Tokens/sec 70.391, Trained Tokens 82741, Peak mem 20.049 GB
+Iter 150: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/0000150_adapters.safetensors.
+Iter 200: Val loss 0.004, Val took 37.403s
+Iter 200: Train loss 0.003, Learning Rate 5.000e-07, It/sec 0.112, Tokens/sec 71.400, Trained Tokens 114523, Peak mem 21.911 GB
+Iter 200: Saved adapter weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/adapters.safetensors and /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/0000200_adapters.safetensors.
+Saved final weights to /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/adapters_q9h_seg25/adapters.safetensors.
+[train_resumable] finished all 9600 iterations
+exit=0
+end 2026-11-28 21:49:10 +0700

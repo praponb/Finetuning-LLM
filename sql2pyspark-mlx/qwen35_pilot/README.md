@@ -1,4 +1,4 @@
-# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) and q9g (2026-11-26 → 11-27, q9gm-q4 = `latest`)
+# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) , q9g (2026-11-26 → 11-27, q9gm-q4 = `latest`) and q9h (2026-11-27 → 11-29, not promoted)
 
 Qwen3.8's smallest model is 27B (4-bit MLX 16.1 GB): too big for the 16 GB M2 and the 13 GB server. The closest
 newer base that fits is **Qwen3.5-9B** (`mlx-community/Qwen3.5-9B-4bit`, 6.0 GB): a hybrid model where 3 of every 4
@@ -7,6 +7,48 @@ answers "can we train, export and serve it?" before anyone spends days on a full
 400 iterations are 1/12 of a v15-sized run.
 
 **`sql2pyspark:latest` = q9gm-q4 from this folder since 2026-11-27 12:02 Bangkok time** (q9df3-q4 2026-11-25 → 11-27, the rollback; v18a-q4 2026-11-15 → 11-25). The root `sql2pyspark-q4.gguf` = q9gm-q4; `sql2pyspark.gguf` stays v18a Q8_0.
+
+## Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted, q9gm-q4 stays `latest`
+
+On 2026-11-27 the owner asked for one more round from q9gm-q4, with free data only, aimed at long queries and syntax
+slips. Harness v2 Part 2 was 2/29 and real-style 0/74; most failures were broken brackets / quotes and undefined CTE
+DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](./q9h/README.md).
+
+1. **Exact starting point:** q9gm (0.5 q9df3 + 0.5 q9g, both rank 96) was rebuilt as one rank-192 LoRA. Its Q4 export
+   scored 61 / 20 / 149, the same as q9gm-q4.
+2. **Free long pairs** [`long_v21/`](../long_v21/README.md):
+   - `longpipe`: 4–9 chained CTEs, each a PySpark DataFrame of the same name.
+   - `literals`: dense in decimal casts, JSON schemas / paths, quotes and regexes.
+   - 5,950 of 7,000 passed the type-strict Spark check.
+   - `dev_long`: 100 held-out long pairs, used only to compare candidates.
+3. **Training mix and run:**
+   - Mix `data_q9h`: 4,500 long_v21 + 1,500 unused nested_v20 + 511 pilot / `SELECT *` + 6,000 replay = 12,511 lines.
+     Leakage 0. The new pairs average 1,755 tokens.
+   - Training: 9,600 micro-batches, 24 h (2026-11-27 21:53 → 11-28 21:49), no divergence.
+   - The run hit Metal's resource limit 23 times. [`train_resumable.py`](../train_resumable.py) gained `--continue` and
+     `--segment-save-every`, which doubled the effective speed.
+4. **Candidates:** q9h-q4, plus weight merges with q9gm at q9h weight 0.65 / 0.5 / 0.35 / 0.20 / 0.10.
+
+| Model | Hold-out (62) | v4 (25) | Fixed (150) | dev_long (100) | Harness v2 (50) | Quick gate |
+| --- | --- | --- | --- | --- | --- | --- |
+| **q9gm-q4** (`latest`) | **61** | 20 | **149** | 22 | 8 | pass |
+| q9hw10-q4 | 59 | 20 | **149** | 33 | **10** | fail |
+| q9hw20-q4 | 59 | **21** | 147 | 48 | **10** | fail |
+| q9hw35-q4 | 59 | 20 | 148 | 69 | **10** | fail |
+| q9hm-q4 (0.5) | 57 | 20 | 148 | 79 | 8 | fail |
+| q9hw65-q4 | 57 | 18 | 146 | **94** | 7 | fail |
+| q9h-q4 | 56 | 17 | 141 | **94** | 6 | fail |
+
+**Real-style (74, record only):** q9hw35-q4 **1/74** (the first pass for any model; code parses 57%, 3 run) and q9h-q4 0/74 (parses 53%), against q9gm-q4 0/74 (parses 41%). Some transfer, but long answers still fail at run time.
+
+**What went wrong:**
+- **`unionByName` bias from the generator:** every long_v21 `UNION ALL` stage was written with `unionByName`, which
+  raised its share of the union lines in the mix from 40% to 87%. Even the 10% blend then used it for a plain
+  `UNION` whose two sides have different column names (hold-out case 31). This is the first thing to fix in any next
+  round.
+- **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
+
+All q9h adapters, checkpoints, GGUFs and Ollama tags are kept.
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
