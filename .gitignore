@@ -42,3 +42,5 @@ sql2pyspark-mlx/**/valid.jsonl
 sql2pyspark-mlx/**/test.jsonl
 # editor settings
 .vscode/
+# Claude memory export for other assistants (private: LAN IPs, hosts, paths); never commit
+CLAUDE_MEMORY_EXPORT.md
