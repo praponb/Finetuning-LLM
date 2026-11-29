@@ -1,0 +1,31 @@
+#!/bin/zsh
+# restart — restart the Mac mini with a FileVault auth-restart, so the disk is unlocked once at boot and the sites
+# (sql2pyspark.praponb.com, metalsql.praponb.com: LaunchDaemons, start before login) come back without anyone at the Mac.
+#
+# Install (once):  sudo install -m 755 -o root -g wheel deploy/macmini/restart /usr/local/bin/restart
+# Use:             sudo restart            (restart now)
+#                  sudo restart 5          (restart in 5 minutes)
+#
+# fdesetup asks for the password of a FileVault-enabled user. If the auth-restart cannot be done, this script stops
+# and does NOT fall back to a plain reboot (that would leave the sites down at the FileVault unlock screen).
+# A cold boot (power cut, power button) still needs a manual unlock at the Mac: FileVault stays on (owner 2026-11-29).
+set -u
+if [ "$(id -u)" -ne 0 ]; then
+  echo "restart: run it with sudo:  sudo restart" >&2
+  exit 1
+fi
+delay=${1:-0}
+case $delay in (*[!0-9]*|'') echo "restart: delay must be a whole number of minutes" >&2; exit 1;; esac
+if [ "$(fdesetup isactive)" != "true" ]; then
+  echo "restart: FileVault is off, so a normal restart is enough"
+  exec shutdown -r +$delay
+fi
+if [ "$(fdesetup supportsauthrestart)" != "true" ]; then
+  echo "restart: this Mac does not support a FileVault auth-restart; not restarting" >&2
+  exit 1
+fi
+echo "restart: FileVault auth-restart in $delay min; the disk unlocks itself once and the sites start at boot"
+if ! fdesetup authrestart -delayminutes $delay; then
+  echo "restart: auth-restart failed (wrong password?); NOT restarting. Run 'sudo restart' again." >&2
+  exit 1
+fi
