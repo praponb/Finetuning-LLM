@@ -302,7 +302,8 @@ Earlier samples are kept outside the report's glob: `eval/results/v4-split/` (th
 - **q9a-q4** (2026-11-17/18, Qwen3.5-9B fresh QLoRA): complex **93** (best so far) but below v18a-q4 on hold-out, v11, v13, schema-shift and complex-shift; **not promoted**.
 - **q9b / q9c / q9d-q4** (2026-11-20 → 11-22, Qwen3.5-9B polish rounds on top of q9a): q9d has the fewest failures (61 vs. v18a-q4 105) and name slips (29 vs. 53) and the best v11–v14, but hold-out 59 vs. 61; **not promoted** (owner 2026-11-22: keep v18a-q4). See [q9b-q9d results](#-qwen35-9b-polish-rounds-q9b-q9d-2026-11-20--11-22--not-promoted).
 - **q9df3-q4** (2026-11-25, Qwen3.5-9B: weight merge of q9d, the ORPO round q9f and the loop-fix round q9f2) passes every part of the rule: hold-out 61, v4 21, fixed 147, complex 93, complex-shift 131, no drop on v11–v14 / schema-shift, name slips 32 (v18a-q4 66), 0 loops on the 30-query `SELECT *` + subquery probe; **promoted** (owner pre-approved, 2026-11-25 19:20 Bangkok time; rollback `ollama cp sql2pyspark:v18a-q4 sql2pyspark:latest`). See [q9e → q9df3](#-qwen35-9b-q9e--q9df3-2026-11-22--11-25--q9df3-q4-promoted).
-- **q9gm-q4** (2026-11-27, Qwen3.5-9B: 50/50 weight merge of q9df3 and q9g, a full round continued from q9df3 on 4,000 free template pairs for the harness v2 gaps) passes the rule and beats q9df3-q4 on fixed **149**, complex **98**, complex-shift **135**, schema-shift 187, v11 / v12 297 / 249, harness v2 **8/50** and failures **115**; v4 20 vs. 21 (owner accepted); name slips 34; **promoted** 2026-11-27 12:02 Bangkok time (owner pre-approved; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`). See [q9g](#-qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted).
+- **q9gm-q4** (2026-11-27, Qwen3.5-9B: 50/50 weight merge of q9df3 and q9g, a full round continued from q9df3 on 4,000 free template pairs for the harness v2 gaps) passes the rule and beats q9df3-q4 on fixed **149**, complex **98**, complex-shift **135**, schema-shift 187, v11 / v12 297 / 249, harness v2 **8/50** and failures **115**; v4 20 vs. 21 (owner accepted); name slips 34; **promoted** 2026-11-27 12:02 Bangkok time (owner pre-approved; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`). See [q9g](#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted).
+- **q9h** (2026-11-27 → 11-29, Qwen3.5-9B round from q9gm on 4,500 free long multi-CTE / literal-dense pairs): the long form is learned (`dev_long` 94/100 vs. q9gm 22) and the light blends reach harness v2 **10/50**, but every candidate (q9h and merges at q9h weight 0.65 → 0.10) loses hold-out queries (56–59 vs. 61); **not promoted**, q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [q9h](#-qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest).
 - **Real-style pairs** (2026-11-15): 74 long Kimi-built, Spark-verified pairs ([realstyle_v19](../sql2pyspark-mlx/realstyle_v19/README.md)), scored by `realstyle_v19/eval_realstyle.py` → `eval/results/realstyle/`; every model scores 0/74.
 - **Qwen3.5-9B** (pilot 2026-10-09: 41/62 after 400 iterations; untuned Qwen3.5-9B 0/62, untuned Qwen2.5-Coder-7B 8/62. Runs 2–9 on the Mac mini 2026-11-09 → 11-12, all with `--think false`): best = run 8 `q35m6g-q4` with hold-out 59, v4 22, fixed 143, complex 82, complex-shift 111; a complex-focused round left complex at 81. **Stopped**; see [qwen35_pilot](../sql2pyspark-mlx/qwen35_pilot/README.md).
 - **v12-q4** (2026-10-03) fixes v11's `OR` slip (fixed-test `OR` queries 11/12, held-out `or_where` 97/100) and keeps the subquery gains (287/300, 230/250); classic 95/97, complex 83/100; **promoted on the Mac** (2026-10-03 06:05, `make promote TAG=v12-q4 PREV=v11-q4`; deployed to the server 2026-10-03 16:48). See [v12 results](#-v12-results-2026-10-03).
@@ -368,7 +369,49 @@ The queries are far outside the v3 training distribution:
 
 ---
 
-## 🆕 Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
+## 🆕 Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted, q9gm-q4 stays `latest`
+
+On 2026-11-27 the owner asked for one more round from q9gm-q4, with free data only, aimed at long queries and syntax
+slips. Harness v2 Part 2 was 2/29 and real-style 0/74; most failures were broken brackets / quotes and undefined CTE
+DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](../sql2pyspark-mlx/qwen35_pilot/q9h/README.md).
+
+1. **Exact starting point:** q9gm (0.5 q9df3 + 0.5 q9g, both rank 96) was rebuilt as one rank-192 LoRA. Its Q4 export
+   scored 61 / 20 / 149, the same as q9gm-q4.
+2. **Free long pairs** [`long_v21/`](../sql2pyspark-mlx/long_v21/README.md):
+   - `longpipe`: 4–9 chained CTEs, each a PySpark DataFrame of the same name.
+   - `literals`: dense in decimal casts, JSON schemas / paths, quotes and regexes.
+   - 5,950 of 7,000 passed the type-strict Spark check.
+   - `dev_long`: 100 held-out long pairs, used only to compare candidates.
+3. **Training mix and run:**
+   - Mix `data_q9h`: 4,500 long_v21 + 1,500 unused nested_v20 + 511 pilot / `SELECT *` + 6,000 replay = 12,511 lines.
+     Leakage 0. The new pairs average 1,755 tokens.
+   - Training: 9,600 micro-batches, 24 h (2026-11-27 21:53 → 11-28 21:49), no divergence.
+   - The run hit Metal's resource limit 23 times. [`train_resumable.py`](../sql2pyspark-mlx/train_resumable.py) gained `--continue` and
+     `--segment-save-every`, which doubled the effective speed.
+4. **Candidates:** q9h-q4, plus weight merges with q9gm at q9h weight 0.65 / 0.5 / 0.35 / 0.20 / 0.10.
+
+| Model | Hold-out (62) | v4 (25) | Fixed (150) | dev_long (100) | Harness v2 (50) | Quick gate |
+| --- | --- | --- | --- | --- | --- | --- |
+| **q9gm-q4** (`latest`) | **61** | 20 | **149** | 22 | 8 | pass |
+| q9hw10-q4 | 59 | 20 | **149** | 33 | **10** | fail |
+| q9hw20-q4 | 59 | **21** | 147 | 48 | **10** | fail |
+| q9hw35-q4 | 59 | 20 | 148 | 69 | **10** | fail |
+| q9hm-q4 (0.5) | 57 | 20 | 148 | 79 | 8 | fail |
+| q9hw65-q4 | 57 | 18 | 146 | **94** | 7 | fail |
+| q9h-q4 | 56 | 17 | 141 | **94** | 6 | fail |
+
+**Real-style (74, record only):** q9hw35-q4 **1/74** (the first pass for any model; code parses 57%, 3 run) and q9h-q4 0/74 (parses 53%), against q9gm-q4 0/74 (parses 41%). Some transfer, but long answers still fail at run time.
+
+**What went wrong:**
+- **`unionByName` bias from the generator:** every long_v21 `UNION ALL` stage was written with `unionByName`, which
+  raised its share of the union lines in the mix from 40% to 87%. Even the 10% blend then used it for a plain
+  `UNION` whose two sides have different column names (hold-out case 31). This is the first thing to fix in any next
+  round.
+- **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
+
+After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
+
+## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
 On 2026-11-26 the owner asked for one more **full** Qwen3.5-9B training round with no new Kimi API spend. The aim was
 to keep the promotion-rule numbers and lift **harness v2** (50 nested-type / map / JSON / higher-order-function /
@@ -551,6 +594,12 @@ python eval/harness_strict.py --v2 eval/results/harness/*__harness_suite_v2.json
 | **q9gm-q4** (`latest` since 11-27) | **8** | 6 | **2** | 9 | 15 | **8** | Q04b, Q04c, Q06b, Q09a, Q09b, Q10b, Q13b, Q18a |
 | q9gw35-q4 | 5 | 5 | 0 | 7 | 16 | 5 | Q04b, Q04c, Q06b, Q09a, Q09b |
 | q9gw65-q4 | 7 | 7 | 0 | 7 | 16 | 7 | Q04b, Q04c, Q06b, Q09a, Q09b, Q10a, Q10b |
+| q9h-q4 (11-29, not promoted) | 6 | 4 | 2 | 9 | 21 | 6 | Q04c, Q06b, Q09b, Q10b, Q18a, Q24c |
+| q9hw65-q4 | 7 | 7 | 0 | 9 | 17 | 7 | Q04c, Q05c, Q06b, Q07, Q09a, Q09b, Q10b |
+| q9hm-q4 | 8 | 8 | 0 | 13 | 17 | 8 | Q04b, Q04c, Q05b, Q05c, Q06b, Q09a, Q09b, Q10b |
+| q9hw35-q4 | **10** | 8 | 2 | **14** | 14 | **10** | Q04b, Q04c, Q05b, Q05c, Q06b, Q09a, Q09b, Q10b, Q13b, Q24b |
+| q9hw20-q4 | **10** | 8 | 2 | 12 | 15 | **10** | Q04b, Q04c, Q05c, Q06b, Q09a, Q09b, Q10b, Q11a, Q13b, Q18a |
+| q9hw10-q4 | **10** | 7 | **3** | 11 | 15 | **10** | Q04b, Q04c, Q06b, Q09a, Q09b, Q10b, Q11a, Q13b, Q14a, Q18a |
 
 Almost every Part-2 answer fails before it can be compared: unbalanced brackets and cut-off code on the long queries,
 functions that don't exist in PySpark (`F.not_exists`, `F.timestampdiff`), `Column is not iterable`. This is the gap the
