@@ -1,0 +1,45 @@
+[13:12:10] q9h-q4 real-style pairs (74)
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/29 13:12:11 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/29 13:12:11 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 13:12:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  10/74  strict match 0/10  (570s)
+  20/74  strict match 0/20  (1103s)
+  30/74  strict match 0/30  (1740s)
+  40/74  strict match 0/40  (2353s)
+  50/74  strict match 0/50  (3014s)
+  60/74  strict match 0/60  (3673s)
+  70/74  strict match 0/70  (4499s)
+  74/74  strict match 0/74  (4796s)
+
+sql2pyspark:q9h-q4 on real-style pairs (n=74)
+  strict : syntax 52.7%  runs 0.0%  match 0.0%
+  lenient: syntax 52.7%  runs 0.0%  match 0.0%
+  results -> /Users/praponb/GitHub/Finetuning-LLM/eval/results/realstyle/q9h-q4__realstyle.json
+[14:32:11] q9hw35-q4 real-style pairs (74)
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/29 14:32:12 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/29 14:32:12 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 14:32:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  10/74  strict match 0/10  (673s)
+  20/74  strict match 1/20  (1196s)
+  30/74  strict match 1/30  (1821s)
+  40/74  strict match 1/40  (2404s)
+  50/74  strict match 1/50  (3036s)
+  60/74  strict match 1/60  (3698s)
+  70/74  strict match 1/70  (4322s)
+  74/74  strict match 1/74  (4616s)
+
+sql2pyspark:q9hw35-q4 on real-style pairs (n=74)
+  strict : syntax 56.8%  runs 4.0%  match 1.4%
+  lenient: syntax 56.8%  runs 4.0%  match 1.4%
+  results -> /Users/praponb/GitHub/Finetuning-LLM/eval/results/realstyle/q9hw35-q4__realstyle.json
+[15:49:13] REALSTYLE EXTRA DONE

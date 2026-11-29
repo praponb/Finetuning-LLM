@@ -119,7 +119,7 @@ Finetuning-LLM/
 │   ├── complex_v16/              # complex_v8 generator on the synthetic catalog: 10k complex pairs + 300 complex schema-shift pairs (21k mix), v16 LoRA config + adapters (not promoted)
 │   ├── complex_v17/              # v15 mix + 4,000 complex_v16 pairs (29k), v17 LoRA config + adapters (not promoted)
 │   ├── v18/                      # v18avg (adapter average) + v18a config, adapters, log; v18a-q4 = latest 2026-11-15 → 11-25 (rollback)
-│   ├── qwen35_pilot/             # Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09..12), run q9a (2026-11-17/18), polish rounds q9b-q9d (2026-11-20..22), q9e → q9df3 (2026-11-22..25: self-play, ORPO, variants/ weight merges), q9g/ (2026-11-26..27), mlx-lm patches, builders, results; q9gm-q4 = latest since 2026-11-27
+│   ├── qwen35_pilot/             # Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09..12), run q9a (2026-11-17/18), polish rounds q9b-q9d (2026-11-20..22), q9e → q9df3 (2026-11-22..25: self-play, ORPO, variants/ weight merges), q9g/ (2026-11-26..27), q9h/ (2026-11-27..29, not promoted), mlx-lm patches, builders, results; q9gm-q4 = latest since 2026-11-27
 │   ├── qwen35moe/                # Qwen3.5-35B-A3B (2026-11-15..17): MoE LoRA launcher, expert export fix, configs, logs; discarded
 │   ├── realstyle_v19/            # Kimi-built real-style pairs: generator, 74-pair test set, eval_realstyle.py
 │   ├── handwritten_pairs.py      # 105 curated pairs
@@ -300,6 +300,11 @@ Whole signatures are held out for validation (10%) and test (5%). A signature is
 
 - **Setup** ([qwen35moe/README.md](sql2pyspark-mlx/qwen35moe/README.md)): `mlx-community/Qwen3.5-35B-A3B-4bit` (MoE, 256 routed experts top-8 + a shared expert); LoRA rank 16 on attention, linear-attention and shared-expert weights of the last 16 of 40 layers (routed experts frozen), seq ≤ 2600, peak ~26.5 GB of 32 GB; `fix_experts.py` for the GGUF export (Q4_K_M 21.2 GB).
 - **Outcome**: v1 (4,800 it, lr 1e-4) and v2 (v1 + 4,800 it, lr 5e-5) stayed below v18a-q4 on every set (v2: hold-out 60, fixed 137, complex 82, complex-shift 94); v3 (all 40 layers, lr 1e-4) diverged and the Mac mini rebooted (watchdog panic). Discarded and deleted by the owner on 2026-11-17. While training v1 a `train_resumable.py` bug was found: every resumed segment replayed the same batch order (fixed: `seed + 1000 * segment`).
+
+### Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted
+
+- **Setup** ([qwen35_pilot/q9h/README.md](sql2pyspark-mlx/qwen35_pilot/q9h/README.md)): one more round from q9gm-q4 with free data only, aimed at long queries and syntax slips. q9gm was rebuilt exactly as one rank-192 LoRA (Q4 export 61 / 20 / 149, the same as q9gm-q4). Training pairs: 4,500 long multi-CTE / literal-dense pairs from [long_v21](sql2pyspark-mlx/long_v21/README.md) (type-strict Spark-checked), plus 1,500 unused nested_v20 pairs and 6,000 replay. 9,600 micro-batches in 24 h; `train_resumable.py` gained `--continue` / `--segment-save-every` after Metal resource-limit aborts every ~300 steps.
+- **Outcome**: the long form is learned (`dev_long` 94/100 vs. q9gm 22), and merges with q9gm at q9h weight 0.10–0.35 reach harness v2 10/50 (q9gm 8). But every candidate loses hold-out queries (56–59 vs. 61), mostly from a `unionByName` bias in the generated pairs. **Not promoted**; q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74.
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 = `latest` since 2026-11-27
 

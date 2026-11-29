@@ -1,0 +1,15 @@
+Loading configuration file qwen35_pilot/q9h/memtest.yaml
+Loading pretrained model
+Loading datasets
+Training
+Loading fine-tuned weights from ./qwen35_pilot/adapters_q9h_init/adapters.safetensors
+Trainable parameters: 2.900% (259.670M/8953.802M)
+Starting training..., iters: 50
+Iter 1: Val loss 0.063, Val took 18.964s
+Iter 10: Train loss 0.068, Learning Rate 1.900e-06, It/sec 0.036, Tokens/sec 67.991, Trained Tokens 18691, Peak mem 20.573 GB
+Iter 20: Train loss 0.023, Learning Rate 4.600e-06, It/sec 0.034, Tokens/sec 65.882, Trained Tokens 38269, Peak mem 22.119 GB
+Iter 30: Train loss 0.013, Learning Rate 6.400e-06, It/sec 0.035, Tokens/sec 64.269, Trained Tokens 56725, Peak mem 22.119 GB
+Iter 40: Train loss 0.011, Learning Rate 9.100e-06, It/sec 0.035, Tokens/sec 65.034, Trained Tokens 75281, Peak mem 22.119 GB
+Iter 50: Val loss 0.005, Val took 23.331s
+Iter 50: Train loss 0.005, Learning Rate 1.000e-05, It/sec 0.036, Tokens/sec 64.384, Trained Tokens 93404, Peak mem 22.119 GB
+Saved final weights to qwen35_pilot/q9h/memtest_adapters/adapters.safetensors.

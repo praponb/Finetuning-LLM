@@ -1,0 +1,311 @@
+{
+  "model": "sql2pyspark:q9h-q4",
+  "counts": {
+    "FAIL_SCHEMA": 1,
+    "ERROR_PYSPARK": 41,
+    "PASS": 6,
+    "FAIL_DATA": 2
+  },
+  "cases": [
+    {
+      "id": "harness_Q01",
+      "status": "FAIL_SCHEMA",
+      "message": "column count 13 (SQL) vs 12 (PySpark)\n  SQL:     ['customer_id:int', 'session_key:string', 'session_start:timestamp', 'session_end:timestamp', 'duration_min:decimal(23,1)', 'events:bigint', 'distinct_event_types:bigint', 'event_path:array<string>', 'entry_referrer:string', 'device_type:string', 'checkout_value:double', 'has_bad_payload:boolean', 'search_terms:string']\n  PySpark: ['customer_id:int'",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q02",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [MISSING_AGGREGATION] The non-aggregating expression \"rate_to_usd\" is based on columns which are not participating in the GROUP BY clause.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q03",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_ITERABLE] Column is not iterable.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q04a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [DATATYPE_MISMATCH.UNEXPECTED_INPUT_TYPE] Cannot resolve \"CASE WHEN grouping(country_code) THEN (all countries) ELSE country_code END\" due to data type mismatch: The first parameter requires the \"BOOLEAN\" type, however \"grouping(country_code)\" has the type \"TINYINT\". SQLSTATE: 42K09;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q04b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNSUPPORTED_GROUPING_EXPRESSION] grouping()/grouping_id() can only be used with GroupingSets/Cube/Rollup. SQLSTATE: 42K0E;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q04c",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q05a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 62)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q05b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `a`.`warranty`.`months` cannot be resolved. Did you mean one of the following? [`pos`, `tag`, `size_label`, `products`.`product_id`, `products`.`product_name`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q05c",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 7)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q06a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 13)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q06b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q06c",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 3)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q07",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN_AMONG_FIELD_NAMES] Cannot resolve column name \"cohort\" among (customer_id). SQLSTATE: 42703",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q08",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: expression cannot contain assignment, perhaps you meant \"==\"? (<pyspark>, line 40)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q09a",
+      "status": "ERROR_PYSPARK",
+      "message": "IndentationError: unexpected indent (<pyspark>, line 38)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q09b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q10a",
+      "status": "FAIL_DATA",
+      "message": "14 row(s) only in SQL, 14 row(s) only in PySpark (row counts 14 vs 14)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q10b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q11a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 30)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q11b",
+      "status": "ERROR_PYSPARK",
+      "message": "AttributeError: module 'pyspark.sql.functions' has no attribute 'select'",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q12",
+      "status": "ERROR_PYSPARK",
+      "message": "IndentationError: unexpected indent (<pyspark>, line 20)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q13a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<pyspark>, line 5)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q13b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `src` cannot be resolved. Did you mean one of the following? [`status`, `currency`, `ship_to`, `channel`, `order_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q14a",
+      "status": "ERROR_PYSPARK",
+      "message": "TypeError: 'Column' object is not callable",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q14b",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_EXPECTED_TYPE] Argument `col` should be Column or str, got int.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q15a",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_ITERABLE] Column is not iterable.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q15b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<pyspark>, line 45)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q16",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 68) (<pyspark>, line 68)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q17a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 26) (<pyspark>, line 26)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q17b",
+      "status": "ERROR_PYSPARK",
+      "message": "AttributeError: module 'pyspark.sql.functions' has no attribute 'map'",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q18a",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q18b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `session_start` cannot be resolved. Did you mean one of the following? [`session_start`, `session_start`, `session_end`, `events`, `converted`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q18c",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '(' (<pyspark>, line 46)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q19",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 61)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q20b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<pyspark>, line 5)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q21a",
+      "status": "ERROR_PYSPARK",
+      "message": "IndentationError: unexpected indent (<pyspark>, line 69)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q21b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 3)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `signup_date` cannot be resolved. Did you mean one of the following? [`n_orders`, `n_channels`, `last_order_ts`, `orders`.`customer_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [MISSING_ATTRIBUTES.RESOLVED_ATTRIBUTE_MISSING_FROM_INPUT] Resolved attribute(s) \"cnt\" missing from \"order_id\", \"line_no\", \"product_id\", \"quantity\", \"unit_price\", \"discount_pct\" in operator !Aggregate [order_id#41923], [order_id#41923, count(1) AS cnt#42053L, min(cnt#42053L) AS min(cnt)#42062L].  SQLSTATE: XX000;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22c",
+      "status": "FAIL_DATA",
+      "message": "14 row(s) only in SQL, 0 row(s) only in PySpark (row counts 50 vs 36)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' (<pyspark>, line 16)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [DATATYPE_MISMATCH.CAST_WITH_FUNC_SUGGESTION] Cannot resolve \"CAST(0 AS DATE)\" due to data type mismatch: cannot cast \"INT\" to \"DATE\".",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23c",
+      "status": "ERROR_PYSPARK",
+      "message": "IndentationError: unexpected indent (<pyspark>, line 14)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q24a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 10 (<pyspark>, line 17)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q24b",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [DATATYPE_MISMATCH.STACK_COLUMN_DIFF_TYPES] Cannot resolve \"stack(2, Q1, q1_orders, q1_units, Q2, q2_orders, q2_units, Q3, q3_orders, q3_units)\" due to data type mismatch: The data type of the column (0) do not have the same type: \"STRING\" (1) <> \"BIGINT\" (6). SQLSTATE: 42K09;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q24c",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q25a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `depth` cannot be resolved. Did you mean one of the following? [`node_id`, `node_name`, `parent_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q25b",
+      "status": "ERROR_PYSPARK",
+      "message": "AttributeError: module 'pyspark.sql.functions' has no attribute 'extend'",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q25c",
+      "status": "ERROR_PYSPARK",
+      "message": "TypeError: 'Column' object is not callable",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q26",
+      "status": "ERROR_PYSPARK",
+      "message": "IndentationError: unexpected indent (<pyspark>, line 28)",
+      "loose_match": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/29 06:17:34 WARN Utils: Your hostname, PraponBs-Mac-Mini-M6.local, resolves to a loopback address: 127.0.0.1; using 192.168.1.50 instead (on interface en0)
+26/11/29 06:17:34 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 06:17:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  10/150  lenient match 10/10  (95s)
+  20/150  lenient match 20/20  (165s)
+  30/150  lenient match 29/30  (280s)
+  40/150  lenient match 39/40  (345s)
+  50/150  lenient match 49/50  (419s)
+  60/150  lenient match 59/60  (520s)
+  70/150  lenient match 69/70  (583s)
+  80/150  lenient match 79/80  (632s)
+  90/150  lenient match 89/90  (721s)
+  100/150  lenient match 99/100  (806s)
+  110/150  lenient match 109/110  (875s)
+  120/150  lenient match 119/120  (991s)
+  130/150  lenient match 127/130  (1089s)
+  140/150  lenient match 136/140  (1190s)
+  150/150  lenient match 146/150  (1338s)
+
+sql2pyspark:q9hw65-q4 on test_fixed.jsonl (n=150)
+  strict : syntax 99.3%  runs 99.3%  match 97.3%
+  lenient: syntax 99.3%  runs 99.3%  match 97.3%
+  results -> eval/results/variants/q9hw65-q4__test_fixed.json
