@@ -13,6 +13,9 @@ the learning-rate schedule counts optimizer updates.
 Usage (from sql2pyspark-mlx/):  python train_resumable.py [--config lora_config.yaml] [--max-restarts 6]
                                 [--launcher script.py]   (a script with mlx_lm.lora's arguments, e.g. qwen35_pilot/lora_q35.py)
                                 [--segment-val-batches N]  (smaller validation in resumed segments only)
+                                [--segment-save-every N]   (more frequent checkpoints in resumed segments only)
+                                [--continue]  (start from the newest global checkpoint already in adapter_path, e.g.
+                                               after the wrapper itself was stopped; q9h 2026-11-28)
 """
 from __future__ import annotations
 
@@ -58,6 +61,10 @@ def main():
     ap.add_argument("--segment-val-batches", type=int, default=None,
                     help="val_batches for resumed segments only (mlx-lm validates at a segment's iteration 1, so a "
                          "full validation after every restart is wasted; q9c lost ~1.4 h to 6 of them). Default: unchanged")
+    ap.add_argument("--segment-save-every", type=int, default=None,
+                    help="save_every for resumed segments only (a Metal abort loses the work since the last save)")
+    ap.add_argument("--continue", dest="cont", action="store_true",
+                    help="continue from the newest NNNNNNN_adapters.safetensors in adapter_path instead of starting over")
     args = ap.parse_args()
 
     os.chdir(HERE)
@@ -70,6 +77,49 @@ def main():
     lora = [sys.executable, args.launcher] if args.launcher else [str(Path(sys.executable).with_name("mlx_lm.lora"))]
 
     done, segment, run_cfg = 0, 1, Path(args.config)
+
+    def next_segment() -> Path:
+        """Write the config of segment `segment` (iterations done+1..total) and return its path."""
+        remaining = total - done
+        seg_dir = HERE / f"{adapter_dir.name}_seg{segment}"
+        seg_dir.mkdir(exist_ok=True)
+        c = dict(cfg)
+        c["iters"] = remaining
+        c["adapter_path"] = str(seg_dir)
+        # new batch order per segment: mlx-lm shuffles with np.random.seed(seed), so the same seed made every resumed
+        # segment re-train the start of the same order (found 2026-11-15 on the Qwen3.5-35B run)
+        c["seed"] = int(cfg.get("seed", 0)) + 1000 * segment
+        if args.segment_val_batches:
+            c["val_batches"] = args.segment_val_batches
+        if args.segment_save_every:
+            c["save_every"] = args.segment_save_every
+        if done:
+            c["resume_adapter_file"] = str(adapter_dir / f"{done:07d}_adapters.safetensors")
+            sched = cfg["lr_schedule"]
+            u, updates_left = done // accum, remaining // accum
+            c["lr_schedule"] = {"name": "cosine_decay",
+                                "arguments": [lr_at(u, sched), max(1, updates_left), sched["arguments"][2]]}
+            if u < sched.get("warmup", 0):   # crashed during warm-up: redo the rest of it
+                c["lr_schedule"]["warmup"] = sched["warmup"] - u
+                c["lr_schedule"]["warmup_init"] = lr_at(u, sched)
+                c["lr_schedule"]["arguments"] = [sched["arguments"][0], max(1, updates_left - (sched["warmup"] - u)),
+                                                 sched["arguments"][2]]
+        shutil.copy(adapter_dir / "adapter_config.json", seg_dir / "adapter_config.json") \
+            if (adapter_dir / "adapter_config.json").exists() else None
+        path = HERE / f".resume_seg{segment}.yaml"
+        path.write_text(yaml.safe_dump(c, sort_keys=False))
+        return path
+
+    if args.cont and (ck := newest_checkpoint(adapter_dir)) is not None:
+        done = ck[0]
+        if done >= total:
+            print(f"[train_resumable] already at {done}/{total} iterations", flush=True)
+            return
+        used = [int(m.group(1)) for d in HERE.glob(f"{adapter_dir.name}_seg*")
+                if (m := re.fullmatch(rf"{re.escape(adapter_dir.name)}_seg(\d+)", d.name))]
+        segment = max(used, default=1) + 1
+        print(f"[train_resumable] continuing from {ck[1].name}", flush=True)
+        run_cfg = next_segment()
     for attempt in range(args.max_restarts + 1):
         print(f"[train_resumable] segment {segment}: iterations {done + 1}..{total} ({run_cfg})", flush=True)
         rc = subprocess.run([*lora, "-c", str(run_cfg)], env=env).returncode
@@ -89,35 +139,10 @@ def main():
             if ck[1].resolve() != dst.resolve():
                 shutil.copy(ck[1], dst)
         print(f"[train_resumable] exit code {rc}; {done}/{total} iterations saved", flush=True)
-        remaining = total - done
-        if remaining <= 0:
+        if total - done <= 0:
             return
         segment += 1
-        seg_dir = HERE / f"{adapter_dir.name}_seg{segment}"
-        seg_dir.mkdir(exist_ok=True)
-        c = dict(cfg)
-        c["iters"] = remaining
-        c["adapter_path"] = str(seg_dir)
-        # new batch order per segment: mlx-lm shuffles with np.random.seed(seed), so the same seed made every resumed
-        # segment re-train the start of the same order (found 2026-11-15 on the Qwen3.5-35B run)
-        c["seed"] = int(cfg.get("seed", 0)) + 1000 * segment
-        if args.segment_val_batches:
-            c["val_batches"] = args.segment_val_batches
-        if done:
-            c["resume_adapter_file"] = str(adapter_dir / f"{done:07d}_adapters.safetensors")
-            sched = cfg["lr_schedule"]
-            u, updates_left = done // accum, remaining // accum
-            c["lr_schedule"] = {"name": "cosine_decay",
-                                "arguments": [lr_at(u, sched), max(1, updates_left), sched["arguments"][2]]}
-            if u < sched.get("warmup", 0):   # crashed during warm-up: redo the rest of it
-                c["lr_schedule"]["warmup"] = sched["warmup"] - u
-                c["lr_schedule"]["warmup_init"] = lr_at(u, sched)
-                c["lr_schedule"]["arguments"] = [sched["arguments"][0], max(1, updates_left - (sched["warmup"] - u)),
-                                                 sched["arguments"][2]]
-        shutil.copy(adapter_dir / "adapter_config.json", seg_dir / "adapter_config.json") \
-            if (adapter_dir / "adapter_config.json").exists() else None
-        run_cfg = HERE / f".resume_seg{segment}.yaml"
-        run_cfg.write_text(yaml.safe_dump(c, sort_keys=False))
+        run_cfg = next_segment()
     raise SystemExit(f"[train_resumable] gave up after {args.max_restarts} restarts ({done}/{total} iterations)")
 
 

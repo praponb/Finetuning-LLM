@@ -86,6 +86,10 @@ full round continued from q9df3 with 4,000 free template pairs on nested types, 
 Against q9df3-q4: fixed 149 vs. 147, complex 98 vs. 93, complex-shift 135 vs. 131, harness v2 8/50 vs. 6/50, failures
 115 vs. 130; v4 20 vs. 21 (accepted). See [Qwen3.5-9B q9g](#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted).
 
+**q9h** (2026-11-29, **not promoted**): one more round from q9gm-q4 on 4,500 free long multi-CTE / literal-dense pairs.
+It learned that form (100 held-out long pairs: 94 vs. 22), but every candidate lost hold-out queries (56–59 vs. 61), so
+q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [Qwen3.5-9B q9h](#qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest).
+
 **q9df3-q4** (2026-11-25, `latest` 2026-11-25 19:20 → 11-27 12:02, the rollback): Qwen3.5-9B, a weight merge of the polish round q9d, an
 ORPO round on its own Spark-checked mistakes (q9f) and a small loop-fix round (q9f2). It passes every part of the
 promotion rule: hold-out 61, v4 21, fixed 147, complex 93, complex-shift 131, failures 130 vs. 179 and name
@@ -377,6 +381,48 @@ v4 hold-out, correct results (lenient) by feature group:
 
 **v3 vs. v2:** v3 fixes 3 of v2's 6 hold-out failures (`GROUP BY 1` on a `CASE`, two unbalanced-parenthesis slips)
 with no regressions. On the test sample the two are tied (v2 286/300, v3 284/300).
+
+### Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted, q9gm-q4 stays `latest`
+
+On 2026-11-27 the owner asked for one more round from q9gm-q4, with free data only, aimed at long queries and syntax
+slips. Harness v2 Part 2 was 2/29 and real-style 0/74; most failures were broken brackets / quotes and undefined CTE
+DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](sql2pyspark-mlx/qwen35_pilot/q9h/README.md).
+
+1. **Exact starting point:** q9gm (0.5 q9df3 + 0.5 q9g, both rank 96) was rebuilt as one rank-192 LoRA. Its Q4 export
+   scored 61 / 20 / 149, the same as q9gm-q4.
+2. **Free long pairs** [`long_v21/`](sql2pyspark-mlx/long_v21/README.md):
+   - `longpipe`: 4–9 chained CTEs, each a PySpark DataFrame of the same name.
+   - `literals`: dense in decimal casts, JSON schemas / paths, quotes and regexes.
+   - 5,950 of 7,000 passed the type-strict Spark check.
+   - `dev_long`: 100 held-out long pairs, used only to compare candidates.
+3. **Training mix and run:**
+   - Mix `data_q9h`: 4,500 long_v21 + 1,500 unused nested_v20 + 511 pilot / `SELECT *` + 6,000 replay = 12,511 lines.
+     Leakage 0. The new pairs average 1,755 tokens.
+   - Training: 9,600 micro-batches, 24 h (2026-11-27 21:53 → 11-28 21:49), no divergence.
+   - The run hit Metal's resource limit 23 times. [`train_resumable.py`](sql2pyspark-mlx/train_resumable.py) gained `--continue` and
+     `--segment-save-every`, which doubled the effective speed.
+4. **Candidates:** q9h-q4, plus weight merges with q9gm at q9h weight 0.65 / 0.5 / 0.35 / 0.20 / 0.10.
+
+| Model | Hold-out (62) | v4 (25) | Fixed (150) | dev_long (100) | Harness v2 (50) | Quick gate |
+| --- | --- | --- | --- | --- | --- | --- |
+| **q9gm-q4** (`latest`) | **61** | 20 | **149** | 22 | 8 | pass |
+| q9hw10-q4 | 59 | 20 | **149** | 33 | **10** | fail |
+| q9hw20-q4 | 59 | **21** | 147 | 48 | **10** | fail |
+| q9hw35-q4 | 59 | 20 | 148 | 69 | **10** | fail |
+| q9hm-q4 (0.5) | 57 | 20 | 148 | 79 | 8 | fail |
+| q9hw65-q4 | 57 | 18 | 146 | **94** | 7 | fail |
+| q9h-q4 | 56 | 17 | 141 | **94** | 6 | fail |
+
+**Real-style (74, record only):** q9hw35-q4 **1/74** (the first pass for any model; code parses 57%, 3 run) and q9h-q4 0/74 (parses 53%), against q9gm-q4 0/74 (parses 41%). Some transfer, but long answers still fail at run time.
+
+**What went wrong:**
+- **`unionByName` bias from the generator:** every long_v21 `UNION ALL` stage was written with `unionByName`, which
+  raised its share of the union lines in the mix from 40% to 87%. Even the 10% blend then used it for a plain
+  `UNION` whose two sides have different column names (hold-out case 31). This is the first thing to fix in any next
+  round.
+- **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
+
+All q9h adapters, checkpoints, GGUFs and Ollama tags are kept.
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
@@ -1149,10 +1195,11 @@ sql2pyspark-mlx/   schemas.py, sqlspec.py, generate_dataset.py, advanced.py (v4�
                    complex_v16/ (10k complex pairs on the synthetic catalog + complex schema-shift set, 21k mix & v16 LoRA config; not promoted),
                    complex_v17/ (v15 mix + 4,000 complex_v16 pairs = 29k, v17 LoRA config + adapters; not promoted),
                    v18/ (v18avg adapter average + v18a config, adapters and log; v18a-q4 = rollback, `latest` 11-15 → 11-25),
-                   qwen35_pilot/ (Qwen3.5-9B: pilot, runs 2-9, q9a-q9f2, mlx-lm patches, polish / self-play / ORPO scripts, variants/ merges, q9g/ round; q9gm-q4 = `latest`),
+                   qwen35_pilot/ (Qwen3.5-9B: pilot, runs 2-9, q9a-q9f2, mlx-lm patches, polish / self-play / ORPO scripts, variants/ merges, q9g/ and q9h/ rounds; q9gm-q4 = `latest`),
                    qwen35moe/ (Qwen3.5-35B-A3B: MoE LoRA launcher, expert export fix, configs, logs; discarded),
                    realstyle_v19/ (Kimi-built real-style pairs: generator, 74-pair test set, eval_realstyle.py),
                    nested_v20/ (free template pairs for the harness gaps, type-strict Spark check; used by q9g; outputs git-ignored),
+                   long_v21/ (free long multi-CTE + literal-dense pairs, type-strict Spark check, dev_long set; used by q9h; outputs git-ignored),
                    harness_v20/ (Kimi-built harness-style training pairs, type-strict check; 2026-11-26 pilot: 37 pairs, outputs git-ignored),
                    runs/v2/ … runs/v7/ (adapters, configs, logs; v6/v7 data is in the git history too)
 sql2pyspark.gguf   Q8_0 GGUF of v18a (copied from the Ollama blob at the 2026-11-15 promotion); Ollama keeps its own copy of every tag
