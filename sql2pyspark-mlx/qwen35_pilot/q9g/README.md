@@ -115,7 +115,8 @@ The owner pre-approved promotion for this round only.
   ```
   The q9df3 GGUF has SHA-256 `f952a900…`.
 
-Kept:
+Kept at the time (the close-out cleanup on 2026-11-29 removed the fused models, the q9g0 / q9g / q9gw35 / q9gw65
+GGUFs and tags, and the mid-run checkpoints; q9gm-q4 and q9df3-q4 stay):
 - `adapters_q9g_init/` and `adapters_q9g/`. Their safetensors are git-ignored, ~520 MB each.
 - The fused models `variants/work/hf_q9g`, `hf_q9g0`, `hf_q9df3`, `hf_q9d`, `hf_q9f` and `hf_q9f2`.
 - The GGUFs and Ollama tags `q9g0-q4`, `q9g-q4`, `q9gm-q4`, `q9gw35-q4` and `q9gw65-q4`.

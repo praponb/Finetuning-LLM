@@ -124,13 +124,32 @@ the PySpark code raised an error, `rows` = the code ran but the rows differ, `sy
   need it.
 - **Bracket slips:** these are still the main syntax problem. Harness v2 syntax errors stayed at 14–21 of 50.
 
-## Kept (nothing deleted)
+## Kept after the close-out cleanup (2026-11-29)
 
-- `adapters_q9h_init/` (rank-192 q9gm) and `adapters_q9h/`, with the final adapter and the global checkpoints.
-  - The segment folders `adapters_q9h_seg2…25` (~200 GB) are kept too (owner 2026-11-28).
-  - All safetensors are git-ignored (~1 GB each).
-- The fused models `variants/work/hf_q9gm`, `hf_q9h0` and `hf_q9h`.
-- The GGUFs and Ollama tags `q9h0-q4`, `q9h-q4`, `q9hm-q4`, `q9hw65-q4`, `q9hw35-q4`, `q9hw20-q4` and `q9hw10-q4`.
+The owner kept **q9gm-q4 as production** and **q9hw35-q4 for future retraining**, then closed the work. The cleanup
+deleted:
+- the segment folders `adapters_q9h_seg2…25` and the mid-run checkpoints
+- the fused models `variants/work/hf_q9gm`, `hf_q9h0` and `hf_q9h`
+- the GGUFs and Ollama tags of the other q9h candidates (`q9h0`, `q9h`, `q9hm`, `q9hw65`, `q9hw20`, `q9hw10`)
+
+The record is [`../cleanup_2026-11-29.txt`](../cleanup_2026-11-29.txt). What remains:
+
+| Item | Where |
+| --- | --- |
+| q9hw35-q4 | Ollama tag `sql2pyspark:q9hw35-q4` (`3f5e52c60d13`) and `variants/gguf/q9hw35-q4.gguf` |
+| Start adapter (rank-192 q9gm) | `adapters_q9h_init/adapters.safetensors` (git-ignored, ~1 GB) |
+| Final q9h adapter (step 9,600) | `adapters_q9h/adapters.safetensors` (git-ignored, ~1 GB) |
+| Training mix | `data_q9h/` (in git) |
+
+**To rebuild q9hw35 or train from it.** q9hw35 = 0.65·q9gm + 0.35·q9h. Both adapters are rank-192 LoRAs on the same
+16 layers and scale, so q9hw35 is exactly one rank-384 LoRA:
+```bash
+cd sql2pyspark-mlx
+.venv/bin/python qwen35_pilot/q9g/combine_adapters.py qwen35_pilot/adapters_q9hw35 \
+  qwen35_pilot/adapters_q9h_init qwen35_pilot/adapters_q9h --weights 0.65 0.35
+# then fuse_adapter / to_f16 / quant / tag from qwen35_pilot/variants/export_lib.sh, or use it as resume_adapter_file
+```
+Before training from it, fix the long_v21 `unionByName` bias (see above).
 
 ## Files
 

@@ -409,7 +409,7 @@ DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](../sql2pyspark-ml
   round.
 - **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
 
-All q9h adapters, checkpoints, GGUFs and Ollama tags are kept.
+After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
