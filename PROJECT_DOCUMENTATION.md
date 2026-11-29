@@ -102,7 +102,7 @@ Finetuning-LLM/
 ├── Modelfile.qwen35              # Qwen3.5 template (empty think block) for sql2pyspark-q4.gguf
 ├── docker-compose.yml, docker/, .dockerignore   # Docker: app (with Java 17 + PySpark), tools, ollama
 ├── docs/                         # Detailed guides (INDEX.md + 01–08)
-├── deploy/                       # macmini/ (public site since 2026-11-08); former Ubuntu server: sql2pyspark.service, setup_server.sh, update_model.sh
+├── deploy/                       # macmini/ (public site since 2026-11-08); the former Ubuntu server files were removed 2026-11-29
 ├── sql2pyspark-mlx/              # Data synthesis, verification & MLX training
 │   ├── schemas.py                # 17 base + 5 extra train, 5 base + 1 extra hold-out tables & sample data
 │   ├── sqlspec.py                # Dual-rendering expression/query objects
@@ -174,7 +174,7 @@ Finetuning-LLM/
 └── llama.cpp/                    # Upstream checkout used for convert_hf_to_gguf.py
 ```
 
-The code is in the private GitHub repo `praponb/Finetuning-LLM`. `.gitignore` keeps model weights, generated data, venvs, `llama.cpp/`, `archive/` and `sql2pyspark-mlx/runs/` out of git; `archive/` (earlier experiments and the v1 model) and the legacy `mlx-env/` venv were deleted on 2026-09-27, and `sql2pyspark-hf/` can be deleted too (recreated by `make fuse`).
+The code is in the private GitHub repo `praponb/Finetuning-LLM`. `.gitignore` keeps model weights, generated data, venvs, `llama.cpp/`, `archive/` and `sql2pyspark-mlx/runs/` out of git; `archive/` (earlier experiments and the v1 model) and the legacy `mlx-env/` venv were deleted on 2026-09-27, and `sql2pyspark-hf/` can be deleted too (recreated by `make fuse`). The 2026-11-29 cleanup removed the LoRA adapters (except `v18/adapters_avg`, the v18a rollback), the training mixes (`train/valid/test.jsonl`) and the former Ubuntu deploy files from git and from its history; they stay on the Mac only.
 
 Details: [docs/06-file-catalog-and-reference.md](docs/06-file-catalog-and-reference.md).
 

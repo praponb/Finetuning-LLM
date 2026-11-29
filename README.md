@@ -1225,7 +1225,7 @@ eval/              build_holdout.py, holdout.jsonl, build_holdout_v4.py, holdout
                    results/ (+ v2-split/ … v8-repair/, v7-repair-rules/, v9-q4-repair/, inlist/, v11-heldout/, v12-heldout/, v13-heldout/, v14-heldout/, schema-shift/, complex-shift/, realstyle/), logs-repair-rules/, *.log
 docker/, docker-compose.yml, .dockerignore          Docker setup
 deploy/            macmini/: LaunchDaemons + install.sh for the public site on the Mac mini (since 2026-11-08);
-                   sql2pyspark.service, setup_server.sh, update_model.sh: the former Ubuntu server hosting (docs/08)
+                   (the former Ubuntu server files sql2pyspark.service, setup_server.sh, update_model.sh were removed on 2026-11-29)
 llama.cpp/         upstream checkout, used only for convert_hf_to_gguf.py
 ```
 
@@ -1240,4 +1240,4 @@ Cleanup on 2026-09-30: those leftovers (~21.6 GB), the Ollama tags `sql2pyspark:
 `latest` = v8 and v7) and the v2–v5 datasets in `runs/` (~760 MB, still in the git history) were removed. v2–v6 can be
 rebuilt from their adapters: `mlx_lm.fuse --adapter-path runs/vN/adapters` (v2–v5 with `--model mlx-community/Qwen2.5-Coder-3B-Instruct-4bit`), then `make gguf ollama TAG=vN`.
 
-The code is in the private GitHub repo `praponb/Finetuning-LLM`; `.gitignore` keeps large model binaries (`*.gguf`, `sql2pyspark-hf/`, `sql2pyspark-model/`), venvs, and `llama.cpp/` out of git, while data, raw pairs, run logs, configs, and adapters are tracked in plain git.
+The code is in the private GitHub repo `praponb/Finetuning-LLM`; `.gitignore` keeps large model binaries (`*.gguf`, `sql2pyspark-hf/`, `sql2pyspark-model/`), venvs, and `llama.cpp/` out of git, while raw pairs, run logs, configs and eval sets are tracked in plain git. Since the 2026-11-29 cleanup, LoRA adapters (except `v18/adapters_avg`, the v18a rollback) and the training mixes (`train/valid/test.jsonl`) are no longer in git or its history: they stay on the Mac only and each round's build script recreates its mix.

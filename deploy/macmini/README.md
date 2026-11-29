@@ -46,7 +46,7 @@ pkill -f "streamlit run app.py --server.port 8502"                          # re
 ```
 
 - **New model**: `ollama cp sql2pyspark:<tag> sql2pyspark:latest` (rollback: copy the previous tag back). The app
-  always asks for `latest`. `deploy/update_model.sh` is only for the old server.
+  always asks for `latest`.
 - **Code change**: pull/merge into `~/GitHub/Finetuning-LLM`, then `kickstart -k` the app.
 - Training on this Mac shares the GPU with the site; the training chain only unloads models, Ollama keeps running.
 
