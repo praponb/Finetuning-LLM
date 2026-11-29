@@ -33,3 +33,12 @@ sql2pyspark-mlx/harness_v20/pilot/
 sql2pyspark-mlx/harness_v20/pilot*.log
 # Spark scratch from the suites
 sql2pyspark_sql_suite/spark-warehouse/
+# repo cleanup 2026-11-29 (files kept on disk, removed from git + history):
+# LoRA adapters except the v18a rollback adapter, and the training mixes (rebuild with each round's build script)
+*.safetensors
+!sql2pyspark-mlx/v18/adapters_avg/adapters.safetensors
+sql2pyspark-mlx/**/train.jsonl
+sql2pyspark-mlx/**/valid.jsonl
+sql2pyspark-mlx/**/test.jsonl
+# editor settings
+.vscode/
