@@ -4,6 +4,18 @@ Welcome to the technical documentation for the **SQL → PySpark Fine-Tuning Pip
 
 **Status (2026-11-29):**
 
+- **Close-out cleanup (2026-11-29, owner):** the work is closed.
+  - **Kept on the Mac mini:**
+    - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
+      `v18a-q4` and `v18a`.
+    - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+    - Every round's final adapter (`adapters_*/adapters.safetensors`).
+  - **Deleted (~930 GB):**
+    - the restart-checkpoint folders and mid-run checkpoints
+    - the fused working models (`variants/work/`), `qwen35_pilot/gguf/` and `base_r5_fused/`
+    - the other candidate GGUFs and 54 Ollama tags
+  - Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](../sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt).
+
 - **Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted:** one more round from q9gm-q4 (rebuilt exactly as one rank-192 LoRA) on 4,500 free long multi-CTE / literal-dense pairs ([long_v21](../sql2pyspark-mlx/long_v21/README.md)), no Kimi spend. The long form is learned (`dev_long` 94/100 vs. 22), and the blends at q9h weight 0.10–0.35 reach harness v2 **10/50** (q9gm 8), but every candidate loses hold-out queries (56–59 vs. 61). The main cause is a `unionByName` bias from the generator. **q9gm-q4 stays `latest`.** Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest) and [q9h](../sql2pyspark-mlx/qwen35_pilot/q9h/README.md).
 
 - **Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted:** one more full round continued from q9df3 (rebuilt exactly as one rank-96 LoRA) on 4,000 free template pairs ([nested_v20](../sql2pyspark-mlx/nested_v20/README.md)) for the harness v2 gaps, no Kimi spend. The 50/50 merge **q9gm-q4** (q9g + q9df3) vs. q9df3-q4: hold-out 61 / 61, v4 20 / 21 (accepted), fixed **149** / 147, complex **98** / 93, complex-shift **135** / 131, harness v2 **8/50** / 6/50, failures **115** / 130. `latest` since 2026-11-27 12:02 Bangkok time; root `sql2pyspark-q4.gguf` = q9gm-q4; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`. See [Evaluation](04-evaluation-and-benchmarking.md#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted) and [q9g](../sql2pyspark-mlx/qwen35_pilot/q9g/README.md).

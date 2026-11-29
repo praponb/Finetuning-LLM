@@ -6,6 +6,18 @@ layers are linear attention (Gated DeltaNet) and every 4th is full attention, wi
 answers "can we train, export and serve it?" before anyone spends days on a full run. It does **not** compare quality:
 400 iterations are 1/12 of a v15-sized run.
 
+**Close-out cleanup (2026-11-29, owner):** the work is closed.
+- **Kept on the Mac mini:**
+  - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
+    `v18a-q4` and `v18a`.
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+  - Every round's final adapter (`adapters_*/adapters.safetensors`).
+- **Deleted (~930 GB):**
+  - the restart-checkpoint folders and mid-run checkpoints
+  - the fused working models (`variants/work/`), `qwen35_pilot/gguf/` and `base_r5_fused/`
+  - the other candidate GGUFs and 54 Ollama tags
+- Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](./cleanup_2026-11-29.txt).
+
 **`sql2pyspark:latest` = q9gm-q4 from this folder since 2026-11-27 12:02 Bangkok time** (q9df3-q4 2026-11-25 → 11-27, the rollback; v18a-q4 2026-11-15 → 11-25). The root `sql2pyspark-q4.gguf` = q9gm-q4; `sql2pyspark.gguf` stays v18a Q8_0.
 
 ## Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted, q9gm-q4 stays `latest`
@@ -48,7 +60,7 @@ DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](./q9h/README.md).
   round.
 - **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
 
-All q9h adapters, checkpoints, GGUFs and Ollama tags are kept.
+After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 

@@ -7,6 +7,18 @@ Spark SQL into idiomatic PySpark DataFrame code, then serves it with **Ollama** 
 > [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) is the single-file technical guide;
 > [docs/INDEX.md](docs/INDEX.md) indexes the modular guides (architecture, data, training, evaluation, serving, file catalog, runbook).
 
+**Close-out cleanup (2026-11-29, owner):** the work is closed.
+- **Kept on the Mac mini:**
+  - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
+    `v18a-q4` and `v18a`.
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+  - Every round's final adapter (`adapters_*/adapters.safetensors`).
+- **Deleted (~930 GB):**
+  - the restart-checkpoint folders and mid-run checkpoints
+  - the fused working models (`variants/work/`), `qwen35_pilot/gguf/` and `base_r5_fused/`
+  - the other candidate GGUFs and 54 Ollama tags
+- Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt).
+
 **Models in use:** on the **Mac mini**, `sql2pyspark:latest` = **q9gm-q4** (Qwen3.5-9B) since 2026-11-27 12:02 Bangkok time
 (`ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest`; see [Qwen3.5-9B q9g](#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted);
 roll back with `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`; q9df3-q4 was `latest` 2026-11-25 → 11-27, v18a-q4
@@ -422,7 +434,7 @@ DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](sql2pyspark-mlx/q
   round.
 - **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
 
-All q9h adapters, checkpoints, GGUFs and Ollama tags are kept.
+After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
