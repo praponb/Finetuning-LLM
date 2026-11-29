@@ -174,7 +174,7 @@ Finetuning-LLM/
 └── llama.cpp/                    # Upstream checkout used for convert_hf_to_gguf.py
 ```
 
-The code is in the private GitHub repo `praponb/Finetuning-LLM`. `.gitignore` keeps model weights, generated data, venvs, `llama.cpp/`, `archive/` and `sql2pyspark-mlx/runs/` out of git; `archive/` (earlier experiments and the v1 model) and the legacy `mlx-env/` venv were deleted on 2026-09-27, and `sql2pyspark-hf/` can be deleted too (recreated by `make fuse`). The 2026-11-29 cleanup removed the LoRA adapters (except `v18/adapters_avg`, the v18a rollback), the training mixes (`train/valid/test.jsonl`) and the former Ubuntu deploy files from git and from its history; they stay on the Mac only.
+The code is in the public GitHub repo `praponb/Finetuning-LLM` (https://github.com/praponb/Finetuning-LLM). `.gitignore` keeps model weights, generated data, venvs, `llama.cpp/`, `archive/` and `sql2pyspark-mlx/runs/` out of git; `archive/` (earlier experiments and the v1 model) and the legacy `mlx-env/` venv were deleted on 2026-09-27, and `sql2pyspark-hf/` can be deleted too (recreated by `make fuse`). The 2026-11-29 cleanup removed the LoRA adapters (except `v18/adapters_avg`, the v18a rollback), the training mixes (`train/valid/test.jsonl`) and the former Ubuntu deploy files from git and from its history; they stay on the Mac only.
 
 Details: [docs/06-file-catalog-and-reference.md](docs/06-file-catalog-and-reference.md).
 
