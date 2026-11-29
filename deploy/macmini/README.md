@@ -10,6 +10,9 @@ and run as `praponb`:
 | `com.praponb.sql2pyspark` | Streamlit `app.py` from `~/GitHub/Finetuning-LLM`, the project venv | 127.0.0.1:8502 |
 | `com.praponb.cloudflared-sql2pyspark` | Cloudflare Tunnel `sql2pyspark` (`1f233bc8…`), config `~/.cloudflared/sql2pyspark-config.yml` | — |
 
+cloudflared (Homebrew) was updated to 2026.11.2 on 2026-11-29 (`brew upgrade cloudflared`). Both tunnels (sql2pyspark,
+metalsql) were restarted on it by killing their processes; launchd's KeepAlive starts them again within seconds.
+
 **Restarting (FileVault is on; owner 2026-11-29: keep it on).**
 - **Planned restart:** use `sudo restart`, which runs [`restart`](restart) → `fdesetup authrestart`. It asks for your
   password once, then the disk unlocks itself at boot and the daemons bring the sites back without anyone at the Mac.
