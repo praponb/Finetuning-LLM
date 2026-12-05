@@ -499,6 +499,10 @@ def stg_dedup(g: G):
 
 
 def stg_union(g: G):
+    """UNION ALL (or UNION) of two disjoint filters. SQL set operations match columns by POSITION, so the reference
+    uses `.union(...)`; q9h learned `.unionByName(...)` here even though the names line up, and then failed holdout031
+    (`SELECT city ... UNION SELECT hospital ...`) with an AnalysisException. Half the pairs rename 1-2 columns of the
+    right branch: positional union is then the only correct form (unionByName errors or picks the wrong values)."""
     c, r, cur = g.c, g.r, g.cur
     nums = cur.of("int", "dbl", "big")
     if not nums:
@@ -509,12 +513,25 @@ def stg_union(g: G):
     hi, lo = r.choice([("high", "low"), ("top", "rest"), ("large", "small")])
     cols = [n for n, k in cur.cols if k not in COMPLEX and k != "arrc"]
     name = g.nm(r.choice(["segmented", f"{cur.name}_segments", "split_rows"]))
-    sql = (f"SELECT {sq(hi)} AS {seg}, {', '.join(cols)}\nFROM {cur.name}\nWHERE {x} >= {th}\nUNION ALL\n"
-           f"SELECT {sq(lo)} AS {seg}, {', '.join(cols)}\nFROM {cur.name}\nWHERE {x} < {th} OR {x} IS NULL")
+    distinct = r.random() < 0.35
+    right = {}
+    if r.random() < 0.5:
+        for y in r.sample(cols, r.randint(1, min(2, len(cols)))):
+            z = f"{y}_b"
+            while z in cols or z in right.values():
+                z += "_x"
+            right[y] = z
+    sel2_items = [f'F.lit({q(lo)}).alias("{seg}")'] + [
+        f'F.col({q(y)}).alias({q(right[y])})' if y in right else q(y) for y in cols]
+    sql_right = [f"{y} AS {right[y]}" if y in right else y for y in cols]
+    sql = (f"SELECT {sq(hi)} AS {seg}, {', '.join(cols)}\nFROM {cur.name}\nWHERE {x} >= {th}\n"
+           f"{'UNION' if distinct else 'UNION ALL'}\n"
+           f"SELECT {sq(lo)} AS {seg}, {', '.join(sql_right)}\nFROM {cur.name}\nWHERE {x} < {th} OR {x} IS NULL")
     sel = pysel([f'F.lit({q(hi)}).alias("{seg}")'] + [q(y) for y in cols])
-    sel2 = pysel([f'F.lit({q(lo)}).alias("{seg}")'] + [q(y) for y in cols])
-    code = (f"(\n    {cur.name}\n    .filter(F.col(\"{x}\") >= {th})\n    {sel}\n    .unionByName(\n        {cur.name}\n"
-            f"        .filter((F.col(\"{x}\") < {th}) | F.col(\"{x}\").isNull())\n        " + sel2.replace("\n", "\n    ") + "\n    )\n)")
+    sel2 = pysel(sel2_items)
+    code = (f"(\n    {cur.name}\n    .filter(F.col(\"{x}\") >= {th})\n    {sel}\n    .union(\n        {cur.name}\n"
+            f"        .filter((F.col(\"{x}\") < {th}) | F.col(\"{x}\").isNull())\n        " + sel2.replace("\n", "\n    ") +
+            "\n    )" + (".distinct()" if distinct else "") + "\n)")
     kinds = dict(cur.cols)
     return g.add(name, sql, code, [(seg, "cat")] + [(y, kinds[y]) for y in cols], cur.grain + [seg])
 

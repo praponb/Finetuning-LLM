@@ -119,7 +119,7 @@ Finetuning-LLM/
 │   ├── complex_v16/              # complex_v8 generator on the synthetic catalog: 10k complex pairs + 300 complex schema-shift pairs (21k mix), v16 LoRA config + adapters (not promoted)
 │   ├── complex_v17/              # v15 mix + 4,000 complex_v16 pairs (29k), v17 LoRA config + adapters (not promoted)
 │   ├── v18/                      # v18avg (adapter average) + v18a config, adapters, log; v18a-q4 = latest 2026-11-15 → 11-25 (rollback)
-│   ├── qwen35_pilot/             # Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09..12), run q9a (2026-11-17/18), polish rounds q9b-q9d (2026-11-20..22), q9e → q9df3 (2026-11-22..25: self-play, ORPO, variants/ weight merges), q9g/ (2026-11-26..27), q9h/ (2026-11-27..29, not promoted), mlx-lm patches, builders, results; q9gm-q4 = latest since 2026-11-27
+│   ├── qwen35_pilot/             # Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09..12), run q9a (2026-11-17/18), polish rounds q9b-q9d (2026-11-20..22), q9e → q9df3 (2026-11-22..25: self-play, ORPO, variants/ weight merges), q9g/ (2026-11-26..27), q9h/ (2026-11-27..29, not promoted), q9i/ (2026-12-05/06, fix round, not promoted), mlx-lm patches, builders, results; q9gm-q4 = latest since 2026-11-27
 │   ├── qwen35moe/                # Qwen3.5-35B-A3B (2026-11-15..17): MoE LoRA launcher, expert export fix, configs, logs; discarded
 │   ├── realstyle_v19/            # Kimi-built real-style pairs: generator, 74-pair test set, eval_realstyle.py
 │   ├── handwritten_pairs.py      # 105 curated pairs
@@ -305,6 +305,11 @@ Whole signatures are held out for validation (10%) and test (5%). A signature is
 
 - **Setup** ([qwen35_pilot/q9h/README.md](sql2pyspark-mlx/qwen35_pilot/q9h/README.md)): one more round from q9gm-q4 with free data only, aimed at long queries and syntax slips. q9gm was rebuilt exactly as one rank-192 LoRA (Q4 export 61 / 20 / 149, the same as q9gm-q4). Training pairs: 4,500 long multi-CTE / literal-dense pairs from [long_v21](sql2pyspark-mlx/long_v21/README.md) (type-strict Spark-checked), plus 1,500 unused nested_v20 pairs and 6,000 replay. 9,600 micro-batches in 24 h; `train_resumable.py` gained `--continue` / `--segment-save-every` after Metal resource-limit aborts every ~300 steps.
 - **Outcome**: the long form is learned (`dev_long` 94/100 vs. q9gm 22), and merges with q9gm at q9h weight 0.10–0.35 reach harness v2 10/50 (q9gm 8). But every candidate loses hold-out queries (56–59 vs. 61), mostly from a `unionByName` bias in the generated pairs. **Not promoted**; q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74.
+
+### Qwen3.5-9B q9i (2026-12-05 → 12-06) — fix round, not promoted
+
+- **Setup** ([qwen35_pilot/q9i/README.md](sql2pyspark-mlx/qwen35_pilot/q9i/README.md)): the owner's pending item #2 — fix the [long_v21](sql2pyspark-mlx/long_v21/generate.py) `UNION` bias, then retrain or reblend q9h. `stg_union` now writes positional `.union(...)` (35% `UNION` distinct, half with renamed right-branch columns, so `unionByName` errors), and a q9f2-style ORPO round continued from `adapters_q9h` on 327 self-play preference pairs from 400 fresh UNION / pct-of-total prompts (q9h fails 363 of them); replay = 1,600 corrected long pairs + 3,400 `data_q9g` lines.
+- **Outcome**: hold-out pre-screen over the blends: 60 at q9i weight 0.10, **61 at 0.20**, 60 at 0.35 / 0.50. **q9iw20-q4** (0.80 q9gm + 0.20 q9i) passes the quick gate (hold-out 61, v4 22, fixed 148, dev_long **52**, harness v2 **11**, 0 loops) and the full evals are better than q9gm (failures **109** vs. 115, harness v1 9 vs. 6, real-style **1** vs. 0, complex 99, complex-shift 137, schema-shift 190), but v12 held-out is **247 vs. 249 (−2)** — one more than the ±1 clean tolerance — so it was **not promoted** (owner rule applied strictly; q9gm-q4 stays `latest`). Both target cases are fixed: holdout031 now uses positional `.union`, holdout041 has balanced brackets.
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 = `latest` since 2026-11-27
 

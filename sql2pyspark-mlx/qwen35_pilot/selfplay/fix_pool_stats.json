@@ -1,0 +1,15 @@
+{
+  "skip_rows": 94,
+  "ok": 400,
+  "cat": 141,
+  "union_distinct": 155,
+  "union_pos": 260,
+  "union_all": 105,
+  "int": 73,
+  "double": 46,
+  "tries_union_pos": 538,
+  "share_join": 80,
+  "share_single": 60,
+  "skip_dup": 96,
+  "tries_share": 236
+}
