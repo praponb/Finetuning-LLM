@@ -31,7 +31,7 @@ pairs for the same forms, free of charge (no Kimi API).
     - `EXISTS` / `NOT EXISTS` → `left_semi` / `left_anti`
     - attach / look-back joins
     - `ROW_NUMBER` dedup
-    - `UNION ALL` → `unionByName`
+    - `UNION [ALL]` → positional `.union(...)` (fixed 2026-12-05)
     - a final `SELECT` + `ORDER BY`
 
     About half of the SQL is lowercase.
@@ -64,9 +64,12 @@ zsh long_v21/build.sh        # 7,000 candidates (seed 21) + 180 dev candidates (
   (q9h-q4).
 - **Little transfer:** harness v2 reached 10/50 at best, against 8 before.
 - **Hold-out dropped:** it fell to 56–59 of 62, below the promotion rule, so nothing was promoted.
-- **Known bias, fix first next time:** every `UNION ALL` stage was written with `unionByName`. That raised its share
-  of the union lines in the training mix from 40% to 87% (780 of 894 lines). The q9h models then wrote `unionByName`
-  for a plain `UNION` whose two sides have different column names (hold-out case 31), which fails. SQL `UNION`
-  matches columns by position, so `.union()` is the faithful translation, and the generator should use it.
+- **Fixed 2026-12-05 (q9i):** every `UNION ALL` stage used to be written with `unionByName`. That raised its share of
+  the union lines in the training mix from 40% to 87%, and the q9h models then wrote `unionByName` for a plain
+  `UNION` whose two sides have different column names (hold-out case 31), which fails. `stg_union` now writes
+  positional `.union(...)`; 35% of pairs use `UNION` (distinct) and half rename 1–2 right-branch columns, so
+  `unionByName` is not even a correct answer there. Rebuild: 5,950/7,000 verified, 460 UNION pairs, **0
+  `unionByName`**. Together with a self-play ORPO round this fixed both q9h hold-out misses (031 and 041); see
+  [`../qwen35_pilot/q9i/`](../qwen35_pilot/q9i/README.md).
 
 Outputs in `raw/` are git-ignored. The mix is built by `qwen35_pilot/polishmix/build_q9h.py`.

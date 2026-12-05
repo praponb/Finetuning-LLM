@@ -10,8 +10,8 @@ Spark SQL into idiomatic PySpark DataFrame code, then serves it with **Ollama** 
 **Close-out cleanup (2026-11-29, owner):** the work is closed.
 - **Kept on the Mac mini:**
   - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
-    `v18a-q4` and `v18a`.
-  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+    `v18a-q4`, `v18a` and (since 2026-12-06) `q9iw20-q4` (q9i candidate).
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3,q9iw20}-q4.gguf` and the two root GGUFs.
   - Every round's final adapter (`adapters_*/adapters.safetensors`).
 - **Deleted (~930 GB):**
   - the restart-checkpoint folders and mid-run checkpoints
@@ -101,6 +101,13 @@ Against q9df3-q4: fixed 149 vs. 147, complex 98 vs. 93, complex-shift 135 vs. 13
 **q9h** (2026-11-29, **not promoted**): one more round from q9gm-q4 on 4,500 free long multi-CTE / literal-dense pairs.
 It learned that form (100 held-out long pairs: 94 vs. 22), but every candidate lost hold-out queries (56–59 vs. 61), so
 q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [Qwen3.5-9B q9h](#qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest).
+
+**q9i** (2026-12-06, **not promoted**): item #2 of the pending list — the quick fix for q9h's two hold-out misses.
+The long_v21 generator now writes positional `.union` instead of `unionByName`, and a q9f2-style ORPO round from q9h on
+400 self-play prompts fixed holdout031 (different-named `UNION`) and holdout041 (one-bracket slip). **q9iw20-q4**
+(0.80 q9gm + 0.20 q9i) passes the quick gate (hold-out 61, v4 22, fixed 148, dev_long 52, harness v2 11) and beats
+q9gm on failures 109 vs. 115, harness v1 9 vs. 6 and real-style 1 vs. 0 — but v12 held-out drops 2 (247 vs. 249), so
+it is not clean and **q9gm-q4 stays `latest`**. See [Qwen3.5-9B q9i](#qwen35-9b-q9i-2026-12-05--12-06--not-promoted-q9gm-q4-stays-latest).
 
 **q9df3-q4** (2026-11-25, `latest` 2026-11-25 19:20 → 11-27 12:02, the rollback): Qwen3.5-9B, a weight merge of the polish round q9d, an
 ORPO round on its own Spark-checked mistakes (q9f) and a small loop-fix round (q9f2). It passes every part of the
@@ -435,6 +442,47 @@ DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](sql2pyspark-mlx/q
 - **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
 
 After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
+
+### Qwen3.5-9B q9i (2026-12-05 → 12-06) — not promoted, q9gm-q4 stays `latest`
+
+The fix round for q9h's two hold-out misses (owner's pending item #2). Full record:
+[`qwen35_pilot/q9i/`](sql2pyspark-mlx/qwen35_pilot/q9i/README.md).
+
+1. **Generator fix** ([`long_v21/generate.py`](sql2pyspark-mlx/long_v21/generate.py)): `stg_union` now writes
+   `.union(...)` (positional) for `UNION [ALL]`, 35% of pairs use `UNION` → `.union(...).distinct()`, and half rename
+   1–2 right-branch columns so `unionByName` errors (the holdout031 shape). Rebuild: 5,950/7,000 verified, 460 UNION
+   pairs, **0 `unionByName`**.
+2. **Self-play fix data** ([`selfplay/fix_gen.py`](sql2pyspark-mlx/qwen35_pilot/selfplay/fix_gen.py)): 400 short
+   Spark-verified prompts on training tables — 260 positional UNIONs + 140 pct-of-total windows. q9h-q4 fails 363 of
+   them (223/260 UNION, 140/140 windows). → 327 preference pairs + replay (corrected long pairs + `data_q9g`).
+3. **ORPO** from `adapters_q9h`: 1,200 micro-batches, lr 3e-6 → 3e-7, held-out preference accuracy 0.0 → **36/36**,
+   margin −3.49 → +7.38, peak 14 GB, no Metal restarts.
+4. **Blends** with the exact q9gm adapter: hold-out 60 (w0.10), **61 (w0.20)**, 60 (w0.35 and w0.50). **q9iw20-q4**
+   passes the quick gate.
+
+| Set | q9gm-q4 (`latest`) | q9iw20-q4 | Δ |
+| --- | --- | --- | --- |
+| Hold-out (62) | 61 | 61 | 0 |
+| v4 hold-out (25) | 20 | **22** | +2 |
+| Fixed (150) | 149 | 148 | −1 |
+| Dev (100) | 95 | 95 | 0 |
+| dev_long (100) | 22 | **52** | **+30** |
+| Harness v2 (50) / v1 (21) | 8 / 6 | **11 / 9** | +3 / +3 |
+| complex_v8 (100) | 98 | **99** | +1 |
+| complex-shift (150) | 135 | **137** | +2 |
+| schema-shift (200) | 187 | **190** | +3 |
+| targeted v11 / v12 (300 / 250) | 297 / 249 | 297 / **247** | 0 / **−2** |
+| targeted v13 / v14 (150 / 200) | 150 / 200 | 150 / 200 | 0 |
+| `IN` / `NOT IN` (50) | 50 | 50 | 0 |
+| Real queries (4) / real-style (74) | 0 / 0 | 0 / **1** | +1 |
+| **Failures, all sets** (name slips) | 115 (34) | **109** (37) | **−6** |
+
+- The candidate is **better** (harness v2 ≥ 10, real-style ≥ 1, dev_long +30, failures ≤ 120) but **not clean**: v12
+  is 2 below q9gm (tolerance 1), so it was **not promoted** (owner rule applied strictly while away).
+- Both target replies are correct now: holdout031 uses `.select("city").union(...select("hospital"))`; holdout041 has
+  balanced brackets around `F.sum("total_fee").over(Window.partitionBy())`.
+- Kept for a follow-up: `adapters_q9i/`, `adapters_q9iw20-q4/`, `variants/gguf/q9iw20-q4.gguf` and the tag
+  `sql2pyspark:q9iw20-q4`.
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 
@@ -1207,7 +1255,7 @@ sql2pyspark-mlx/   schemas.py, sqlspec.py, generate_dataset.py, advanced.py (v4�
                    complex_v16/ (10k complex pairs on the synthetic catalog + complex schema-shift set, 21k mix & v16 LoRA config; not promoted),
                    complex_v17/ (v15 mix + 4,000 complex_v16 pairs = 29k, v17 LoRA config + adapters; not promoted),
                    v18/ (v18avg adapter average + v18a config, adapters and log; v18a-q4 = rollback, `latest` 11-15 → 11-25),
-                   qwen35_pilot/ (Qwen3.5-9B: pilot, runs 2-9, q9a-q9f2, mlx-lm patches, polish / self-play / ORPO scripts, variants/ merges, q9g/ and q9h/ rounds; q9gm-q4 = `latest`),
+                   qwen35_pilot/ (Qwen3.5-9B: pilot, runs 2-9, q9a-q9f2, mlx-lm patches, polish / self-play / ORPO scripts, variants/ merges, q9g/ q9h/ and q9i/ rounds; q9gm-q4 = `latest`),
                    qwen35moe/ (Qwen3.5-35B-A3B: MoE LoRA launcher, expert export fix, configs, logs; discarded),
                    realstyle_v19/ (Kimi-built real-style pairs: generator, 74-pair test set, eval_realstyle.py),
                    nested_v20/ (free template pairs for the harness gaps, type-strict Spark check; used by q9g; outputs git-ignored),

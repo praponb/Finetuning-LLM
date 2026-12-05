@@ -1,0 +1,12 @@
+{
+  "queries": 400,
+  "greedy_fail": 363,
+  "type_name": 297,
+  "chosen_reference": 363,
+  "type_py_error": 59,
+  "type_columns": 7,
+  "pairs": 363,
+  "pairs_train": 327,
+  "pairs_valid": 36,
+  "queries_with_pairs": 363
+}
