@@ -1,4 +1,4 @@
-# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) , q9g (2026-11-26 → 11-27, q9gm-q4 = `latest`) and q9h (2026-11-27 → 11-29, not promoted)
+# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) , q9g (2026-11-26 → 11-27, q9gm-q4 = `latest`), q9h (2026-11-27 → 11-29, not promoted) and q9i (2026-12-05 → 12-06, fix round, not promoted)
 
 Qwen3.8's smallest model is 27B (4-bit MLX 16.1 GB): too big for the 16 GB M2 and the 13 GB server. The closest
 newer base that fits is **Qwen3.5-9B** (`mlx-community/Qwen3.5-9B-4bit`, 6.0 GB): a hybrid model where 3 of every 4
@@ -9,8 +9,8 @@ answers "can we train, export and serve it?" before anyone spends days on a full
 **Close-out cleanup (2026-11-29, owner):** the work is closed.
 - **Kept on the Mac mini:**
   - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
-    `v18a-q4` and `v18a`.
-  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+    `v18a-q4`, `v18a` and (since 2026-12-06) `q9iw20-q4` (q9i candidate).
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3,q9iw20}-q4.gguf` and the two root GGUFs.
   - Every round's final adapter (`adapters_*/adapters.safetensors`).
 - **Deleted (~930 GB):**
   - the restart-checkpoint folders and mid-run checkpoints
@@ -61,6 +61,21 @@ DataFrames in long answers. Full record: [`qwen35_pilot/q9h/`](./q9h/README.md).
 - **Bracket slips:** still the main syntax problem (harness v2 syntax errors 14–21 of 50).
 
 After the close-out cleanup (2026-11-29), only q9hw35-q4 (Ollama tag + GGUF, kept for future retraining) and the two adapters that rebuild it (`adapters_q9h_init/`, `adapters_q9h/` final) remain from this round.
+
+## Qwen3.5-9B q9i (2026-12-05 → 12-06) — fix round, not promoted, q9gm-q4 stays `latest`
+
+The owner's pending item #2: fix the `long_v21` `UNION` bias, then retrain or reblend q9h. Full record:
+[`q9i/`](./q9i/README.md).
+
+- **Generator fix:** `stg_union` now writes positional `.union(...)`; 35% `UNION` distinct; half rename right-branch
+  columns so `unionByName` errors. Rebuild 5,950/7,000 verified, 460 UNION pairs, **0 `unionByName`**.
+- **Self-play + ORPO:** 400 fresh UNION / pct-of-total prompts (q9h fails 363) → 327 preference pairs; 1,200
+  micro-batches from `adapters_q9h`, held-out preference accuracy 0.0 → **36/36**.
+- **Blends:** hold-out 60 (q9i weight 0.10), **61 (0.20)**, 60 (0.35 / 0.50). **q9iw20-q4** passes the quick gate
+  (v4 22, fixed 148, `dev_long` 52, harness v2 11) and the full evals are better than q9gm (failures **109** vs. 115,
+  harness v1 9 vs. 6, real-style **1** vs. 0, complex 99, complex-shift 137, schema-shift 190), but **v12 247 vs. 249
+  (−2)** breaks the ±1 clean tolerance → **not promoted** (q9gm-q4 stays `latest`). Both target cases are fixed.
+- **Kept:** `adapters_q9i/`, `adapters_q9iw20-q4/`, `variants/gguf/q9iw20-q4.gguf`, tag `sql2pyspark:q9iw20-q4`.
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 

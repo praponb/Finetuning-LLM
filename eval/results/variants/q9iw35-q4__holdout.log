@@ -1,0 +1,17 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 17:46:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  10/62  lenient match 10/10  (24s)
+  20/62  lenient match 20/20  (56s)
+  30/62  lenient match 30/30  (90s)
+  40/62  lenient match 39/40  (129s)
+  50/62  lenient match 49/50  (175s)
+  60/62  lenient match 58/60  (214s)
+  62/62  lenient match 60/62  (222s)
+
+sql2pyspark:q9iw35-q4 on holdout.jsonl (n=62)
+  strict : syntax 100.0%  runs 100.0%  match 96.8%
+  lenient: syntax 100.0%  runs 100.0%  match 96.8%
+  results -> eval/results/variants/q9iw35-q4__holdout.json
