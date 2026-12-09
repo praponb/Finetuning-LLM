@@ -1,2 +1,0 @@
-SELECT city
-FROM suppliers;

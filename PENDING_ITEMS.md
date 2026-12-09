@@ -1,6 +1,6 @@
 # Pending items
 
-Last updated: 2026-12-09 14:06 Bangkok time
+Last updated: 2026-12-09 14:15 Bangkok time
 
 Nothing is required right now. Every item below is optional.
 
@@ -9,7 +9,7 @@ Nothing is required right now. Every item below is optional.
 | Area | State |
 |---|---|
 | GitHub | Public repo `praponb/Finetuning-LLM`. The q9i2 → q9r3 campaign is committed on `b_pbv_main` and merged to `main` via this round's PR. |
-| Repo cleanup (2026-11-29) | Done. Old LoRA adapters and training mixes removed from git and history; files stay on the Mac. PRs #58/#59 merged; the pre-rewrite backup was deleted; the secret scan found nothing. |
+| Repo cleanup (2026-11-29) | Done. Old LoRA adapters and training mixes removed from git and history; files stay on the Mac. PRs #58/#59 merged; the pre-rewrite backup was deleted; the secret scan found nothing. 2026-12-09: the 66,210 per-pair `raw_pairs/` `.sql`/`.py` files were removed from git (the consolidated `verified.jsonl`, meta and reports stay; per-pair files are rebuildable and now git-ignored). |
 | Model work (2026-12-09) | Done. Three targeted fix rounds after q9i: **q9r3w24-q4 promoted** (failures 103 vs. q9gm 115, name slips 29 vs. 34, fixed 149, complex 100/100, schema 192/200, v4 21, v12 249, harness v2 10, real-style 1). Nothing running. |
 | Production model | `sql2pyspark:latest` = **q9r3w24-q4** (`6d3ca07e4957`, since 2026-12-09 ~12:00). Rollback: `q9gm-q4`. Root `sql2pyspark-q4.gguf` = q9r3w24-q4; `sql2pyspark.gguf` stays v18a Q8_0. |
 | Other Ollama tags | `q9r3w24-q4`, `q9gm-q4`, `q9hw35-q4`, `q9df3-q4`, `v18a-q4`, `v18a` |
@@ -21,8 +21,7 @@ Nothing is required right now. Every item below is optional.
 | # | Item | Who | Notes |
 |---|---|---|---|
 | 1 | Ask GitHub Support to drop the old data still held by past PRs | Owner | GitHub keeps reporting about 1.25 GB until then (the branches are about 205 MiB). Likely declined, because Support only removes sensitive data. Ticket details below. |
-| 2 | Remove `raw_pairs/` from the repo | Owner decides | 66K per-pair `.sql`/`.py` files kept on purpose (`sql2pyspark-mlx/raw_pairs/`, `sql2pyspark-mlx/complex_v8/raw_pairs/`). Each pair is also in `verified.jsonl`. |
-| 3 | Long-query round (item 3) | Owner decides | **BLOCKED on Kimi credit.** The approved ~$50 pilot generated only **16 of 300** verified long pairs ($4.53 spent) — 284 cases failed with HTTP 429 (199 rate limits + 85 "credit balance is running low"); the account balance is 0 (`cash_balance −1.24`). Closed out; the 16 pairs and the pipeline are kept (`qwen35_pilot/q9r4/`, `lora_config_q9r4.yaml`). Once funded, rerun the generator with 4–6 workers to the same $50 cap (it skips the 16 kept cases), then train/screen/evaluate; auto-promote if clean + better than q9r3w24 (record: `qwen35_pilot/q9r4/README.md`). |
+| 2 | Long-query round (was item 3) | Owner decides | **BLOCKED on Kimi credit.** The approved ~$50 pilot generated only **16 of 300** verified long pairs ($4.53 spent) — 284 cases failed with HTTP 429 (199 rate limits + 85 "credit balance is running low"); the account balance is 0 (`cash_balance −1.24`). Closed out; the 16 pairs and the pipeline are kept (`qwen35_pilot/q9r4/`, `lora_config_q9r4.yaml`). Once funded, rerun the generator with 4–6 workers to the same $50 cap (it skips the 16 kept cases), then train/screen/evaluate; auto-promote if clean + better than q9r3w24 (record: `qwen35_pilot/q9r4/README.md`). |
 
 ## GitHub Support ticket details (item 1)
 
