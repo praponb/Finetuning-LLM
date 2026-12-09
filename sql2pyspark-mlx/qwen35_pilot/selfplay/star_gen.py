@@ -131,6 +131,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=400)
     ap.add_argument("--seed", type=int, default=2041)
+    ap.add_argument("--out", default=str(HERE / "star_pool.jsonl"))
     a = ap.parse_args()
     rng.seed(a.seed)
     sys.path.insert(0, str(HERE))
@@ -168,8 +169,13 @@ def main() -> None:
         stats.update(feats)
         pool.append({"id": f"st{len(pool):04d}", "source": "star_gen", "sql": sql, "order_cols": order_cols,
                      "reference": f"```python\n{code}```", "system": system, "features": feats})
-    (HERE / "star_pool.jsonl").write_text("".join(json.dumps(x) + "\n" for x in pool))
-    (HERE / "star_pool_stats.json").write_text(json.dumps(dict(stats), indent=2) + "\n")
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(json.dumps(x) + "\n" for x in pool))
+    if out == HERE / "star_pool.jsonl":
+        (HERE / "star_pool_stats.json").write_text(json.dumps(dict(stats), indent=2) + "\n")
+    else:
+        out.with_suffix(".stats.json").write_text(json.dumps(dict(stats), indent=2) + "\n")
     print(json.dumps(dict(stats), indent=2))
 
 

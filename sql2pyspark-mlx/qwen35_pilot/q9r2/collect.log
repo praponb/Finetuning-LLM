@@ -1,0 +1,5 @@
+[09:18:44] greedy 100/342, fails 4, 8.6 s/query
+[09:33:46] greedy 200/342, fails 7, 8.8 s/query
+[09:46:07] greedy 300/342, fails 11, 8.3 s/query
+[09:51:09] greedy done: 12 fails of 342; temperature samples for 342 queries x 0
+COLLECT DONE

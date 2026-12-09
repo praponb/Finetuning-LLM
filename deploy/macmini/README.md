@@ -60,8 +60,9 @@ for L in com.praponb.ollama com.praponb.sql2pyspark com.praponb.cloudflared-sql2
 ## Rollback
 
 The Mac mini is the only host. To go back to the previous model:
-`ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest` (the app always asks for `latest`; since the close-out cleanup on
-2026-11-29 the Mac mini keeps only `latest`, `q9gm-q4`, `q9hw35-q4`, `q9df3-q4`, `v18a-q4` and `v18a`; `latest` = q9gm-q4 since 2026-11-27, q9df3-q4 2026-11-25 → 11-27, v18a-q4 before). For a code change, `git checkout` the earlier commit and
+`ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest` (the app always asks for `latest`; since the 2026-12-09 cleanup
+the Mac mini keeps only `latest` (= q9r3w24-q4), `q9r3w24-q4`, `q9gm-q4` (rollback), `q9hw35-q4`, `q9df3-q4`,
+`v18a-q4` and `v18a`; `latest` = q9r3w24-q4 since 2026-12-09 ~12:00, q9gm-q4 2026-11-27 → 12-09, q9df3-q4 2026-11-25 → 11-27, v18a-q4 before). For a code change, `git checkout` the earlier commit and
 `sudo launchctl kickstart -k system/com.praponb.sql2pyspark`.
 
 The Ubuntu server is no longer a fallback: its copy (`sql2pyspark.service`, the `sql2pyspark:*` Ollama tags, `~/web-env`,

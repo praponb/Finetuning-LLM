@@ -1,0 +1,314 @@
+Cleanup 2026-12-09 (after q9r3w24-q4 promoted to latest; rollback q9gm-q4)
+
+== Before ==
+2026-12-09 11:59 +07
+
+sql2pyspark:latest        6d3ca07e4957    5.6 GB    About a minute ago    
+sql2pyspark:q9r3w28-q4    d22dd13e3063    5.6 GB    11 hours ago          
+sql2pyspark:q9r3w26-q4    151b16117106    5.6 GB    11 hours ago          
+sql2pyspark:q9r3w24-q4    6d3ca07e4957    5.6 GB    11 hours ago          
+sql2pyspark:q9r3w22-q4    40f3c39f57ef    5.6 GB    11 hours ago          
+sql2pyspark:q9r3w20-q4    b9e390772ed7    5.6 GB    11 hours ago          
+sql2pyspark:q9r2w28-q4    e01b1f2b5760    5.6 GB    25 hours ago          
+sql2pyspark:q9r2w26-q4    9c6abe436b39    5.6 GB    25 hours ago          
+sql2pyspark:q9r2w24-q4    a6f2b92b5d9c    5.6 GB    25 hours ago          
+sql2pyspark:q9r2w22-q4    b907e3b349fd    5.6 GB    25 hours ago          
+sql2pyspark:q9r2w20-q4    841c1362a5ff    5.6 GB    25 hours ago          
+sql2pyspark:q9r1w28-q4    51f56e6358f4    5.6 GB    37 hours ago          
+sql2pyspark:q9r1w26-q4    f560ab56cdd5    5.6 GB    37 hours ago          
+sql2pyspark:q9r1w24-q4    f5207b33c457    5.6 GB    37 hours ago          
+sql2pyspark:q9r1w22-q4    7c8a78ed63b5    5.6 GB    37 hours ago          
+sql2pyspark:q9r1w20-q4    6d0d80e2d256    5.6 GB    37 hours ago          
+sql2pyspark:q9h2w20-q4    55856871a23f    5.6 GB    46 hours ago          
+sql2pyspark:q9h2w35-q4    85871b368d50    5.6 GB    46 hours ago          
+sql2pyspark:q9h2w50-q4    2a396783b429    5.6 GB    46 hours ago          
+sql2pyspark:q9h2w65-q4    cc234fb14fbb    5.6 GB    46 hours ago          
+sql2pyspark:q9h2-q4       95b8c4c21565    5.6 GB    46 hours ago          
+sql2pyspark:q9i2w28-q4    e141339e2ec6    5.6 GB    3 days ago            
+sql2pyspark:q9i2w26-q4    745825e19057    5.6 GB    3 days ago            
+sql2pyspark:q9i2w24-q4    5cb57656f9a7    5.6 GB    3 days ago            
+sql2pyspark:q9i2w22-q4    3608497872bd    5.6 GB    3 days ago            
+sql2pyspark:q9i2w20-q4    8e9e2414c2e2    5.6 GB    3 days ago            
+sql2pyspark:q9iw28-q4     a7095c9abbf6    5.6 GB    3 days ago            
+sql2pyspark:q9iw26-q4     a4b199a459fa    5.6 GB    3 days ago            
+sql2pyspark:q9iw24-q4     6270e38c5e55    5.6 GB    3 days ago            
+sql2pyspark:q9iw22-q4     982bb242b3ad    5.6 GB    3 days ago            
+sql2pyspark:q9iw18-q4     3c37334f47e5    5.6 GB    3 days ago            
+sql2pyspark:q9iw16-q4     79b0287d4827    5.6 GB    3 days ago            
+sql2pyspark:q9iw14-q4     aa56c7190bb9    5.6 GB    3 days ago            
+sql2pyspark:q9iw50-q4     aaf1b138e93c    5.6 GB    3 days ago            
+sql2pyspark:q9iw10-q4     5e4d13e7b523    5.6 GB    3 days ago            
+sql2pyspark:q9iw35-q4     2c01666c24fd    5.6 GB    3 days ago            
+sql2pyspark:q9iw20-q4     c0e55ac7d7a9    5.6 GB    3 days ago            
+sql2pyspark:q9h-q4        0fd781405ded    5.6 GB    3 days ago            
+sql2pyspark:q9hw35-q4     3f5e52c60d13    5.6 GB    10 days ago           
+sql2pyspark:q9gm-q4       20b780359182    5.6 GB    12 days ago           
+sql2pyspark:q9df3-q4      94c353738904    5.6 GB    13 days ago           
+sql2pyspark:v18a-q4       03bb9f945dd4    4.7 GB    3 weeks ago           
+sql2pyspark:v18a          4bbb88c504cc    8.1 GB    3 weeks ago           
+
+GGUF dir:
+210G	total
+work dirs:
+ 17G	qwen35_pilot/variants/work/hf_q9h
+ 17G	qwen35_pilot/variants/work/hf_q9h2-q4
+segment dirs:
+198G	total
+
+== Deleted ==
+./adapters_q9h2_seg4
+./adapters_q9h2_seg3
+./adapters_q9h2_seg2
+./adapters_q9h2_seg5
+./adapters_q9h2_seg12
+./adapters_q9h2_seg15
+./adapters_q9h2_seg23
+./adapters_q9h2_seg24
+./adapters_q9h2_seg25
+./adapters_q9h2_seg22
+./adapters_q9h2_seg14
+./adapters_q9h2_seg13
+./adapters_q9h2_seg9
+./adapters_q9h2_seg7
+./adapters_q9h2_seg6
+./adapters_q9h2_seg8
+./adapters_q9h2_seg16
+./adapters_q9h2_seg11
+./adapters_q9h2_seg18
+./adapters_q9h2_seg20
+./adapters_q9h2_seg21
+./adapters_q9h2_seg19
+./adapters_q9h2_seg26
+./adapters_q9h2_seg10
+./adapters_q9h2_seg17
+qwen35_pilot/adapters_q9h2/0008750_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0000850_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0008050_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0004150_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0008350_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0005900_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0007350_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0005400_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0007550_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0002000_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0003150_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0002700_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0001200_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0004750_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0002300_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0004400_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0001550_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0005150_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0003500_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0006750_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0003900_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0009250_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0006250_adapters.safetensors
+qwen35_pilot/adapters_q9h2/0009550_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000788_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000700_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000300_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000500_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9r1/0000100_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000700_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000300_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000800_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000500_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9i2/0000100_adapters.safetensors
+qwen35_pilot/adapters_q9i/0001000_adapters.safetensors
+qwen35_pilot/adapters_q9i/0001100_adapters.safetensors
+qwen35_pilot/adapters_q9i/0001200_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000700_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000300_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000900_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000800_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000500_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9i/0000100_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000700_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000300_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000800_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000500_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9r2/0000100_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000700_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000400_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000300_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000800_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000200_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000500_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000600_adapters.safetensors
+qwen35_pilot/adapters_q9r3/0000100_adapters.safetensors
+qwen35_pilot/variants/work/hf_q9h
+qwen35_pilot/variants/work/hf_q9h2-q4
+OK qwen35_pilot/adapters_q9i
+OK qwen35_pilot/adapters_q9i2
+OK qwen35_pilot/adapters_q9r1
+OK qwen35_pilot/adapters_q9r2
+OK qwen35_pilot/adapters_q9r3
+OK qwen35_pilot/adapters_q9h2
+gguf: q9h-q4.gguf
+gguf: q9h2-q4.gguf
+gguf: q9h2w20-q4.gguf
+gguf: q9h2w35-q4.gguf
+gguf: q9h2w50-q4.gguf
+gguf: q9h2w65-q4.gguf
+gguf: q9i2w20-q4.gguf
+gguf: q9i2w22-q4.gguf
+gguf: q9i2w24-q4.gguf
+gguf: q9i2w26-q4.gguf
+gguf: q9i2w28-q4.gguf
+gguf: q9iw10-q4.gguf
+gguf: q9iw14-q4.gguf
+gguf: q9iw16-q4.gguf
+gguf: q9iw18-q4.gguf
+gguf: q9iw20-q4.gguf
+gguf: q9iw22-q4.gguf
+gguf: q9iw24-q4.gguf
+gguf: q9iw26-q4.gguf
+gguf: q9iw28-q4.gguf
+gguf: q9iw35-q4.gguf
+gguf: q9iw50-q4.gguf
+gguf: q9r1w20-q4.gguf
+gguf: q9r1w22-q4.gguf
+gguf: q9r1w24-q4.gguf
+gguf: q9r1w26-q4.gguf
+gguf: q9r1w28-q4.gguf
+gguf: q9r2w20-q4.gguf
+gguf: q9r2w22-q4.gguf
+gguf: q9r2w24-q4.gguf
+gguf: q9r2w26-q4.gguf
+gguf: q9r2w28-q4.gguf
+gguf: q9r3w20-q4.gguf
+gguf: q9r3w22-q4.gguf
+gguf: q9r3w26-q4.gguf
+gguf: q9r3w28-q4.gguf
+tag: sql2pyspark:q9r3w28-q4
+tag: sql2pyspark:q9r3w26-q4
+tag: sql2pyspark:q9r3w22-q4
+tag: sql2pyspark:q9r3w20-q4
+tag: sql2pyspark:q9r2w28-q4
+tag: sql2pyspark:q9r2w26-q4
+tag: sql2pyspark:q9r2w24-q4
+tag: sql2pyspark:q9r2w22-q4
+tag: sql2pyspark:q9r2w20-q4
+tag: sql2pyspark:q9r1w28-q4
+tag: sql2pyspark:q9r1w26-q4
+tag: sql2pyspark:q9r1w24-q4
+tag: sql2pyspark:q9r1w22-q4
+tag: sql2pyspark:q9r1w20-q4
+tag: sql2pyspark:q9h2w20-q4
+tag: sql2pyspark:q9h2w35-q4
+tag: sql2pyspark:q9h2w50-q4
+tag: sql2pyspark:q9h2w65-q4
+tag: sql2pyspark:q9h2-q4
+tag: sql2pyspark:q9i2w28-q4
+tag: sql2pyspark:q9i2w26-q4
+tag: sql2pyspark:q9i2w24-q4
+tag: sql2pyspark:q9i2w22-q4
+tag: sql2pyspark:q9i2w20-q4
+tag: sql2pyspark:q9iw28-q4
+tag: sql2pyspark:q9iw26-q4
+tag: sql2pyspark:q9iw24-q4
+tag: sql2pyspark:q9iw22-q4
+tag: sql2pyspark:q9iw18-q4
+tag: sql2pyspark:q9iw16-q4
+tag: sql2pyspark:q9iw14-q4
+tag: sql2pyspark:q9iw50-q4
+tag: sql2pyspark:q9iw10-q4
+tag: sql2pyspark:q9iw35-q4
+tag: sql2pyspark:q9iw20-q4
+tag: sql2pyspark:q9h-q4
+== raw/intermediate deletions ==
+374M	total
+raw dirs removed
+== After ==
+2026-12-09 12:01 +07
+/dev/disk3s5   1.8Ti   424Gi   1.4Ti    24%    2.2M   15G    0%   /System/Volumes/Data
+== candidate blend adapters ==
+ 68G	total
+del q9i/adapters_q9iw10-q4
+del q9i/adapters_q9iw14-q4
+del q9i/adapters_q9iw16-q4
+del q9i/adapters_q9iw18-q4
+del q9i/adapters_q9iw20-q4
+del q9i/adapters_q9iw22-q4
+del q9i/adapters_q9iw24-q4
+del q9i/adapters_q9iw26-q4
+del q9i/adapters_q9iw28-q4
+del q9i/adapters_q9iw35-q4
+del q9i/adapters_q9iw50-q4
+del q9i2/adapters_q9i2w20-q4
+del q9i2/adapters_q9i2w22-q4
+del q9i2/adapters_q9i2w24-q4
+del q9i2/adapters_q9i2w26-q4
+del q9i2/adapters_q9i2w28-q4
+del q9h2/adapters_q9h2w20-q4
+del q9h2/adapters_q9h2w35-q4
+del q9h2/adapters_q9h2w50-q4
+del q9h2/adapters_q9h2w65-q4
+del q9r1/adapters_q9r1w20-q4
+del q9r1/adapters_q9r1w22-q4
+del q9r1/adapters_q9r1w24-q4
+del q9r1/adapters_q9r1w26-q4
+del q9r1/adapters_q9r1w28-q4
+del q9r2/adapters_q9r2w20-q4
+del q9r2/adapters_q9r2w22-q4
+del q9r2/adapters_q9r2w24-q4
+del q9r2/adapters_q9r2w26-q4
+del q9r2/adapters_q9r2w28-q4
+del q9r3/adapters_q9r3w20-q4
+del q9r3/adapters_q9r3w22-q4
+KEEP q9r3/adapters_q9r3w24-q4
+del q9r3/adapters_q9r3w26-q4
+del q9r3/adapters_q9r3w28-q4
+
+== After ==
+2026-12-09 12:04 +07
+sql2pyspark:latest        6d3ca07e4957    5.6 GB    5 minutes ago    
+sql2pyspark:q9r3w24-q4    6d3ca07e4957    5.6 GB    11 hours ago     
+sql2pyspark:q9hw35-q4     3f5e52c60d13    5.6 GB    10 days ago      
+sql2pyspark:q9gm-q4       20b780359182    5.6 GB    12 days ago      
+sql2pyspark:q9df3-q4      94c353738904    5.6 GB    2 weeks ago      
+sql2pyspark:v18a-q4       03bb9f945dd4    4.7 GB    3 weeks ago      
+sql2pyspark:v18a          4bbb88c504cc    8.1 GB    3 weeks ago      
+
+q9df3-q4.gguf
+q9gm-q4.gguf
+q9hw35-q4.gguf
+q9r3w24-q4.gguf
+
+/dev/disk3s5   1.8Ti   358Gi   1.4Ti    20%    2.2M   15G    0%   /System/Volumes/Data
+
+Kept adapters:
+qwen35_pilot/adapters_q9a
+qwen35_pilot/adapters_q9b
+qwen35_pilot/adapters_q9c
+qwen35_pilot/adapters_q9d
+qwen35_pilot/adapters_q9e
+qwen35_pilot/adapters_q9f
+qwen35_pilot/adapters_q9f2
+qwen35_pilot/adapters_q9g
+qwen35_pilot/adapters_q9g_init
+qwen35_pilot/adapters_q9h
+qwen35_pilot/adapters_q9h2
+qwen35_pilot/adapters_q9h_init
+qwen35_pilot/adapters_q9i
+qwen35_pilot/adapters_q9i2
+qwen35_pilot/adapters_q9r1
+qwen35_pilot/adapters_q9r2
+qwen35_pilot/adapters_q9r3
+qwen35_pilot/q9r3/adapters_q9r3w24-q4

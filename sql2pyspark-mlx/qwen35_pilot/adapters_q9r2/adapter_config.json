@@ -1,0 +1,71 @@
+{
+    "adapter_path": "qwen35_pilot/adapters_q9r2",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "qwen35_pilot/lora_config_q9h.yaml",
+    "data": "./qwen35_pilot/data_q9h",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 4,
+    "grad_checkpoint": true,
+    "iters": 9600,
+    "learning_rate": 1e-05,
+    "lora_parameters": {
+        "rank": 192,
+        "dropout": 0.05,
+        "scale": 10.0
+    },
+    "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 100,
+        "warmup_init": 1e-06,
+        "arguments": [
+            1e-05,
+            2300,
+            5e-07
+        ]
+    },
+    "mask_prompt": true,
+    "max_seq_length": 4096,
+    "model": "mlx-community/Qwen3.5-9B-4bit",
+    "num_layers": 16,
+    "optimizer": "adamw",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": "qwen35_pilot/adapters_q9r1/adapters.safetensors",
+    "save_every": 200,
+    "seed": 49,
+    "steps_per_eval": 2400,
+    "steps_per_report": 50,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "val_batches": 250,
+    "pref": {
+        "base": "mlx-community/Qwen3.5-9B-4bit",
+        "resume_adapter_dir": "qwen35_pilot/adapters_q9r1",
+        "out": "qwen35_pilot/adapters_q9r2",
+        "data": "qwen35_pilot/data_q9r2",
+        "replay": "qwen35_pilot/q9i/replay.jsonl",
+        "replay_ratio": 2.0,
+        "epochs": 2,
+        "max_iters": 800,
+        "lam": 0.1,
+        "lr": 3e-06,
+        "lr_end": 3e-07,
+        "warmup": 20,
+        "grad_accum": 4,
+        "max_tokens": 3200,
+        "save_every": 100,
+        "eval_every": 500,
+        "report_every": 25,
+        "seed": 53,
+        "limit_pairs": 0
+    }
+}

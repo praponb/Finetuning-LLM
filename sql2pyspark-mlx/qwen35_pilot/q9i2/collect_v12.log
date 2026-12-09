@@ -1,0 +1,7 @@
+[09:02:31] greedy 100/469, fails 7, 6.5 s/query
+[09:13:04] greedy 200/469, fails 12, 6.4 s/query
+[09:24:00] greedy 300/469, fails 16, 6.5 s/query
+[09:34:33] greedy 400/469, fails 22, 6.4 s/query
+[09:41:52] greedy done: 23 fails of 469; temperature samples for 469 queries x 0
+COLLECT DONE
+  "greedy_fail": 23,

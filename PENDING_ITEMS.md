@@ -1,6 +1,6 @@
 # Pending items
 
-Last updated: 2026-12-06 01:30 Bangkok time
+Last updated: 2026-12-09 12:05 Bangkok time
 
 Nothing is required right now. Every item below is optional.
 
@@ -8,21 +8,21 @@ Nothing is required right now. Every item below is optional.
 
 | Area | State |
 |---|---|
-| GitHub | Public repo `praponb/Finetuning-LLM`. No open PRs. Before this round `main` and `b_pbv_main` were both at `e6339f8b5`. |
-| Repo cleanup (2026-11-29) | Done. The old LoRA adapters and training mixes were removed from git and from its history; the files stay on the Mac. PRs #58 (cleanup) and #59 (docs: repo is public) merged. The pre-rewrite backup was deleted. A secret scan of the history found nothing. |
-| Model work | Item #2 done 2026-12-06: `long_v21` UNION fixed (0 `unionByName`), q9i ORPO fix round ran. **`q9iw20-q4` is better than q9gm overall but v12 held-out is 247 vs. 249 (−2), so it was not promoted** (rule: no set more than 1 below q9gm). Nothing running. |
-| Production model | `sql2pyspark:latest` = `q9gm-q4` (since 2026-11-27 12:02). Rollback: `q9df3-q4`. |
-| Other Ollama tags | `q9iw20-q4` (new, kept for a follow-up), `q9hw35-q4`, `q9df3-q4`, `v18a-q4`, `v18a` |
-| Site | <https://sql2pyspark.praponb.com> on the Mac mini, responding |
+| GitHub | Public repo `praponb/Finetuning-LLM`. The q9i2 → q9r3 campaign is committed on `b_pbv_main` and merged to `main` via this round's PR. |
+| Repo cleanup (2026-11-29) | Done. Old LoRA adapters and training mixes removed from git and history; files stay on the Mac. PRs #58/#59 merged; the pre-rewrite backup was deleted; the secret scan found nothing. |
+| Model work (2026-12-09) | Done. Three targeted fix rounds after q9i: **q9r3w24-q4 promoted** (failures 103 vs. q9gm 115, name slips 29 vs. 34, fixed 149, complex 100/100, schema 192/200, v4 21, v12 249, harness v2 10, real-style 1). Nothing running. |
+| Production model | `sql2pyspark:latest` = **q9r3w24-q4** (`6d3ca07e4957`, since 2026-12-09 ~12:00). Rollback: `q9gm-q4`. Root `sql2pyspark-q4.gguf` = q9r3w24-q4; `sql2pyspark.gguf` stays v18a Q8_0. |
+| Other Ollama tags | `q9r3w24-q4`, `q9gm-q4`, `q9hw35-q4`, `q9df3-q4`, `v18a-q4`, `v18a` |
+| Disk cleanup (2026-12-09) | Done: 25 q9h2 segment dirs, all mid-run checkpoints, the fused work dirs (34 GB), 31 candidate GGUFs and tags, the non-promoted combined blend adapters and the raw pools. 424 GB → 358 GB used. Record: `sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt`. |
+| Site | <https://sql2pyspark.praponb.com> on the Mac mini, responding; AppTest 7/7 on the new model. |
 
 ## Optional items
 
 | # | Item | Who | Notes |
 |---|---|---|---|
-| 1 | Ask GitHub Support to drop the old data still held by past PRs | Owner | GitHub keeps reporting about 1.25 GB until then (the branches themselves are about 205 MiB). Likely declined, because Support only removes sensitive data. Ticket details below. |
-| 2 | Decide what to do with the q9i candidate | Owner | `q9iw20-q4` (0.80 q9gm + 0.20 q9i) passes the gate and is better than q9gm on most sets (failures 109 vs. 115, harness v2 11 vs. 8, harness v1 9 vs. 6, dev_long 52 vs. 22, real-style 1 vs. 0, complex 99, complex-shift 137, schema-shift 190), but fixed −1 and v12 −2, so it fails the strict clean rule. Options: (a) accept the v12 −2 and promote (`ollama cp sql2pyspark:q9iw20-q4 sql2pyspark:latest` + root q4 GGUF = `variants/gguf/q9iw20-q4.gguf`), (b) keep q9gm and try another blend weight / another targeted round, (c) close it. Everything is kept: `adapters_q9i/`, `adapters_q9iw20-q4/`, the GGUF and the tag. |
-| 3 | Remove `raw_pairs/` from the repo | Owner decides | 66K per-pair `.sql`/`.py` files kept on purpose (`sql2pyspark-mlx/raw_pairs/`, `sql2pyspark-mlx/complex_v8/raw_pairs/`). Each pair is also in `verified.jsonl`. |
-| 4 | Full q9h2 retrain (fallback, not needed) | Owner decides | Only if the q9i route is abandoned: regenerate `nested_v20` raw (`nested_v20/build.sh`), run `polishmix/build_q9h2.py` (writes `data_q9h2` + `dev_long_v21b.jsonl`), then the 9,600-iteration q9h recipe from `adapters_q9h_init`. Not started; the corrected long_v21 data is already on disk. |
+| 1 | Ask GitHub Support to drop the old data still held by past PRs | Owner | GitHub keeps reporting about 1.25 GB until then (the branches are about 205 MiB). Likely declined, because Support only removes sensitive data. Ticket details below. |
+| 2 | Remove `raw_pairs/` from the repo | Owner decides | 66K per-pair `.sql`/`.py` files kept on purpose (`sql2pyspark-mlx/raw_pairs/`, `sql2pyspark-mlx/complex_v8/raw_pairs/`). Each pair is also in `verified.jsonl`. |
+| 3 | Next improvement idea | Owner decides | The remaining 103 failures are dominated by the long/real-style sets (real-style 1/74, dev_long 60/100) and complex-shift (14); v12 249 (only `exc00389`, which also fails q9gm). A future round could target long-query run-time failures with verified Kimi pairs (the old Step B pilot) rather than more short template forms. |
 
 ## GitHub Support ticket details (item 1)
 

@@ -5,26 +5,32 @@ Welcome to the technical documentation for the **SQL → PySpark Fine-Tuning Pip
 **Status (2026-11-29):**
 
 - **Close-out cleanup (2026-11-29, owner):** the work is closed.
-  - **Kept on the Mac mini:**
-    - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
-      `v18a-q4`, `v18a` and (since 2026-12-06) `q9iw20-q4` (q9i candidate).
-    - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3,q9iw20}-q4.gguf` and the two root GGUFs.
-    - Every round's final adapter (`adapters_*/adapters.safetensors`).
-  - **Deleted (~930 GB):**
+  - **Kept on the Mac mini (after the 2026-12-09 cleanup):**
+    - Ollama tags `latest` (= **q9r3w24-q4**), `q9r3w24-q4`, `q9gm-q4` (rollback), `q9hw35-q4`, `q9df3-q4`,
+      `v18a-q4`, `v18a`.
+    - The GGUFs `qwen35_pilot/variants/gguf/{q9r3w24,q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+    - Every round's final adapter (`adapters_*/adapters.safetensors`) and the promoted combined adapter
+      `qwen35_pilot/q9r3/adapters_q9r3w24-q4`.
+  - **Deleted (2026-11-29: ~930 GB; 2026-12-09: checkpoints, 34 GB fused work dirs, 31 candidate GGUFs and tags, raw
+    pools):**
     - the restart-checkpoint folders and mid-run checkpoints
     - the fused working models (`variants/work/`), `qwen35_pilot/gguf/` and `base_r5_fused/`
-    - the other candidate GGUFs and 54 Ollama tags
-  - Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](../sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt).
+    - the other candidate GGUFs and Ollama tags
+  - Older notes that call a tag or file "kept" are superseded. The full records are
+    [`cleanup_2026-11-29.txt`](../sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt) and
+    [`cleanup_2026-12-09.txt`](../sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt).
 
 - **Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted:** one more round from q9gm-q4 (rebuilt exactly as one rank-192 LoRA) on 4,500 free long multi-CTE / literal-dense pairs ([long_v21](../sql2pyspark-mlx/long_v21/README.md)), no Kimi spend. The long form is learned (`dev_long` 94/100 vs. 22), and the blends at q9h weight 0.10–0.35 reach harness v2 **10/50** (q9gm 8), but every candidate loses hold-out queries (56–59 vs. 61). The main cause is a `unionByName` bias from the generator. **q9gm-q4 stays `latest`.** Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest) and [q9h](../sql2pyspark-mlx/qwen35_pilot/q9h/README.md).
 
 - **Qwen3.5-9B q9i (2026-12-05 → 12-06) — fix round, not promoted:** pending item #2. `long_v21` now writes positional `.union` (0 `unionByName` left) and a q9f2-style ORPO round from q9h on 327 self-play UNION / pct-of-total pairs fixed both misses (holdout031 UNION, holdout041 bracket). **q9iw20-q4** (0.80 q9gm + 0.20 q9i) passes the quick gate (hold-out 61, v4 22, fixed 148, `dev_long` **52**, harness v2 **11**) and the full evals are better than q9gm (failures **109** vs. 115, harness v1 9 vs. 6, real-style **1** vs. 0, complex 99, complex-shift 137, schema-shift 190), but **v12 held-out 247 vs. 249 (−2)** breaks the ±1 clean tolerance, so **q9gm-q4 stays `latest`**. See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9i-2026-12-05--12-06--fix-round-not-promoted-q9gm-q4-stays-latest) and [q9i](../sql2pyspark-mlx/qwen35_pilot/q9i/README.md).
 
+- **Qwen3.5-9B q9i2 → q9r3 (2026-12-06 → 12-09) — q9r3w24-q4 promoted:** three targeted fix rounds after q9i (fresh self-play pools + 800-iteration ORPO + blend + screen each). q9i2 fixed v12 (249) but fixed dropped to 147; the full q9h2 retrain on the corrected long_v21 data failed the hold-out (60 at every weight). Then q9r1 (failures 108, fixed 150, dev_long 67, harness v2 12), q9r2 (failures **105**, v11 **300/300**) and q9r3 (failures **103**, name slips **29**, v4 21). **q9r3w24-q4** is clean + better (hold-out 61, fixed 149, complex **100**, schema **192**, v12 249, real-style **1**, failures **103** vs. 115, slips **29** vs. 34), **promoted 2026-12-09 ~12:00 Bangkok** (`6d3ca07e4957`; root q4 GGUF = q9r3w24; rollback q9gm-q4; AppTest 7/7). See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9i2--q9r3-2026-12-06--12-09--q9r3w24-q4-promoted) and [q9r1](../sql2pyspark-mlx/qwen35_pilot/q9r1/README.md).
+
 - **Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted:** one more full round continued from q9df3 (rebuilt exactly as one rank-96 LoRA) on 4,000 free template pairs ([nested_v20](../sql2pyspark-mlx/nested_v20/README.md)) for the harness v2 gaps, no Kimi spend. The 50/50 merge **q9gm-q4** (q9g + q9df3) vs. q9df3-q4: hold-out 61 / 61, v4 20 / 21 (accepted), fixed **149** / 147, complex **98** / 93, complex-shift **135** / 131, harness v2 **8/50** / 6/50, failures **115** / 130. `latest` since 2026-11-27 12:02 Bangkok time; root `sql2pyspark-q4.gguf` = q9gm-q4; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`. See [Evaluation](04-evaluation-and-benchmarking.md#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted) and [q9g](../sql2pyspark-mlx/qwen35_pilot/q9g/README.md).
 
 - **Harness v2 + harness_v20 pilot (2026-11-26):** new 50-query test set from [`sql2pyspark_sql_suite/`](../sql2pyspark_sql_suite/) (`eval/harness_suite_v2.jsonl`; Q20a left out, partition-dependent): q9df3-q4 **6/50** (Part 1 5/21, Part 2 1/29), v18a-q4 5/50 — see [Evaluation](04-evaluation-and-benchmarking.md#harness-v2-evalharness_suite_v2jsonl-50-queries--added-2026-11-26). Training-data pilot [harness_v20](../sql2pyspark-mlx/harness_v20/README.md): 37 Kimi-built, type-strict verified pairs for $8.94 (used ×3 in q9g's mix since 2026-11-26). `sql2pyspark.gguf` stays v18a (the q9df3 Q8_0 build scored hold-out 59).
 
-- **Model in use:** `sql2pyspark:latest` is **q9gm-q4 (Qwen3.5-9B) on the Mac mini** since 2026-11-27 12:02 Bangkok time (`ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest`; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`; `app.py` sends `"think": false` + `num_predict` 4,096); the Mac mini also serves the public site. See [Evaluation](04-evaluation-and-benchmarking.md#-v18-and-qwen35-results-2026-11-15--11-18).
+- **Model in use:** `sql2pyspark:latest` is **q9r3w24-q4 (Qwen3.5-9B) on the Mac mini** since 2026-12-09 ~12:00 Bangkok time (`ollama cp sql2pyspark:q9r3w24-q4 sql2pyspark:latest`, id `6d3ca07e4957`; rollback `ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest`; root `sql2pyspark-q4.gguf` = q9r3w24-q4, `sql2pyspark.gguf` stays v18a Q8_0; `app.py` sends `"think": false` + `num_predict` 4,096); the Mac mini also serves the public site. See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9i2--q9r3-2026-12-06--12-09--q9r3w24-q4-promoted).
 - **Qwen3.5-9B q9e → q9df3 (2026-11-22 → 11-25) — q9df3-q4 promoted (`latest` until 2026-11-27):** fresh run q9e, precision / merge variants, self-play + ORPO (q9f), the merge q9df (looped on `SELECT *` + subqueries) and a loop-fix ORPO round (q9f2); the merge q9df3 = 0.5 q9d + 0.25 q9f + 0.25 q9f2 passes the full rule: hold-out 61, v4 21, fixed 147, complex **93** (v18a-q4 88), complex-shift **131** (126), failures **130** (179), name slips **32** (66), 0 loops on the 30-query probe. See [Evaluation](04-evaluation-and-benchmarking.md#-qwen35-9b-q9e--q9df3-2026-11-22--11-25--q9df3-q4-promoted).
 - **v18 (2026-11-15) — v18a-q4 promoted (`latest` until 2026-11-25):** v15 continued on the v17 mix at lr 2e-5 (2,400 micro-batches). v18a-q4 vs. v15-q4: hold-out **61** / 60, fixed 145 / 145, complex 88 / **89**, complex schema-shift **126** / 110, failures **105** / 121; it missed the rule by one complex query and the owner promoted it. The other candidate, v18avg (the exact v15 + v17 adapter average), lost on fixed / complex. See [v18](../sql2pyspark-mlx/v18/README.md).
 - **Qwen3.5-35B-A3B (2026-11-15 → 11-17) — discarded:** MoE LoRA with frozen routed experts; v1 / v2 below v18a-q4 on every set (best v2: hold-out 60, complex 82, complex-shift 94), v3 diverged and the Mac mini rebooted; deleted on 2026-11-17. See [qwen35moe](../sql2pyspark-mlx/qwen35moe/README.md).

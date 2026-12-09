@@ -7,21 +7,27 @@ Spark SQL into idiomatic PySpark DataFrame code, then serves it with **Ollama** 
 > [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) is the single-file technical guide;
 > [docs/INDEX.md](docs/INDEX.md) indexes the modular guides (architecture, data, training, evaluation, serving, file catalog, runbook).
 
-**Close-out cleanup (2026-11-29, owner):** the work is closed.
-- **Kept on the Mac mini:**
-  - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
-    `v18a-q4`, `v18a` and (since 2026-12-06) `q9iw20-q4` (q9i candidate).
-  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3,q9iw20}-q4.gguf` and the two root GGUFs.
-  - Every round's final adapter (`adapters_*/adapters.safetensors`).
-- **Deleted (~930 GB):**
+**Close-out cleanup (2026-11-29, owner), superseded by the 2026-12-09 cleanup:** the work was briefly closed.
+- **Kept on the Mac mini (after the 2026-12-09 cleanup):**
+  - Ollama tags `latest` (= **q9r3w24-q4**), `q9r3w24-q4`, `q9gm-q4` (rollback), `q9hw35-q4`, `q9df3-q4`,
+    `v18a-q4`, `v18a`.
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9r3w24,q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
+  - Every round's final adapter (`adapters_*/adapters.safetensors`) and the promoted combined adapter
+    `qwen35_pilot/q9r3/adapters_q9r3w24-q4`.
+- **Deleted (2026-11-29: ~930 GB; 2026-12-09: ~66 GB of checkpoints, 34 GB fused work dirs, 31 candidate GGUFs and
+  tags, raw pools):**
   - the restart-checkpoint folders and mid-run checkpoints
   - the fused working models (`variants/work/`), `qwen35_pilot/gguf/` and `base_r5_fused/`
-  - the other candidate GGUFs and 54 Ollama tags
-- Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt).
+  - the other candidate GGUFs and Ollama tags
+- Older notes that call a tag or file "kept" are superseded. The full records are
+  [`qwen35_pilot/cleanup_2026-11-29.txt`](sql2pyspark-mlx/qwen35_pilot/cleanup_2026-11-29.txt) and
+  [`qwen35_pilot/cleanup_2026-12-09.txt`](sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt).
 
-**Models in use:** on the **Mac mini**, `sql2pyspark:latest` = **q9gm-q4** (Qwen3.5-9B) since 2026-11-27 12:02 Bangkok time
-(`ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest`; see [Qwen3.5-9B q9g](#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted);
-roll back with `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`; q9df3-q4 was `latest` 2026-11-25 → 11-27, v18a-q4
+**Models in use:** on the **Mac mini**, `sql2pyspark:latest` = **q9r3w24-q4** (Qwen3.5-9B) since 2026-12-09 ~12:00 Bangkok time
+(`ollama cp sql2pyspark:q9r3w24-q4 sql2pyspark:latest`, id `6d3ca07e4957`; see
+[Qwen3.5-9B q9i2 → q9r3](#qwen35-9b-q9i2--q9r3-2026-12-06--12-09--q9r3w24-q4-promoted); roll back with
+`ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest` and copy `variants/gguf/q9gm-q4.gguf` back to the root; q9gm-q4 was
+`latest` 2026-11-27 → 12-09, q9df3-q4 2026-11-25 → 11-27, v18a-q4
 2026-11-15 → 11-25, v15-q4 2026-10-09 → 11-15). The app sends `"think": false` and caps replies at 4,096 tokens for the Qwen3.5 model. The
 public site **<https://sql2pyspark.praponb.com>** runs on the **Mac mini M6** since 2026-11-08 and serves that same
 `latest`, so promoting a model on the Mac mini also updates the site (the Ubuntu server served it from 2026-09-29 to
@@ -108,6 +114,12 @@ The long_v21 generator now writes positional `.union` instead of `unionByName`, 
 (0.80 q9gm + 0.20 q9i) passes the quick gate (hold-out 61, v4 22, fixed 148, dev_long 52, harness v2 11) and beats
 q9gm on failures 109 vs. 115, harness v1 9 vs. 6 and real-style 1 vs. 0 — but v12 held-out drops 2 (247 vs. 249), so
 it is not clean and **q9gm-q4 stays `latest`**. See [Qwen3.5-9B q9i](#qwen35-9b-q9i-2026-12-05--12-06--not-promoted-q9gm-q4-stays-latest).
+
+**q9i2 → q9r3** (2026-12-06 → 12-09, **q9r3w24-q4 promoted**): three targeted fix rounds after the q9i round narrowed
+the blocker to v12 held-out (247 vs. 249). q9r3w24-q4 (0.76 q9gm + 0.24 q9r3) is **clean + better**: hold-out 61,
+v4 **21**, fixed 149, complex **100/100**, schema **192/200**, v12 249, dev_long **60**, harness v2 **10**, real-style
+**1**, failures **103** vs. 115 and name slips **29** vs. 34. Promoted 2026-12-09 ~12:00 Bangkok; rollback q9gm-q4.
+See [Qwen3.5-9B q9i2 → q9r3](#qwen35-9b-q9i2--q9r3-2026-12-06--12-09--q9r3w24-q4-promoted).
 
 **q9df3-q4** (2026-11-25, `latest` 2026-11-25 19:20 → 11-27 12:02, the rollback): Qwen3.5-9B, a weight merge of the polish round q9d, an
 ORPO round on its own Spark-checked mistakes (q9f) and a small loop-fix round (q9f2). It passes every part of the
@@ -483,6 +495,47 @@ The fix round for q9h's two hold-out misses (owner's pending item #2). Full reco
   balanced brackets around `F.sum("total_fee").over(Window.partitionBy())`.
 - Kept for a follow-up: `adapters_q9i/`, `adapters_q9iw20-q4/`, `variants/gguf/q9iw20-q4.gguf` and the tag
   `sql2pyspark:q9iw20-q4`.
+
+### Qwen3.5-9B q9i2 → q9r3 (2026-12-06 → 12-09) — q9r3w24-q4 promoted
+
+After q9i, the only blocker was the v12 held-out set (247/250 vs. q9gm 249): correlated predicates pushed into the
+right-side `.filter()` before a semi join, and inner `IN`-lists duplicated into the join. The weight sweep (0.14–0.28),
+the full q9h2 retrain on the corrected long_v21 data, and the first targeted round (q9i2) all failed the rule —
+q9i2 fixed v12 (249) but dropped fixed to 147. The owner then asked for **three targeted rounds**, all to be run with
+the best kept and promoted. Full record:
+[`qwen35_pilot/q9r1/README.md`](sql2pyspark-mlx/qwen35_pilot/q9r1/README.md).
+
+1. **Each round:** a fresh self-play pool (`generate_dataset.py` classic CTE/join/pipeline + `targeted_v11
+   --counts v12`, new seeds, Spark-verified, every eval SQL excluded) → collect the current best's greedy answers →
+   preference pairs → ORPO (800 micro-batches, lr 3e-6 → 3e-7, replay from `q9i/replay.jsonl`) from the previous
+   round's adapter → blend with the exact q9gm adapter at weight 0.20–0.28 → screen hold-out/v12/fixed → full evals.
+2. **Rounds:** q9i2 (v12 249, fixed 147 ❌); q9r1 (failures 108, fixed 150, dev_long 67, harness v2 12 ✅);
+   q9r2 (failures **105**, fixed 150, v11 **300/300** ✅); q9r3 (failures **103**, name slips **29**, v4 21 ✅).
+3. **Final pick:** **q9r3w24-q4** (q9i weight 0.24) — clean and better.
+
+| Set | q9gm-q4 (rollback) | q9r1w26 | q9r2w26 | **q9r3w24** (`latest`) |
+| --- | --- | --- | --- | --- |
+| Hold-out (62) | 61 | 61 | 61 | 61 |
+| v4 (25) | 20 | 20 | 20 | **21** |
+| Fixed (150) | 149 | 150 | 150 | 149 |
+| complex_v8 (100) | 98 | 100 | 99 | **100** |
+| complex-shift (150) | 135 | 136 | 136 | 136 |
+| schema-shift (200) | 187 | 191 | 191 | **192** |
+| targeted v11 / v12 / v13 / v14 | 297 / 249 / 150 / 200 | 297 / 249 / 149 / 200 | **300** / 249 / 149 / 200 | 299 / 249 / 150 / 200 |
+| `IN` / `NOT IN` (50) | 50 | 50 | 50 | 50 |
+| dev (100) / dev_long (100) | 95 / 22 | 95 / **67** | 95 / 64 | 95 / 60 |
+| Harness v1 / v2 (21 / 50) | 6 / 8 | **9 / 12** | 8 / 11 | 8 / 10 |
+| Real-style (74) | 0 | 0 | **1** | **1** |
+| **Failures, all sets** (name slips) | 115 (34) | 108 (31) | 105 (34) | **103** (**29**) |
+
+**Promoted** 2026-12-09 ~12:00 Bangkok (owner pre-approved): `ollama cp sql2pyspark:q9r3w24-q4 sql2pyspark:latest`
+(`6d3ca07e4957`); root `sql2pyspark-q4.gguf` = q9r3w24-q4 (SHA-256 3040f92d…); `sql2pyspark.gguf` stays v18a Q8_0.
+Rollback: `ollama cp sql2pyspark:q9gm-q4 sql2pyspark:latest` + copy `variants/gguf/q9gm-q4.gguf` back. Checks: test
+conversion 3.2 s, correct code, no think leak; health 200; public 302; AppTest 7/7.
+
+Cleanup on 2026-12-09 removed the segment dirs, mid-run checkpoints, fused work dirs, 31 candidate GGUFs/tags, the
+non-promoted combined adapters and the raw pools (424 GB → 358 GB used); the record is
+[`qwen35_pilot/cleanup_2026-12-09.txt`](sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt).
 
 ### Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 

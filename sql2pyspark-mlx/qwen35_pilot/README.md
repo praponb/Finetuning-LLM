@@ -1,4 +1,4 @@
-# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) , q9g (2026-11-26 → 11-27, q9gm-q4 = `latest`), q9h (2026-11-27 → 11-29, not promoted) and q9i (2026-12-05 → 12-06, fix round, not promoted)
+# qwen35_pilot — Qwen3.5-9B: feasibility pilot (2026-10-09), runs 2-9 (2026-11-09 → 11-12), the fresh run q9a (2026-11-17/18), the polish rounds q9b-q9d (2026-11-20 → 11-22) q9e → q9df3 (2026-11-22 → 11-25) , q9g (2026-11-26 → 11-27), q9h (2026-11-27 → 11-29, not promoted), q9i (2026-12-05 → 12-06, not promoted) and q9i2 → q9r3 (2026-12-06 → 12-09, q9r3w24-q4 = `latest`)
 
 Qwen3.8's smallest model is 27B (4-bit MLX 16.1 GB): too big for the 16 GB M2 and the 13 GB server. The closest
 newer base that fits is **Qwen3.5-9B** (`mlx-community/Qwen3.5-9B-4bit`, 6.0 GB): a hybrid model where 3 of every 4
@@ -7,10 +7,10 @@ answers "can we train, export and serve it?" before anyone spends days on a full
 400 iterations are 1/12 of a v15-sized run.
 
 **Close-out cleanup (2026-11-29, owner):** the work is closed.
-- **Kept on the Mac mini:**
-  - Ollama tags `latest` (= q9gm-q4), `q9gm-q4`, `q9hw35-q4` (for future retraining), `q9df3-q4` (rollback),
-    `v18a-q4`, `v18a` and (since 2026-12-06) `q9iw20-q4` (q9i candidate).
-  - The GGUFs `qwen35_pilot/variants/gguf/{q9gm,q9hw35,q9df3,q9iw20}-q4.gguf` and the two root GGUFs.
+- **Kept on the Mac mini (after the 2026-12-09 cleanup):**
+  - Ollama tags `latest` (= **q9r3w24-q4**), `q9r3w24-q4`, `q9gm-q4` (rollback), `q9hw35-q4`, `q9df3-q4`,
+    `v18a-q4`, `v18a`.
+  - The GGUFs `qwen35_pilot/variants/gguf/{q9r3w24,q9gm,q9hw35,q9df3}-q4.gguf` and the two root GGUFs.
   - Every round's final adapter (`adapters_*/adapters.safetensors`).
 - **Deleted (~930 GB):**
   - the restart-checkpoint folders and mid-run checkpoints
@@ -18,7 +18,7 @@ answers "can we train, export and serve it?" before anyone spends days on a full
   - the other candidate GGUFs and 54 Ollama tags
 - Older notes that call a tag or file "kept" are superseded. The full record is [`qwen35_pilot/cleanup_2026-11-29.txt`](./cleanup_2026-11-29.txt).
 
-**`sql2pyspark:latest` = q9gm-q4 from this folder since 2026-11-27 12:02 Bangkok time** (q9df3-q4 2026-11-25 → 11-27, the rollback; v18a-q4 2026-11-15 → 11-25). The root `sql2pyspark-q4.gguf` = q9gm-q4; `sql2pyspark.gguf` stays v18a Q8_0.
+**`sql2pyspark:latest` = q9r3w24-q4 from this folder since 2026-12-09 ~12:00 Bangkok time** (q9gm-q4 2026-11-27 → 12-09, the rollback; q9df3-q4 2026-11-25 → 11-27; v18a-q4 2026-11-15 → 11-25). The root `sql2pyspark-q4.gguf` = q9r3w24-q4; `sql2pyspark.gguf` stays v18a Q8_0.
 
 ## Qwen3.5-9B q9h (2026-11-27 → 11-29) — not promoted, q9gm-q4 stays `latest`
 
@@ -75,7 +75,26 @@ The owner's pending item #2: fix the `long_v21` `UNION` bias, then retrain or re
   (v4 22, fixed 148, `dev_long` 52, harness v2 11) and the full evals are better than q9gm (failures **109** vs. 115,
   harness v1 9 vs. 6, real-style **1** vs. 0, complex 99, complex-shift 137, schema-shift 190), but **v12 247 vs. 249
   (−2)** breaks the ±1 clean tolerance → **not promoted** (q9gm-q4 stays `latest`). Both target cases are fixed.
-- **Kept:** `adapters_q9i/`, `adapters_q9iw20-q4/`, `variants/gguf/q9iw20-q4.gguf`, tag `sql2pyspark:q9iw20-q4`.
+- **Kept:** `adapters_q9i/` (final adapter); its candidate blend adapter/GGUF/tag were removed in the 2026-12-09
+  cleanup.
+
+## Qwen3.5-9B q9i2 → q9r3 (2026-12-06 → 12-09) — q9r3w24-q4 promoted
+
+Three targeted fix rounds the owner asked for after q9i, all run with the best kept and promoted. Full record:
+[`q9r1/README.md`](./q9r1/README.md).
+
+- **Each round:** fresh self-play pool (`generate_dataset` classic CTE/join/pipeline + `targeted_v11 --counts v12`,
+  new seeds, verified, eval SQL excluded) → collect the current best's greedy answers → preference pairs → ORPO (800
+  iterations, lr 3e-6 → 3e-7, replay from `q9i/replay.jsonl`) from the previous round's adapter → blend with the exact
+  q9gm adapter at weight 0.20–0.28 → screen hold-out/v12/fixed → full evals. The q9i2 pilot (v12 249, fixed 147) and
+  the full q9h2 retrain on the corrected long_v21 data (hold-out 60 at every weight) both failed first.
+- **Rounds:** q9r1 (failures 108, fixed 150, dev_long 67, harness v2 12), q9r2 (failures **105**, v11 **300/300**),
+  q9r3 (failures **103**, name slips **29**, v4 21).
+- **Final: q9r3w24-q4** (q9i weight 0.24) — clean + better (hold-out 61, fixed 149, complex **100**, schema **192**,
+  v12 249, dev_long 60, harness v2 10, real-style **1**, failures **103** vs. 115, slips **29** vs. 34). **Promoted
+  2026-12-09 ~12:00 Bangkok** (`6d3ca07e4957`; root q4 GGUF = q9r3w24; rollback q9gm-q4; AppTest 7/7).
+- **Kept:** `adapters_q9r3/` and the promoted combined adapter `q9r3/adapters_q9r3w24-q4/`,
+  `variants/gguf/q9r3w24-q4.gguf`, tag `sql2pyspark:q9r3w24-q4` (the other candidates were removed in the cleanup).
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 

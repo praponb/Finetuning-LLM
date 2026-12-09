@@ -1,0 +1,8 @@
+{
+  "queries": 240,
+  "greedy_fail": 0,
+  "pairs": 0,
+  "pairs_train": 0,
+  "pairs_valid": 0,
+  "queries_with_pairs": 0
+}

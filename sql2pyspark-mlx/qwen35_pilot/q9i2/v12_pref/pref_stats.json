@@ -1,0 +1,11 @@
+{
+  "queries": 469,
+  "greedy_fail": 23,
+  "type_rows": 9,
+  "chosen_reference": 23,
+  "type_name": 14,
+  "pairs": 23,
+  "pairs_train": 21,
+  "pairs_valid": 2,
+  "queries_with_pairs": 23
+}

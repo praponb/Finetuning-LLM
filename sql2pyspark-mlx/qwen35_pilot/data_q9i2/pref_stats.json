@@ -1,0 +1,14 @@
+{
+  "v12_train": 21,
+  "v12_valid": 2,
+  "round1_train_kept": 200,
+  "round1_valid": 36,
+  "train": 221,
+  "valid": 38,
+  "types_train": {
+    "name": 173,
+    "py_error": 34,
+    "columns": 6,
+    "rows": 8
+  }
+}
