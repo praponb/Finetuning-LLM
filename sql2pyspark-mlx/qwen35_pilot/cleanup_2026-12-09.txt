@@ -312,3 +312,7 @@ qwen35_pilot/adapters_q9r1
 qwen35_pilot/adapters_q9r2
 qwen35_pilot/adapters_q9r3
 qwen35_pilot/q9r3/adapters_q9r3w24-q4
+
+== q9r4 close-out cleanup (2026-12-09 14:09) ==
+removed realstyle_v19/q9r4/failed.jsonl (284 API-error rows) and realstyle_v19/q9r4.log
+kept: realstyle_v19/q9r4/cases.jsonl (16 verified pairs) + report.json; qwen35_pilot/q9r4/ pipeline; q9i/replay.jsonl

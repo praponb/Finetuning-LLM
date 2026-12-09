@@ -16,7 +16,7 @@ result is clean + better than `q9r3w24-q4`.
 
 ## Resume (if the account is topped up)
 
-The generator is resumable; errored cases are retried and prior spend ($4.53) counts against the budget. Use fewer
+The 16 verified pairs are kept (committed), so a rerun skips them and starts the remaining cases fresh; use fewer
 workers (4–6) to avoid the per-minute 429s:
 
 ```bash
@@ -40,4 +40,6 @@ no full-eval set more than 1 below q9r3w24.
 | `../lora_config_q9r4.yaml` | rank 192, 4,096 tokens, 2,000 iters, lr 3e-6 → 3e-7, resumes `adapters_q9r3` |
 | `train.sh`, `mk.sh`, `screen.sh` | training with restarts/guard, blend + Q4 export, hold-out/v12/fixed screen |
 | `../../realstyle_v19/q9r4/cases.jsonl` + `report.json` | the 16 verified pairs and the run report (committed) |
-| `../../realstyle_v19/q9r4/failed.jsonl` | 284 retryable error rows (local only; includes API error text) |
+
+The 284 retryable error rows (`failed.jsonl`) and the noisy generator log were deleted in the 2026-12-09 close-out
+cleanup; a rerun rebuilds the retry list from the seed.
