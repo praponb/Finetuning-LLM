@@ -1,0 +1,14 @@
+{
+  "new_train": 7,
+  "new_valid": 1,
+  "prev_train_kept": 208,
+  "prev_valid": 40,
+  "train": 215,
+  "valid": 41,
+  "types_train": {
+    "name": 148,
+    "rows": 16,
+    "columns": 6,
+    "py_error": 45
+  }
+}

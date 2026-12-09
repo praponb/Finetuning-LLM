@@ -103,9 +103,10 @@ Actual replies now correct:
 
 The v12 misses: `exc00480` (unresolved `oi`.`unit_price`), `exc00389` (also fails on q9gm), `exa00065` (2 rows vs.
 0). `fixed` is one below q9gm (the allowed tolerance); v12 is two below, so the **clean** condition fails even though
-the candidate is better everywhere that matters. **Not promoted** (latest stays q9gm-q4; rollback unchanged).
-Everything needed to revisit is kept: `adapters_q9i/` (rank 192), `adapters_q9iw20-q4/` (rank 384),
-`variants/gguf/q9iw20-q4.gguf` and the Ollama tag `sql2pyspark:q9iw20-q4`.
+the candidate is better everywhere that matters. **Not promoted** — and superseded by the three targeted rounds
+q9i2 → q9r3, which ended in the **q9r3w24-q4 promotion** (see [`../q9r1/README.md`](../q9r1/README.md)). The q9i
+adapter (`adapters_q9i/`, rank 192) is kept; the q9iw20 blend adapter, GGUF and tag were removed in the 2026-12-09
+cleanup.
 
 ## Files
 
@@ -118,6 +119,6 @@ Everything needed to revisit is kept: `adapters_q9i/` (rank 192), `adapters_q9iw
 | `mk.sh` | blend adapters → fuse → f16 → Q4_K_M → Ollama tag |
 | `gate.sh` | q9h quick gate (star, hold-out, v4, fixed, dev, harness v2, dev_long) |
 | `full_evals.sh` | 12-set full evals + name slips |
-| `adapters_q9iw20-q4/` | rank-384 combined adapter (git-ignored) |
+| `adapters_q9iw20-q4/` | rank-384 combined adapter (git-ignored; removed in the 2026-12-09 cleanup) |
 | `../../selfplay/fix_gen.py`, `fix_pool.jsonl` | the 400-prompt self-play pool |
 | `../../long_v21/generate.py` | fixed `stg_union` |

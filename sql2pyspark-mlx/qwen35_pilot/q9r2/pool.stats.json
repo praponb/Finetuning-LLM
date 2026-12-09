@@ -1,0 +1,18 @@
+{
+  "v12:exists_corr": 40,
+  "gen:agg": 20,
+  "gen:subquery": 27,
+  "v12:exists_agg": 40,
+  "v12:or_where": 20,
+  "gen:join_agg": 17,
+  "v12:exists_multi": 30,
+  "gen:special": 25,
+  "gen:pipeline": 40,
+  "v12:in_corr": 10,
+  "gen:cte_chain": 8,
+  "v12:setop_proj": 10,
+  "gen:window": 17,
+  "gen:cte_agg_join": 11,
+  "gen:join": 20,
+  "gen:derived": 7
+}

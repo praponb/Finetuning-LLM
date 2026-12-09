@@ -1,0 +1,13 @@
+{
+  "queries": 346,
+  "greedy_fail": 8,
+  "type_py_error": 4,
+  "chosen_reference": 8,
+  "type_rows": 1,
+  "type_name": 2,
+  "type_columns": 1,
+  "pairs": 8,
+  "pairs_train": 7,
+  "pairs_valid": 1,
+  "queries_with_pairs": 8
+}

@@ -305,6 +305,7 @@ Earlier samples are kept outside the report's glob: `eval/results/v4-split/` (th
 - **q9gm-q4** (2026-11-27, Qwen3.5-9B: 50/50 weight merge of q9df3 and q9g, a full round continued from q9df3 on 4,000 free template pairs for the harness v2 gaps) passes the rule and beats q9df3-q4 on fixed **149**, complex **98**, complex-shift **135**, schema-shift 187, v11 / v12 297 / 249, harness v2 **8/50** and failures **115**; v4 20 vs. 21 (owner accepted); name slips 34; **promoted** 2026-11-27 12:02 Bangkok time (owner pre-approved; rollback `ollama cp sql2pyspark:q9df3-q4 sql2pyspark:latest`). See [q9g](#qwen35-9b-q9g-2026-11-26--11-27--q9gm-q4-promoted).
 - **q9h** (2026-11-27 → 11-29, Qwen3.5-9B round from q9gm on 4,500 free long multi-CTE / literal-dense pairs): the long form is learned (`dev_long` 94/100 vs. q9gm 22) and the light blends reach harness v2 **10/50**, but every candidate (q9h and merges at q9h weight 0.65 → 0.10) loses hold-out queries (56–59 vs. 61); **not promoted**, q9gm-q4 stays `latest`. Real-style: q9hw35-q4 1/74 (the first pass for any model), q9h-q4 0/74. See [q9h](#-qwen35-9b-q9h-2026-11-27--11-29--not-promoted-q9gm-q4-stays-latest).
 - **q9i** (2026-12-05 → 12-06, the fix round for q9h's two misses: positional `UNION` in long_v21 + an ORPO self-play round on 327 union / pct-of-total pairs): **q9iw20-q4** (0.80 q9gm + 0.20 q9i) passes the quick gate (hold-out 61, v4 22, fixed 148, `dev_long` **52**, harness v2 **11**) and beats q9gm on failures **109** vs. 115, harness v1 9 vs. 6, real-style **1** vs. 0, complex 99, complex-shift 137 and schema-shift 190; fixed −1 and **v12 −2 (247 vs. 249)**. The v12 drop is one more than the ±1 clean tolerance → **not promoted** (owner rule applied strictly; q9gm-q4 stays `latest`). Both target hold-out cases (031 UNION, 041 bracket) are fixed. See [q9i](#-qwen35-9b-q9i-2026-12-05--12-06--fix-round-not-promoted-q9gm-q4-stays-latest).
+- **q9i2 → q9r3** (2026-12-06 → 12-09, three owner-requested targeted fix rounds after q9i, each a fresh self-play pool + 800-iteration ORPO + blend + screen): q9i2 fixed v12 (249) but dropped fixed to 147; the full q9h2 retrain on the corrected long_v21 data failed the hold-out (60 at every weight); then q9r1 (failures 108, fixed 150, dev_long 67, harness v2 12), q9r2 (failures **105**, v11 **300/300**) and q9r3 (failures **103**, name slips **29**, v4 21). **q9r3w24-q4** is clean + better vs. q9gm (hold-out 61, fixed 149, complex **100**, schema **192**, v12 249, dev_long 60, harness v2 10, real-style **1**, failures **103** vs. 115, slips **29** vs. 34) and was **promoted 2026-12-09 ~12:00 Bangkok** (`6d3ca07e4957`; root q4 GGUF = q9r3w24; rollback q9gm-q4; test 3.2 s, health 200, public 302, AppTest 7/7). See [q9i2 → q9r3](#-qwen35-9b-q9i2--q9r3-2026-12-06--12-09--q9r3w24-q4-promoted).
 - **Real-style pairs** (2026-11-15): 74 long Kimi-built, Spark-verified pairs ([realstyle_v19](../sql2pyspark-mlx/realstyle_v19/README.md)), scored by `realstyle_v19/eval_realstyle.py` → `eval/results/realstyle/`; every model scores 0/74.
 - **Qwen3.5-9B** (pilot 2026-10-09: 41/62 after 400 iterations; untuned Qwen3.5-9B 0/62, untuned Qwen2.5-Coder-7B 8/62. Runs 2–9 on the Mac mini 2026-11-09 → 11-12, all with `--think false`): best = run 8 `q35m6g-q4` with hold-out 59, v4 22, fixed 143, complex 82, complex-shift 111; a complex-focused round left complex at 81. **Stopped**; see [qwen35_pilot](../sql2pyspark-mlx/qwen35_pilot/README.md).
 - **v12-q4** (2026-10-03) fixes v11's `OR` slip (fixed-test `OR` queries 11/12, held-out `or_where` 97/100) and keeps the subquery gains (287/300, 230/250); classic 95/97, complex 83/100; **promoted on the Mac** (2026-10-03 06:05, `make promote TAG=v12-q4 PREV=v11-q4`; deployed to the server 2026-10-03 16:48). See [v12 results](#-v12-results-2026-10-03).
@@ -448,6 +449,41 @@ The owner's pending item #2: fix the long_v21 `UNION` bias and retrain or reblen
 - holdout031 now uses positional `.union` and holdout041 has balanced brackets; the v12 misses are `exc00480`
   (unresolved `oi`.`unit_price`), `exc00389` (also fails on q9gm) and `exa00065` (2 rows vs. 0).
 - Kept: `adapters_q9i/`, `adapters_q9iw20-q4/`, `variants/gguf/q9iw20-q4.gguf`, tag `sql2pyspark:q9iw20-q4`.
+
+## 🆕 Qwen3.5-9B q9i2 → q9r3 (2026-12-06 → 12-09) — q9r3w24-q4 promoted
+
+The owner's three targeted fix rounds after q9i. The only blocker was v12 (247/250 vs. 249): correlated predicates
+pushed into the right-side `.filter()` before a semi join and inner `IN`-lists duplicated into the join. The weight
+sweep, the full q9h2 retrain on the corrected long_v21 data, and the q9i2 pilot all failed (q9i2: v12 249 but fixed
+147). Full record: [`qwen35_pilot/q9r1/README.md`](../sql2pyspark-mlx/qwen35_pilot/q9r1/README.md).
+
+**Each round:** fresh self-play pool (classic `generate_dataset` CTE/join/pipeline + `targeted_v11 --counts v12`, new
+seeds, Spark-verified, eval SQL excluded) → collect the current best's greedy answers → preference pairs → ORPO (800
+micro-batches, lr 3e-6 → 3e-7, replay = corrected long_v21 + `data_q9g`) from the previous round's adapter → blend
+with the exact q9gm adapter at weight 0.20–0.28 → screen hold-out/v12/fixed → full 12-set evals.
+
+| Set | q9gm-q4 (rollback) | q9r1w26 | q9r2w26 | **q9r3w24** (`latest`) |
+| --- | --- | --- | --- | --- |
+| Hold-out (62) | 61 | 61 | 61 | 61 |
+| v4 (25) | 20 | 20 | 20 | **21** |
+| Fixed (150) | 149 | 150 | 150 | 149 |
+| complex_v8 (100) | 98 | 100 | 99 | **100** |
+| complex-shift (150) | 135 | 136 | 136 | 136 |
+| schema-shift (200) | 187 | 191 | 191 | **192** |
+| targeted v11 / v12 / v13 / v14 | 297 / 249 / 150 / 200 | 297 / 249 / 149 / 200 | **300** / 249 / 149 / 200 | 299 / 249 / 150 / 200 |
+| `IN` / `NOT IN` (50) | 50 | 50 | 50 | 50 |
+| dev (100) / dev_long (100) | 95 / 22 | 95 / **67** | 95 / 64 | 95 / 60 |
+| Harness v1 / v2 (21 / 50) | 6 / 8 | **9 / 12** | 8 / 11 | 8 / 10 |
+| Real-style (74) | 0 | 0 | **1** | **1** |
+| **Failures, all sets** (name slips) | 115 (34) | 108 (31) | 105 (34) | **103** (**29**) |
+
+- q9r3w24 is **clean** (every set ≥ q9gm) and **better** (harness v2 10, real-style 1, dev_long +38, failures 103).
+  **Promoted 2026-12-09 ~12:00 Bangkok**: `ollama cp sql2pyspark:q9r3w24-q4 sql2pyspark:latest` (`6d3ca07e4957`);
+  root `sql2pyspark-q4.gguf` = q9r3w24-q4 (SHA-256 3040f92d…); rollback `q9gm-q4`; checks: test conversion 3.2 s,
+  health 200, public 302, AppTest 7/7.
+- Cleanup on 2026-12-09 removed segments, mid-run checkpoints, fused work dirs, 31 candidate GGUFs/tags, non-promoted
+  combined adapters and raw pools (424 GB → 358 GB used); record
+  [`cleanup_2026-12-09.txt`](../sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt).
 
 ## Qwen3.5-9B q9g (2026-11-26 → 11-27) — q9gm-q4 promoted
 

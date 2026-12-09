@@ -1,0 +1,9 @@
+{
+  "exists_corr": 150,
+  "exists_agg": 99,
+  "exists_multi": 80,
+  "or_where": 70,
+  "in_corr": 30,
+  "setop_proj": 20,
+  "lateral_filter": 20
+}
