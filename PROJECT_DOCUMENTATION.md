@@ -129,7 +129,7 @@ Finetuning-LLM/
 │   ├── train_resumable.py        # Crash-proof training wrapper (`make train`)
 │   ├── train.log                 # Last training log (v7; older ones in runs/vN/)
 │   ├── data/                     # train.jsonl (16.9k), valid.jsonl, test.jsonl, *_meta.jsonl
-│   ├── raw_pairs/                # Generated pairs, verified.jsonl & reports
+│   ├── raw_pairs/                # verified.jsonl, meta & reports (per-pair .sql/.py removed 2026-12-09; regenerate)
 │   ├── adapters/                 # LoRA weights (v12 in targeted_v12/, v11 in targeted_v11/, v10 in classic_v10/, v9 in complex_v9/, v8 in complex_v8/, v7 in adapters/)
 │   ├── runs/v2/ … runs/v8/       # Backups: adapters, logs, configs (v2–v5 data only in git history)
 │   └── sql2pyspark-model/        # Fused 4-bit MLX model (only between `make fuse` and `make clean`)

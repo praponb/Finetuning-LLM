@@ -1,1 +1,0 @@
-SELECT * FROM payments WHERE status IN ('FAILED', 'SUCCESS', 'REFUNDED')

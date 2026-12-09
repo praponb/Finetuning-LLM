@@ -1,2 +1,0 @@
-select country
-from sessions;

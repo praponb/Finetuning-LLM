@@ -1,1 +1,0 @@
-SELECT DISTINCT status FROM payments WHERE status NOT IN ('REFUNDED', 'SUCCESS') ORDER BY 1;

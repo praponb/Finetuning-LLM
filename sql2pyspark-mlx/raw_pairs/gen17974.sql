@@ -1,2 +1,0 @@
-SELECT carrier
-FROM shipments;

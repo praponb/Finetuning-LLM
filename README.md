@@ -1295,7 +1295,7 @@ app.py, kimi_repair.py, Modelfile, Makefile, requirements.txt, pyrefly.toml, .gi
 README.md, USER_MANUAL.md, PROJECT_DOCUMENTATION.md, docs/          documentation
 sql2pyspark-mlx/   schemas.py, sqlspec.py, generate_dataset.py, advanced.py (v4–v7 families), handwritten_pairs.py,
                    verify_pairs.py, convert_sql_pyspark.py, lora_config.yaml, train_resumable.py, train.log,
-                   data_v7.log, raw_pairs/, data/, adapters/,
+                   data_v7.log, raw_pairs/ (verified.jsonl + meta; per-pair files removed 2026-12-09), data/, adapters/,
                    complex_v8/ (10k complex pairs & v8 LoRA config),
                    complex_v9/ (mirror window style, 13.2k mix & v9 LoRA config),
                    classic_v10/ (classic pairs in mirror style + IN / NOT IN pairs, 12.5k mix & v10 LoRA config),

@@ -14,7 +14,7 @@ flowchart TD
         S["schemas.py<br/>(22 Train + 6 Hold-out Tables)"]
         G["generate_dataset.py + advanced.py<br/>+ sqlspec.py (dual renderer)"]
         H["handwritten_pairs.py<br/>(105 Curated Pairs)"]
-        Raw["raw_pairs/<br/>(~20.1k SQL + PySpark pairs)"]
+        Raw["raw_pairs/<br/>(verified pairs; .sql/.py generated locally)"]
         Verify["verify_pairs.py<br/>(Local PySpark Dual Execution)"]
         Split["convert_sql_pyspark.py<br/>(Feature-Signature Split)"]
         Data["data/<br/>train.jsonl (16.9k)<br/>valid.jsonl (2.1k)<br/>test.jsonl (1.0k)"]
