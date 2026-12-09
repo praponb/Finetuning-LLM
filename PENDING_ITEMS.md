@@ -1,6 +1,6 @@
 # Pending items
 
-Last updated: 2026-12-09 12:05 Bangkok time
+Last updated: 2026-12-09 14:06 Bangkok time
 
 Nothing is required right now. Every item below is optional.
 
@@ -22,7 +22,7 @@ Nothing is required right now. Every item below is optional.
 |---|---|---|---|
 | 1 | Ask GitHub Support to drop the old data still held by past PRs | Owner | GitHub keeps reporting about 1.25 GB until then (the branches are about 205 MiB). Likely declined, because Support only removes sensitive data. Ticket details below. |
 | 2 | Remove `raw_pairs/` from the repo | Owner decides | 66K per-pair `.sql`/`.py` files kept on purpose (`sql2pyspark-mlx/raw_pairs/`, `sql2pyspark-mlx/complex_v8/raw_pairs/`). Each pair is also in `verified.jsonl`. |
-| 3 | Next improvement idea | Owner decides | The remaining 103 failures are dominated by the long/real-style sets (real-style 1/74, dev_long 60/100) and complex-shift (14); v12 249 (only `exc00389`, which also fails q9gm). A future round could target long-query run-time failures with verified Kimi pairs (the old Step B pilot) rather than more short template forms. |
+| 3 | Long-query round (item 3) | Owner decides | **BLOCKED on Kimi credit.** The approved ~$50 pilot generated only **16 of 300** verified long pairs ($4.53 spent) — 284 cases failed with HTTP 429 (199 rate limits + 85 "credit balance is running low"); the account balance is 0 (`cash_balance −1.24`). The run is resumable: `realstyle_v19/q9r4/{cases,failed}.jsonl`, with the pipeline ready (`qwen35_pilot/q9r4/`, `lora_config_q9r4.yaml`). Once funded, rerun the generator with 4–6 workers to the same $50 cap, then train/screen/evaluate; auto-promote if clean + better than q9r3w24 (record: `qwen35_pilot/q9r4/README.md`). |
 
 ## GitHub Support ticket details (item 1)
 

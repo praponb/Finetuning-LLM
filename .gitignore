@@ -34,6 +34,9 @@ sql2pyspark-mlx/harness_v20/pilot*.log
 # q9i self-play raw answers + the derived ORPO replay (rebuild with q9i/build_replay.py)
 sql2pyspark-mlx/qwen35_pilot/selfplay/raw_*.jsonl
 sql2pyspark-mlx/qwen35_pilot/q9i/replay.jsonl
+# q9r4 Kimi pilot: retryable error rows (API error text) and the noisy generator log stay local
+sql2pyspark-mlx/realstyle_v19/q9r4/failed.jsonl
+sql2pyspark-mlx/realstyle_v19/q9r4.log
 # Spark scratch from the suites
 sql2pyspark_sql_suite/spark-warehouse/
 # repo cleanup 2026-11-29 (files kept on disk, removed from git + history):

@@ -1,0 +1,11 @@
+{
+  "cases": 300,
+  "ok": 16,
+  "pass_rate": 0.053,
+  "cost_usd": 4.53,
+  "cost_per_ok_usd": 0.283,
+  "median_seconds": 0,
+  "mean_checks_ok": 2.25,
+  "sql_lines_median": 132,
+  "errors": 284
+}
