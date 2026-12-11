@@ -1,6 +1,6 @@
 # Pending items
 
-Last updated: 2026-12-09 14:15 Bangkok time
+Last updated: 2026-12-11 17:18 Bangkok time
 
 Nothing is required right now. Every item below is optional.
 
@@ -8,9 +8,9 @@ Nothing is required right now. Every item below is optional.
 
 | Area | State |
 |---|---|
-| GitHub | Public repo `praponb/Finetuning-LLM`. The q9i2 → q9r3 campaign is committed on `b_pbv_main` and merged to `main` via this round's PR. |
+| GitHub | Public repo `praponb/Finetuning-LLM`. The q9i2 → q9r3 campaign is committed on `b_pbv_main` and merged to `main` via PR #65. |
 | Repo cleanup (2026-11-29) | Done. Old LoRA adapters and training mixes removed from git and history; files stay on the Mac. PRs #58/#59 merged; the pre-rewrite backup was deleted; the secret scan found nothing. 2026-12-09: the 66,210 per-pair `raw_pairs/` `.sql`/`.py` files were removed from git (the consolidated `verified.jsonl`, meta and reports stay; per-pair files are rebuildable and now git-ignored). |
-| Model work (2026-12-09) | Done. Three targeted fix rounds after q9i: **q9r3w24-q4 promoted** (failures 103 vs. q9gm 115, name slips 29 vs. 34, fixed 149, complex 100/100, schema 192/200, v4 21, v12 249, harness v2 10, real-style 1). Nothing running. |
+| Model work (2026-12-11) | Done. `q9r5` (free targeted trap self-play ORPO from `adapters_q9r3`: 382 verified trap queries, 273 greedy fails, 1,500 iters) eliminated the `||` / `0L` / `F.timestampdiff` / `pivot()` bugs (`q9r5w30-q4`: `dev_long` **94/100** vs. 60, `dev_short` **97** vs. 95, `v11` **300/300**; `q9r5w24-q4`: harness v2 **13/50** strict), but `q9r5w30-q4` lost 2 on `schema_shift` (190 vs. 192; failures 107 vs. 103) → **not promoted; `q9r3w24-q4` stays `latest`**. Record: `sql2pyspark-mlx/qwen35_pilot/q9r5/README.md`. Nothing running. |
 | Production model | `sql2pyspark:latest` = **q9r3w24-q4** (`6d3ca07e4957`, since 2026-12-09 ~12:00). Rollback: `q9gm-q4`. Root `sql2pyspark-q4.gguf` = q9r3w24-q4; `sql2pyspark.gguf` stays v18a Q8_0. |
 | Other Ollama tags | `q9r3w24-q4`, `q9gm-q4`, `q9hw35-q4`, `q9df3-q4`, `v18a-q4`, `v18a` |
 | Disk cleanup (2026-12-09) | Done: 25 q9h2 segment dirs, all mid-run checkpoints, the fused work dirs (34 GB), 31 candidate GGUFs and tags, the non-promoted combined blend adapters and the raw pools. 424 GB → 358 GB used. Record: `sql2pyspark-mlx/qwen35_pilot/cleanup_2026-12-09.txt`. |
