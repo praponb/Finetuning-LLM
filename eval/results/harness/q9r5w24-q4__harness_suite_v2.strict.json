@@ -1,0 +1,311 @@
+{
+  "model": "sql2pyspark:q9r5w24-q4",
+  "counts": {
+    "ERROR_PYSPARK": 33,
+    "PASS": 13,
+    "FAIL_DATA": 3,
+    "FAIL_SCHEMA": 1
+  },
+  "cases": [
+    {
+      "id": "harness_Q01",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 14) (<pyspark>, line 14)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q02",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"((f_score >= 4) AND 4)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q03",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_ITERABLE] Column is not iterable.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q04a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNSUPPORTED_GROUPING_EXPRESSION] grouping()/grouping_id() can only be used with GroupingSets/Cube/Rollup. SQLSTATE: 42K0E;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q04b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q04c",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q05a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 11) (<pyspark>, line 11)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q05b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q05c",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q06a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `max_line_local` cannot be resolved. Did you mean one of the following? [`c`.`interests`, `c`.`email`, `c`.`tier`, `c`.`city`, `c`.`full_name`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q06b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q06c",
+      "status": "FAIL_DATA",
+      "message": "1 row(s) only in SQL, 0 row(s) only in PySpark (row counts 7 vs 6)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q07",
+      "status": "FAIL_DATA",
+      "message": "0 row(s) only in SQL, 13 row(s) only in PySpark (row counts 18 vs 31)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q08",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 41) (<pyspark>, line 41)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q09a",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q09b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q10a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `Q1` cannot be resolved. Did you mean one of the following? [`q1_orders`, `q2_orders`, `q3_orders`, `orders`.`customer_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q10b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q11a",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q11b",
+      "status": "ERROR_PYSPARK",
+      "message": "NameError: name 'df_dates' is not defined",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q12",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 113) (<pyspark>, line 113)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q13a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unterminated string literal (detected at line 55) (<pyspark>, line 55)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q13b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q14a",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q14b",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_EXPECTED_TYPE] Argument `col` should be Column or str, got int.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q15a",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_ITERABLE] Column is not iterable.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q15b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 44)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q16",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `ch`.`is_leaf` cannot be resolved. Did you mean one of the following? [`p`.`node_id`, `p`.`node_name`, `p`.`path_ids`, `p`.`parent_id`, `p`.`path_names`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q17a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<pyspark>, line 10)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q17b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' (<pyspark>, line 7)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q18a",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q18b",
+      "status": "FAIL_SCHEMA",
+      "message": "column count 9 (SQL) vs 10 (PySpark)\n  SQL:     ['customer_id:int', 'session_start:timestamp', 'session_end:timestamp', 'window_minutes:bigint', 'events:bigint', 'converted:boolean', 'first_event:string', 'last_event:string', 'start_bkk:string']\n  PySpark: ['customer_id:int', 'session_window:struct<start:timestamp,end:timestamp>', 'session_start:timestamp', 'session_end:timestamp', 'window_minutes",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q18c",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 21)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q19",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [DATATYPE_MISMATCH.RANGE_FRAME_INVALID_TYPE] Cannot resolve \"(PARTITION BY product_id ORDER BY d ASC NULLS FIRST RANGE BETWEEN -6 FOLLOWING AND CURRENT ROW)\" due to data type mismatch: The data type \"DATE\" used in the order specification does not support the data type \"BIGINT\" which is used in the range frame. SQLSTATE: 42K09;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q20b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<pyspark>, line 5)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q21a",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 3)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q21b",
+      "status": "ERROR_PYSPARK",
+      "message": "TypeError: col() takes 1 positional argument but 2 were given",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `signup_date` cannot be resolved. Did you mean one of the following? [`n_orders`, `n_channels`, `last_order_ts`, `orders`.`customer_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22b",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: '(' was never closed (<pyspark>, line 27)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q22c",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `i` cannot be resolved. Did you mean one of the following? [`city`, `tier`, `email`, `interests`, `full_name`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23a",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_EXPECTED_TYPE] Argument `col` should be Column or str, got DataFrame.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23b",
+      "status": "FAIL_DATA",
+      "message": "6 row(s) only in SQL, 6 row(s) only in PySpark (row counts 6 vs 6)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q23c",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: invalid decimal literal (<pyspark>, line 28)",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q24a",
+      "status": "ERROR_PYSPARK",
+      "message": "AttributeError: 'list' object has no attribute 'alias'",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q24b",
+      "status": "PASS",
+      "message": "",
+      "loose_match": true
+    },
+    {
+      "id": "harness_Q24c",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkTypeError: [NOT_EXPECTED_TYPE] Argument `col` should be Column or str, got int.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q25a",
+      "status": "ERROR_PYSPARK",
+      "message": "AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `depth` cannot be resolved. Did you mean one of the following? [`node_id`, `node_name`, `parent_id`]. SQLSTATE: 42703;",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q25b",
+      "status": "ERROR_PYSPARK",
+      "message": "PySparkAttributeError: [ATTRIBUTE_NOT_SUPPORTED] Attribute `aggregate` is not supported.",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q25c",
+      "status": "ERROR_PYSPARK",
+      "message": "TypeError: 'Column' object is not callable",
+      "loose_match": false
+    },
+    {
+      "id": "harness_Q26",
+      "status": "ERROR_PYSPARK",
+      "message": "SyntaxError: unmatched ')' (<pyspark>, line 107)",
+      "loose_match": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "new_train_raw": 246,
+  "new_train_kept": 172,
+  "new_train_by_family": {
+    "concat_pipe": 25,
+    "hof_aggregate": 25,
+    "json_multiline": 25,
+    "long_literals": 11,
+    "long_longpipe": 14,
+    "pivot_gsets": 22,
+    "sql_literals_null": 25,
+    "try_cast_tsdiff": 25
+  },
+  "new_valid": 27,
+  "prev_train_kept": 215,
+  "prev_valid": 41,
+  "train": 387,
+  "valid": 68,
+  "types_train": {
+    "name": 189,
+    "syntax": 65,
+    "py_error": 91,
+    "fail_schema": 9,
+    "rows": 20,
+    "columns": 13
+  }
+}

@@ -37,4 +37,8 @@ adapters_q9g_init/adapters.safetensors
 # the memory-test data is the 60 longest lines of data_q9h/train.jsonl
 adapters_q9h/adapters.safetensors
 adapters_q9h_init/adapters.safetensors
+adapters_q9r5/adapters.safetensors
+adapters_q9r6/adapters.safetensors
+q9r6/adapters_q9r6w32-q4/adapters.safetensors
+q9r6/replay.jsonl
 q9h/memtest_data/

@@ -1,0 +1,23 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 19:08:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Loaded 28 classic + 191 synth training-domain tables
+[19:15:06] 25/360 fails=1 (16.0s/q) {'ok': 24, 'rows': 1}
+[19:22:45] 50/360 fails=1 (17.2s/q) {'ok': 49, 'rows': 1}
+[19:27:40] 75/360 fails=1 (15.4s/q) {'ok': 74, 'rows': 1}
+[19:34:09] 100/360 fails=2 (15.4s/q) {'ok': 98, 'rows': 1, 'columns': 1}
+[19:41:30] 125/360 fails=2 (15.9s/q) {'ok': 123, 'rows': 1, 'columns': 1}
+[19:46:42] 150/360 fails=3 (15.3s/q) {'ok': 147, 'rows': 1, 'columns': 1, 'py_error': 1}
+[19:53:59] 175/360 fails=3 (15.6s/q) {'ok': 172, 'rows': 1, 'columns': 1, 'py_error': 1}
+[19:58:47] 200/360 fails=4 (15.1s/q) {'ok': 196, 'rows': 1, 'columns': 1, 'py_error': 2}
+[20:05:23] 225/360 fails=4 (15.2s/q) {'ok': 221, 'rows': 1, 'columns': 1, 'py_error': 2}
+[20:12:54] 250/360 fails=4 (15.5s/q) {'ok': 246, 'rows': 1, 'columns': 1, 'py_error': 2}
+[20:18:48] 275/360 fails=5 (15.4s/q) {'ok': 270, 'rows': 2, 'columns': 1, 'py_error': 2}
+[20:24:27] 300/360 fails=6 (15.2s/q) {'ok': 294, 'rows': 2, 'columns': 1, 'py_error': 3}
+[20:32:12] 325/360 fails=7 (15.5s/q) {'ok': 318, 'rows': 3, 'columns': 1, 'py_error': 3}
+[20:39:53] 350/360 fails=7 (15.7s/q) {'ok': 343, 'rows': 3, 'columns': 1, 'py_error': 3}
+[20:42:01] 360/360 fails=7 (15.6s/q) {'ok': 353, 'rows': 3, 'columns': 1, 'py_error': 3}
+by_source fails/total: {'complex_v16': '2/160', 'schema_v15': '5/160', 'targeted_v13': '0/40'}
+COLLECT DONE

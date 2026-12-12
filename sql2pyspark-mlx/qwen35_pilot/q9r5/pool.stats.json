@@ -1,0 +1,19 @@
+{
+  "pool": 382,
+  "by_family": {
+    "concat_pipe": 45,
+    "hof_aggregate": 45,
+    "json_multiline": 45,
+    "long_col_names": 45,
+    "long_literals": 29,
+    "long_longpipe": 38,
+    "pivot_gsets": 45,
+    "sql_literals_null": 45,
+    "try_cast_tsdiff": 45
+  },
+  "dropped": {
+    "status:rows": 9,
+    "status:null_col": 7,
+    "dup_sql": 1
+  }
+}

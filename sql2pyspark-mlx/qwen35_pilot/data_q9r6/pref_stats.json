@@ -1,0 +1,17 @@
+{
+  "new_r6_train": 6,
+  "new_r6_mult": 2,
+  "new_r6_valid": 1,
+  "r5_traps_kept": 140,
+  "r3_kept": 215,
+  "train": 367,
+  "valid": 69,
+  "types_train": {
+    "py_error": 86,
+    "syntax": 50,
+    "name": 189,
+    "rows": 23,
+    "fail_schema": 10,
+    "columns": 9
+  }
+}
