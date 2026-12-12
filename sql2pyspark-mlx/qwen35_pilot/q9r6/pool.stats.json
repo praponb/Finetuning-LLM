@@ -1,0 +1,8 @@
+{
+  "pool": 360,
+  "by_source": {
+    "schema_v15": 160,
+    "complex_v16": 160,
+    "targeted_v13": 40
+  }
+}

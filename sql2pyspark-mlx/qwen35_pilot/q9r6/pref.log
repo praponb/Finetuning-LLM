@@ -1,0 +1,62 @@
+[pref] 1400 micro-batches (734 preference, 666 replay), 350 updates; start at 0 from qwen35_pilot/adapters_q9r5/adapters.safetensors
+[pref] val at 0: {'pairs': 69, 'nll_chosen': 0.0034, 'margin': 6.5593, 'acc': 0.9855}
+[pref] iter 25/1400: pref loss 0.0006 (11), replay loss 0.0063 (14), lr 6.00e-07, 5.8 s/it, peak 11.88 GB, skipped 0
+[pref] iter 50/1400: pref loss 0.0009 (10), replay loss 0.0288 (15), lr 1.20e-06, 7.8 s/it, peak 12.79 GB, skipped 0
+[pref] iter 75/1400: pref loss 0.0005 (18), replay loss 0.0031 (7), lr 1.80e-06, 7.7 s/it, peak 13.76 GB, skipped 0
+[pref] iter 100/1400: pref loss 0.0015 (15), replay loss 0.0083 (10), lr 2.00e-06, 7.2 s/it, peak 13.76 GB, skipped 0
+[pref] iter 125/1400: pref loss 0.0010 (14), replay loss 0.0055 (11), lr 2.00e-06, 5.5 s/it, peak 13.76 GB, skipped 0
+[pref] iter 150/1400: pref loss 0.0163 (12), replay loss 0.0082 (13), lr 1.99e-06, 6.0 s/it, peak 13.84 GB, skipped 0
+[pref] iter 175/1400: pref loss 0.0010 (15), replay loss 0.0077 (10), lr 1.98e-06, 5.3 s/it, peak 13.84 GB, skipped 0
+[pref] iter 200/1400: pref loss 0.0017 (15), replay loss 0.0056 (10), lr 1.97e-06, 6.4 s/it, peak 13.84 GB, skipped 0
+[pref] iter 225/1400: pref loss 0.0006 (12), replay loss 0.0054 (13), lr 1.95e-06, 6.6 s/it, peak 13.84 GB, skipped 0
+[pref] iter 250/1400: pref loss 0.0008 (13), replay loss 0.0130 (12), lr 1.93e-06, 5.9 s/it, peak 13.84 GB, skipped 0
+[pref] iter 275/1400: pref loss 0.0011 (12), replay loss 0.0047 (13), lr 1.91e-06, 4.5 s/it, peak 13.84 GB, skipped 0
+[pref] iter 300/1400: pref loss 0.0011 (14), replay loss 0.0043 (11), lr 1.88e-06, 6.5 s/it, peak 13.95 GB, skipped 0
+[pref] iter 325/1400: pref loss 0.0203 (8), replay loss 0.0096 (17), lr 1.86e-06, 7.1 s/it, peak 13.95 GB, skipped 0
+[pref] iter 350/1400: pref loss 0.0018 (12), replay loss 0.0074 (13), lr 1.83e-06, 5.6 s/it, peak 13.95 GB, skipped 0
+[pref] iter 375/1400: pref loss 0.0090 (16), replay loss 0.0133 (9), lr 1.80e-06, 8.0 s/it, peak 14.87 GB, skipped 0
+[pref] iter 400/1400: pref loss 0.0059 (14), replay loss 0.0157 (11), lr 1.76e-06, 5.2 s/it, peak 15.01 GB, skipped 0
+[pref] iter 425/1400: pref loss 0.0007 (9), replay loss 0.0163 (16), lr 1.72e-06, 6.7 s/it, peak 15.01 GB, skipped 0
+[pref] iter 450/1400: pref loss 0.0114 (20), replay loss 0.0088 (5), lr 1.68e-06, 5.7 s/it, peak 15.01 GB, skipped 0
+[pref] iter 475/1400: pref loss 0.0253 (11), replay loss 0.0097 (14), lr 1.64e-06, 5.0 s/it, peak 15.01 GB, skipped 0
+[pref] iter 500/1400: pref loss 0.0021 (15), replay loss 0.0087 (10), lr 1.59e-06, 7.3 s/it, peak 15.86 GB, skipped 0
+[pref] val at 500: {'pairs': 69, 'nll_chosen': 0.0035, 'margin': 6.1179, 'acc': 1.0}
+[pref] iter 525/1400: pref loss 0.0013 (14), replay loss 0.0032 (11), lr 1.55e-06, 7.6 s/it, peak 15.86 GB, skipped 0
+[pref] iter 550/1400: pref loss 0.0014 (13), replay loss 0.0034 (11), lr 1.50e-06, 6.2 s/it, peak 15.86 GB, skipped 1
+[pref] iter 575/1400: pref loss 0.0011 (12), replay loss 0.0053 (13), lr 1.46e-06, 5.9 s/it, peak 15.86 GB, skipped 1
+[pref] iter 600/1400: pref loss 0.0014 (17), replay loss 0.0077 (8), lr 1.40e-06, 7.8 s/it, peak 15.86 GB, skipped 1
+[pref] iter 625/1400: pref loss 0.0189 (12), replay loss 0.0043 (13), lr 1.35e-06, 6.0 s/it, peak 15.86 GB, skipped 1
+[pref] iter 650/1400: pref loss 0.0030 (13), replay loss 0.0029 (12), lr 1.30e-06, 4.9 s/it, peak 15.86 GB, skipped 1
+[pref] iter 675/1400: pref loss 0.0013 (9), replay loss 0.0099 (16), lr 1.25e-06, 6.9 s/it, peak 15.86 GB, skipped 1
+[pref] iter 700/1400: pref loss 0.0006 (17), replay loss 0.0087 (8), lr 1.19e-06, 5.4 s/it, peak 15.86 GB, skipped 1
+[pref] iter 725/1400: pref loss 0.0009 (15), replay loss 0.0032 (10), lr 1.14e-06, 7.6 s/it, peak 16.10 GB, skipped 1
+[pref] iter 750/1400: pref loss 0.0060 (15), replay loss 0.0116 (10), lr 1.09e-06, 5.5 s/it, peak 16.10 GB, skipped 1
+[pref] iter 775/1400: pref loss 0.0014 (13), replay loss 0.0090 (12), lr 1.04e-06, 4.7 s/it, peak 16.10 GB, skipped 1
+[pref] iter 800/1400: pref loss 0.0011 (15), replay loss 0.0012 (10), lr 9.80e-07, 5.7 s/it, peak 16.10 GB, skipped 1
+[pref] iter 825/1400: pref loss 0.0005 (12), replay loss 0.0226 (13), lr 9.30e-07, 5.5 s/it, peak 16.10 GB, skipped 1
+[pref] iter 850/1400: pref loss 0.0023 (14), replay loss 0.0261 (11), lr 8.80e-07, 5.1 s/it, peak 16.10 GB, skipped 1
+[pref] iter 875/1400: pref loss 0.0016 (11), replay loss 0.0072 (14), lr 8.30e-07, 5.4 s/it, peak 16.10 GB, skipped 1
+[pref] iter 900/1400: pref loss 0.0007 (10), replay loss 0.0095 (15), lr 7.73e-07, 6.6 s/it, peak 16.83 GB, skipped 1
+[pref] iter 925/1400: pref loss 0.0011 (11), replay loss 0.0036 (14), lr 7.26e-07, 6.4 s/it, peak 16.83 GB, skipped 1
+[pref] iter 950/1400: pref loss 0.0055 (12), replay loss 0.0093 (13), lr 6.80e-07, 4.9 s/it, peak 16.83 GB, skipped 1
+[pref] iter 975/1400: pref loss 0.0020 (10), replay loss 0.0105 (15), lr 6.35e-07, 7.5 s/it, peak 16.83 GB, skipped 1
+[pref] iter 1000/1400: pref loss 0.0008 (13), replay loss 0.0075 (12), lr 5.85e-07, 7.3 s/it, peak 16.83 GB, skipped 1
+[pref] val at 1000: {'pairs': 69, 'nll_chosen': 0.0032, 'margin': 6.2229, 'acc': 0.9855}
+[pref] iter 1025/1400: pref loss 0.0018 (12), replay loss 0.0019 (13), lr 5.44e-07, 11.9 s/it, peak 16.83 GB, skipped 1
+[pref] iter 1050/1400: pref loss 0.0017 (11), replay loss 0.0073 (14), lr 5.04e-07, 7.2 s/it, peak 16.83 GB, skipped 1
+[pref] iter 1075/1400: pref loss 0.0045 (13), replay loss 0.0153 (12), lr 4.67e-07, 4.0 s/it, peak 16.83 GB, skipped 1
+[pref] iter 1100/1400: pref loss 0.0020 (13), replay loss 0.0051 (11), lr 4.25e-07, 6.6 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1125/1400: pref loss 0.0007 (13), replay loss 0.0065 (12), lr 3.93e-07, 5.7 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1150/1400: pref loss 0.0009 (13), replay loss 0.0047 (12), lr 3.62e-07, 4.7 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1175/1400: pref loss 0.0009 (14), replay loss 0.0031 (11), lr 3.34e-07, 4.9 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1200/1400: pref loss 0.0011 (16), replay loss 0.0013 (9), lr 3.04e-07, 9.3 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1225/1400: pref loss 0.0034 (15), replay loss 0.0009 (10), lr 2.81e-07, 10.3 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1250/1400: pref loss 0.0033 (14), replay loss 0.0038 (11), lr 2.61e-07, 7.8 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1275/1400: pref loss 0.0009 (9), replay loss 0.0052 (16), lr 2.44e-07, 6.9 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1300/1400: pref loss 0.0030 (16), replay loss 0.0020 (9), lr 2.27e-07, 6.1 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1325/1400: pref loss 0.0030 (12), replay loss 0.0066 (13), lr 2.16e-07, 6.4 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1350/1400: pref loss 0.0008 (11), replay loss 0.0131 (14), lr 2.08e-07, 5.1 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1375/1400: pref loss 0.0017 (14), replay loss 0.0030 (11), lr 2.03e-07, 9.1 s/it, peak 16.83 GB, skipped 2
+[pref] iter 1400/1400: pref loss 0.0006 (12), replay loss 0.0055 (13), lr 2.00e-07, 7.7 s/it, peak 18.70 GB, skipped 2
+[pref] val at end: {'pairs': 69, 'nll_chosen': 0.0031, 'margin': 6.3032, 'acc': 0.971}
+[pref] finished
