@@ -1,5 +1,6 @@
 # environments
 .venv/
+.venv-qwen4/
 mlx-env/
 # API keys: .env holds KIMI_API_KEY (and optionally KIMI_BASE_URL, KIMI_MODEL) for the Kimi K3 repair
 .env
