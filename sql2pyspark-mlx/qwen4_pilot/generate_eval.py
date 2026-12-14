@@ -66,9 +66,10 @@ def main():
         print(f"=== Generating {len(cases)} cases (max_tok={max_toks}): {eval_set} -> {out_str} ===", flush=True)
         with out_path.open("w") as f:
             for i, c in enumerate(cases, 1):
+                sql_str = c.get("sql") or (c.get("case") or {}).get("sql", "")
                 msgs = [
                     {"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{c['sql']}\n```"},
+                    {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{sql_str}\n```"},
                 ]
                 prompt = tok.apply_chat_template(
                     msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False
@@ -78,7 +79,7 @@ def main():
                     model, tok, prompt, max_tokens=max_toks, sampler=sampler, verbose=False
                 )
                 dt = time.time() - t0
-                rec = {"id": c.get("id", f"case_{i}"), "sql": c["sql"], "reply": reply, "sec": round(dt, 2)}
+                rec = {"id": c.get("id", f"case_{i}"), "sql": sql_str, "reply": reply, "sec": round(dt, 2)}
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
                 if i % 10 == 0 or i == len(cases):
