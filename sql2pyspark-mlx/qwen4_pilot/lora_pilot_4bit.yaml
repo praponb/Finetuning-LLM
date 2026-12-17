@@ -1,0 +1,45 @@
+# Qwen4-35B-A3B-4bit-text 200-iter LoRA pilot on 32 GB Mac mini (with lazy-load CPU-mmap PLE).
+# Identical recipe to 3bit-text pilot & Qwen3.5-35B-A3B pilot for apples-to-apples comparison.
+model: mlx-community/Qwen4-35B-A3B-4bit-text
+train: true
+fine_tune_type: lora
+data: qwen4_pilot/data_mix2048
+adapter_path: qwen4_pilot/adapters_pilot_4bit
+seed: 42
+iters: 200
+batch_size: 1
+grad_accumulation_steps: 4
+max_seq_length: 2048
+mask_prompt: true
+grad_checkpoint: true
+clear_cache_threshold: 256MB
+num_layers: 16
+lora_parameters:
+  rank: 16
+  dropout: 0.05
+  scale: 20.0
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - linear_attn.in_proj_qkv
+    - linear_attn.in_proj_z
+    - linear_attn.in_proj_a
+    - linear_attn.in_proj_b
+    - linear_attn.out_proj
+    - mlp.shared_expert.gate_proj
+    - mlp.shared_expert.up_proj
+    - mlp.shared_expert.down_proj
+optimizer: adamw
+learning_rate: 1.0e-4
+steps_per_report: 25
+steps_per_eval: 100
+val_batches: 10
+save_every: 100
+test: false
+lr_schedule:
+  name: cosine_decay
+  warmup: 5
+  warmup_init: 1.0e-6
+  arguments: [1.0e-4, 45, 1.0e-5]

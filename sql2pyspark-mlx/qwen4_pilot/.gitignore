@@ -1,0 +1,10 @@
+# Local Qwen4 pilot artifacts (large weights, adapters, data mixes, raw preds, venv)
+adapters*/
+data_*/
+fused*/
+preds_*.jsonl
+logs_10r/preds_*.jsonl
+*.gguf
+*.safetensors
+*.bin
+requirements-qwen4.txt
