@@ -1,0 +1,44 @@
+model: mlx-community/Qwen4-35B-A3B-4bit-text
+train: true
+fine_tune_type: lora
+data: qwen4_pilot/data_r8
+adapter_path: qwen4_pilot/adapters_r8
+resume_adapter_file: qwen4_pilot/adapters_r7_w50/adapters.safetensors
+seed: 208
+iters: 2400
+batch_size: 1
+grad_accumulation_steps: 4
+max_seq_length: 2400
+mask_prompt: true
+grad_checkpoint: true
+clear_cache_threshold: 256MB
+num_layers: 16
+lora_parameters:
+  rank: 16
+  dropout: 0.05
+  scale: 20.0
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - linear_attn.in_proj_qkv
+    - linear_attn.in_proj_z
+    - linear_attn.in_proj_a
+    - linear_attn.in_proj_b
+    - linear_attn.out_proj
+    - mlp.shared_expert.gate_proj
+    - mlp.shared_expert.up_proj
+    - mlp.shared_expert.down_proj
+optimizer: adamw
+learning_rate: 1e-05
+steps_per_report: 50
+steps_per_eval: 600
+val_batches: 25
+save_every: 600
+test: false
+lr_schedule:
+  name: cosine_decay
+  warmup: 25
+  warmup_init: 1.0e-6
+  arguments: [1e-05, 575, 1e-06]

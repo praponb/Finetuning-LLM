@@ -1,0 +1,76 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/17 11:21:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 382 q9r5 trap predictions...
+  r5 [50/382] statuses={'ok': 49, 'rows': 1, 'dropped_too_long': 1}
+  r5 [100/382] statuses={'ok': 98, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [150/382] statuses={'ok': 147, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+  r5 [200/382] statuses={'ok': 197, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+  r5 [250/382] statuses={'ok': 247, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+  r5 [300/382] statuses={'ok': 297, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+  r5 [350/382] statuses={'ok': 347, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+  r5 [382/382] statuses={'ok': 379, 'rows': 1, 'dropped_too_long': 1, 'py_error': 2}
+Verifying 360 q9r6 shift-train predictions...
+  r6 [60/360] statuses={'ok': 59, 'rows': 1}
+  r6 [120/360] statuses={'ok': 116, 'rows': 2, 'py_error': 1, 'syntax': 1}
+  r6 [180/360] statuses={'ok': 175, 'rows': 2, 'py_error': 2, 'syntax': 1}
+  r6 [240/360] statuses={'ok': 234, 'rows': 2, 'py_error': 3, 'syntax': 1}
+[170.984s][warning][gc,alloc] broadcast-exchange-83: Retried waiting for GCLocker too often allocating 8388608 words
+  r6 [300/360] statuses={'ok': 292, 'rows': 2, 'py_error': 4, 'syntax': 1, 'columns': 1}
+  r6 [360/360] statuses={'ok': 352, 'rows': 2, 'py_error': 4, 'syntax': 1, 'columns': 1}
+Verifying 400 classic predictions from star_pool.jsonl...
+  classic [100/400] statuses={'ok': 100}
+  classic [200/400] statuses={'ok': 200}
+  classic [300/400] statuses={'ok': 300}
+  classic [400/400] statuses={'ok': 400}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {
+    "ok": 379,
+    "rows": 1,
+    "dropped_too_long": 1,
+    "py_error": 2
+  },
+  "r6_verify": {
+    "ok": 352,
+    "rows": 2,
+    "py_error": 4,
+    "syntax": 1,
+    "columns": 1
+  },
+  "pref_raw_pairs": 10,
+  "pref_train": 10,
+  "pref_valid": 0,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 4,
+      "train": 4,
+      "valid": 0
+    },
+    "hof_aggregate": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    },
+    "schema_v15": {
+      "raw": 4,
+      "train": 4,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 43,
+    "ok_q9i": 1800,
+    "ok_v15": 1000,
+    "v16_too_long": 161,
+    "ok_v16": 1000,
+    "v8_too_long": 65,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

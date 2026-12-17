@@ -122,10 +122,12 @@ def verify_r6_item(spark, item: dict, code: str, synth_frames: dict, classic_fra
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--r5-pool", default=str(P35 / "q9r5/pool.jsonl"))
-    ap.add_argument("--r5-preds", default=str(HERE / "preds_v2_4bit_pool_r5.jsonl"))
-    ap.add_argument("--r6-pool", default=str(P35 / "q9r6/pool.jsonl"))
-    ap.add_argument("--r6-preds", default=str(HERE / "preds_v2_4bit_pool_r6.jsonl"))
+    ap.add_argument("--r5-pool", default="")
+    ap.add_argument("--r5-preds", default="")
+    ap.add_argument("--r6-pool", default="")
+    ap.add_argument("--r6-preds", default="")
+    ap.add_argument("--classic-pool", action="append", default=[],
+                    help="repeatable pool.jsonl:preds.jsonl using classic schemas.py tables")
     ap.add_argument("--out", default=str(HERE / "data_orpo"))
     ap.add_argument("--max-per-fam", type=int, default=45)
     ap.add_argument("--max-tok", type=int, default=2400)
@@ -161,84 +163,121 @@ def main() -> None:
     from pyspark.sql import functions as F
     from pyspark.sql.window import Window
 
-    # 1. Verify q9r5 trap pool predictions
-    r5_pool = {d["id"]: d for d in (json.loads(x) for x in Path(a.r5_pool).read_text().splitlines() if x.strip())}
-    r5_preds = [json.loads(x) for x in Path(a.r5_preds).read_text().splitlines() if x.strip()]
+    # 1. Verify q9r5 trap pool predictions (optional)
     r5_stats = Counter()
     raw_pairs: list[dict] = []
+    if a.r5_pool and a.r5_preds:
+        r5_pool = {d["id"]: d for d in (json.loads(x) for x in Path(a.r5_pool).read_text().splitlines() if x.strip())}
+        r5_preds = [json.loads(x) for x in Path(a.r5_preds).read_text().splitlines() if x.strip()]
+        print(f"Verifying {len(r5_preds)} q9r5 trap predictions...", flush=True)
+        for idx, pr in enumerate(r5_preds, 1):
+            item = r5_pool[pr["id"]]
+            code = ev.extract_code(pr["reply"])
+            ok, status, detail = ct.check_reply(spark, item, code)
+            r5_stats[status] += 1
+            if not ok:
+                chosen = fmt_code_fence(item["reference"])
+                rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
+                if chosen != rejected and rejected:
+                    msgs = [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
+                    ]
+                    if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
+                        raw_pairs.append(
+                            {
+                                "id": item["id"],
+                                "source": "q9r5_trap",
+                                "family": item.get("family", "trap"),
+                                "status": status,
+                                "messages": msgs,
+                                "chosen": chosen,
+                                "rejected": rejected,
+                            }
+                        )
+                    else:
+                        r5_stats["dropped_too_long"] += 1
+            if idx % 50 == 0 or idx == len(r5_preds):
+                print(f"  r5 [{idx}/{len(r5_preds)}] statuses={dict(r5_stats)}", flush=True)
 
-    print(f"Verifying {len(r5_preds)} q9r5 trap predictions...", flush=True)
-    for idx, pr in enumerate(r5_preds, 1):
-        item = r5_pool[pr["id"]]
-        code = ev.extract_code(pr["reply"])
-        ok, status, detail = ct.check_reply(spark, item, code)
-        r5_stats[status] += 1
-        if not ok:
-            chosen = fmt_code_fence(item["reference"])
-            rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
-            if chosen != rejected and rejected:
-                msgs = [
-                    {"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
-                ]
-                if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
-                    raw_pairs.append(
-                        {
-                            "id": item["id"],
-                            "source": "q9r5_trap",
-                            "family": item.get("family", "trap"),
-                            "status": status,
-                            "messages": msgs,
-                            "chosen": chosen,
-                            "rejected": rejected,
-                        }
-                    )
-                else:
-                    r5_stats["dropped_too_long"] += 1
-        if idx % 50 == 0 or idx == len(r5_preds):
-            print(f"  r5 [{idx}/{len(r5_preds)}] statuses={dict(r5_stats)}", flush=True)
-
-    # 2. Verify q9r6 training-domain schema/complex pool predictions
+    # 2. Verify q9r6 training-domain schema/complex pool + optional classic pools
     classic_frames = {k: v.cache() for k, v in classic_schemas.make_dataframes(spark, seed=7).items()}
-    doms = [v for d, v in sc.CATALOG.items() if d not in sc.HELDOUT_DOMAINS]
-    synth_tables = [t for v in doms for t in v["tables"] + [v["nested"]]]
-    synth_frames = {k: v.cache() for k, v in sc.make_dataframes(spark, tables=synth_tables).items()}
     base_ns = {"F": F, "Window": Window, "spark": spark}
-
-    r6_pool = {d["id"]: d for d in (json.loads(x) for x in Path(a.r6_pool).read_text().splitlines() if x.strip())}
-    r6_preds = [json.loads(x) for x in Path(a.r6_preds).read_text().splitlines() if x.strip()]
     r6_stats = Counter()
 
-    print(f"Verifying {len(r6_preds)} q9r6 shift-train predictions...", flush=True)
-    for idx, pr in enumerate(r6_preds, 1):
-        item = r6_pool[pr["id"]]
-        code = ev.extract_code(pr["reply"])
-        ok, status, detail = verify_r6_item(spark, item, code, synth_frames, classic_frames, base_ns)
-        r6_stats[status] += 1
-        if not ok:
-            chosen = fmt_code_fence(item["reference"])
-            rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
-            if chosen != rejected and rejected:
-                msgs = [
-                    {"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
-                ]
-                if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
-                    raw_pairs.append(
-                        {
-                            "id": item["id"],
-                            "source": "q9r6_shift",
-                            "family": item.get("family", "shift"),
-                            "status": status,
-                            "messages": msgs,
-                            "chosen": chosen,
-                            "rejected": rejected,
-                        }
-                    )
-                else:
-                    r6_stats["dropped_too_long"] += 1
-        if idx % 60 == 0 or idx == len(r6_preds):
-            print(f"  r6 [{idx}/{len(r6_preds)}] statuses={dict(r6_stats)}", flush=True)
+    if a.r6_pool and a.r6_preds:
+        doms = [v for d, v in sc.CATALOG.items() if d not in sc.HELDOUT_DOMAINS]
+        synth_tables = [t for v in doms for t in v["tables"] + [v["nested"]]]
+        synth_frames = {k: v.cache() for k, v in sc.make_dataframes(spark, tables=synth_tables).items()}
+        r6_pool = {d["id"]: d for d in (json.loads(x) for x in Path(a.r6_pool).read_text().splitlines() if x.strip())}
+        r6_preds = [json.loads(x) for x in Path(a.r6_preds).read_text().splitlines() if x.strip()]
+        print(f"Verifying {len(r6_preds)} q9r6 shift-train predictions...", flush=True)
+        for idx, pr in enumerate(r6_preds, 1):
+            item = r6_pool[pr["id"]]
+            code = ev.extract_code(pr["reply"])
+            ok, status, detail = verify_r6_item(spark, item, code, synth_frames, classic_frames, base_ns)
+            r6_stats[status] += 1
+            if not ok:
+                chosen = fmt_code_fence(item["reference"])
+                rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
+                if chosen != rejected and rejected:
+                    msgs = [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
+                    ]
+                    if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
+                        raw_pairs.append(
+                            {
+                                "id": item["id"],
+                                "source": "q9r6_shift",
+                                "family": item.get("family", "shift"),
+                                "status": status,
+                                "messages": msgs,
+                                "chosen": chosen,
+                                "rejected": rejected,
+                            }
+                        )
+                    else:
+                        r6_stats["dropped_too_long"] += 1
+            if idx % 60 == 0 or idx == len(r6_preds):
+                print(f"  r6 [{idx}/{len(r6_preds)}] statuses={dict(r6_stats)}", flush=True)
+
+    classic_stats = Counter()
+    for spec in a.classic_pool:
+        ppath, rpath = spec.split(":", 1)
+        cpool = {d["id"]: d for d in (json.loads(x) for x in Path(ppath).read_text().splitlines() if x.strip())}
+        cpreds = [json.loads(x) for x in Path(rpath).read_text().splitlines() if x.strip()]
+        print(f"Verifying {len(cpreds)} classic predictions from {Path(ppath).name}...", flush=True)
+        for idx, pr in enumerate(cpreds, 1):
+            item = dict(cpool[pr["id"]])
+            item.setdefault("catalog", "classic")
+            code = ev.extract_code(pr["reply"])
+            ok, status, detail = verify_r6_item(spark, item, code, {}, classic_frames, base_ns)
+            classic_stats[status] += 1
+            if not ok:
+                chosen = fmt_code_fence(item["reference"])
+                rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
+                if chosen != rejected and rejected:
+                    msgs = [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
+                    ]
+                    if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
+                        raw_pairs.append(
+                            {
+                                "id": item["id"],
+                                "source": item.get("source", "classic"),
+                                "family": item.get("family") or item.get("source", "classic"),
+                                "status": status,
+                                "messages": msgs,
+                                "chosen": chosen,
+                                "rejected": rejected,
+                            }
+                        )
+                    else:
+                        classic_stats["dropped_too_long"] += 1
+            if idx % 100 == 0 or idx == len(cpreds):
+                print(f"  classic [{idx}/{len(cpreds)}] statuses={dict(classic_stats)}", flush=True)
 
     # 3. Balance per family and split 90/10 train/valid
     by_fam: dict[str, list[dict]] = {}

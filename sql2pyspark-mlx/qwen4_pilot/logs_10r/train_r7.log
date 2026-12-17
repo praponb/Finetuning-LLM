@@ -1,0 +1,55 @@
+[pref_q4] active GPU mem: 18.42 GiB | 1200 micro-batches (160 pref, 1040 replay), 300 updates; start=0 from qwen4_pilot/adapters_r5/adapters.safetensors
+[pref_q4] val at 0: {'pairs': 5, 'nll_chosen': 0.0435, 'margin': -1.5887, 'acc': 0.0}
+[pref_q4] iter 25/1200: pref loss 0.1516 (1), replay loss 0.0056 (24), lr 1.80e-06, 4.5 s/it, peak 21.71 GiB, skipped 0
+[pref_q4] iter 50/1200: pref loss 0.2244 (4), replay loss 0.0080 (21), lr 3.60e-06, 4.2 s/it, peak 21.81 GiB, skipped 0
+[pref_q4] iter 75/1200: pref loss 0.0342 (4), replay loss 0.0050 (21), lr 5.40e-06, 2.9 s/it, peak 21.81 GiB, skipped 0
+[pref_q4] iter 100/1200: pref loss 0.0506 (2), replay loss 0.0091 (23), lr 6.00e-06, 4.8 s/it, peak 21.91 GiB, skipped 0
+[pref_q4] iter 125/1200: pref loss 0.0164 (4), replay loss 0.0086 (21), lr 5.98e-06, 3.2 s/it, peak 21.91 GiB, skipped 0
+[pref_q4] iter 150/1200: pref loss 0.0117 (5), replay loss 0.0073 (20), lr 5.96e-06, 2.6 s/it, peak 21.91 GiB, skipped 0
+[pref_q4] iter 175/1200: pref loss 0.0438 (4), replay loss 0.0206 (21), lr 5.92e-06, 4.6 s/it, peak 21.91 GiB, skipped 0
+[pref_q4] iter 200/1200: pref loss 0.0095 (4), replay loss 0.0171 (21), lr 5.86e-06, 5.1 s/it, peak 21.95 GiB, skipped 0
+[pref_q4] iter 225/1200: pref loss 0.0014 (3), replay loss 0.0121 (22), lr 5.79e-06, 5.3 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 250/1200: pref loss 0.0066 (6), replay loss 0.0117 (19), lr 5.72e-06, 3.8 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 275/1200: pref loss 0.0441 (5), replay loss 0.0118 (20), lr 5.63e-06, 3.4 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 300/1200: pref loss 0.0033 (4), replay loss 0.0059 (21), lr 5.52e-06, 3.8 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 325/1200: pref loss 0.0018 (4), replay loss 0.0185 (21), lr 5.41e-06, 3.1 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 350/1200: pref loss 0.1169 (1), replay loss 0.0075 (24), lr 5.29e-06, 3.4 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 375/1200: pref loss 0.0490 (3), replay loss 0.0071 (22), lr 5.17e-06, 3.6 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 400/1200: pref loss 0.0253 (3), replay loss 0.0044 (22), lr 5.01e-06, 3.3 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] val at 400: {'pairs': 5, 'nll_chosen': 0.0187, 'margin': 2.8865, 'acc': 0.6}
+[pref_q4] iter 425/1200: pref loss 0.0022 (1), replay loss 0.0102 (24), lr 4.86e-06, 5.5 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 450/1200: pref loss 0.0011 (2), replay loss 0.0031 (23), lr 4.71e-06, 3.6 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 475/1200: pref loss 0.0006 (2), replay loss 0.0093 (23), lr 4.55e-06, 4.1 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 500/1200: pref loss 0.0143 (4), replay loss 0.0092 (21), lr 4.36e-06, 3.1 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 525/1200: pref loss 0.0493 (3), replay loss 0.0129 (22), lr 4.19e-06, 5.3 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 550/1200: pref loss 0.0335 (3), replay loss 0.0098 (22), lr 4.02e-06, 4.7 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 575/1200: pref loss 0.0280 (4), replay loss 0.0184 (21), lr 3.84e-06, 4.6 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 600/1200: pref loss 0.0097 (5), replay loss 0.0079 (20), lr 3.63e-06, 3.7 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 625/1200: pref loss 0.0341 (5), replay loss 0.0055 (20), lr 3.45e-06, 3.8 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 650/1200: pref loss 0.0023 (1), replay loss 0.0105 (24), lr 3.27e-06, 5.0 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 675/1200: pref loss 0.0106 (6), replay loss 0.0081 (19), lr 3.09e-06, 4.4 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 700/1200: pref loss 0.0029 (2), replay loss 0.0083 (23), lr 2.88e-06, 4.9 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 725/1200: pref loss 0.0008 (4), replay loss 0.0088 (21), lr 2.70e-06, 3.2 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 750/1200: pref loss 0.0008 (1), replay loss 0.0084 (24), lr 2.52e-06, 3.6 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 775/1200: pref loss 0.0296 (4), replay loss 0.0041 (21), lr 2.35e-06, 4.8 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 800/1200: pref loss 0.0020 (5), replay loss 0.0052 (20), lr 2.16e-06, 4.6 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] val at 800: {'pairs': 5, 'nll_chosen': 0.018, 'margin': 2.8398, 'acc': 0.6}
+[pref_q4] iter 825/1200: pref loss 0.0655 (4), replay loss 0.0069 (21), lr 1.99e-06, 4.0 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 850/1200: pref loss 0.0266 (2), replay loss 0.0086 (23), lr 1.84e-06, 3.1 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 875/1200: pref loss 0.0000 (0), replay loss 0.0097 (25), lr 1.69e-06, 4.2 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 900/1200: pref loss 0.0170 (5), replay loss 0.0086 (20), lr 1.52e-06, 3.5 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 925/1200: pref loss 0.0009 (1), replay loss 0.0077 (24), lr 1.39e-06, 3.5 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 950/1200: pref loss 0.0012 (3), replay loss 0.0112 (22), lr 1.27e-06, 4.3 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 975/1200: pref loss 0.0005 (2), replay loss 0.0048 (23), lr 1.15e-06, 4.1 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1000/1200: pref loss 0.0027 (7), replay loss 0.0112 (18), lr 1.03e-06, 5.5 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1025/1200: pref loss 0.0113 (5), replay loss 0.0166 (20), lr 9.37e-07, 4.8 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1050/1200: pref loss 0.0022 (6), replay loss 0.0117 (19), lr 8.54e-07, 4.4 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1075/1200: pref loss 0.0120 (4), replay loss 0.0118 (21), lr 7.83e-07, 4.0 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1100/1200: pref loss 0.0023 (1), replay loss 0.0086 (24), lr 7.14e-07, 4.5 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1125/1200: pref loss 0.0018 (1), replay loss 0.0062 (24), lr 6.68e-07, 3.9 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1150/1200: pref loss 0.0188 (3), replay loss 0.0049 (22), lr 6.33e-07, 4.4 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1175/1200: pref loss 0.0193 (3), replay loss 0.0023 (22), lr 6.11e-07, 4.0 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] iter 1200/1200: pref loss 0.0045 (4), replay loss 0.0056 (21), lr 6.00e-07, 4.2 s/it, peak 21.96 GiB, skipped 0
+[pref_q4] val at end: {'pairs': 5, 'nll_chosen': 0.0183, 'margin': 2.8944, 'acc': 0.6}
+[pref_q4] peak GPU mem: 21.96 GiB
+[pref_q4] finished

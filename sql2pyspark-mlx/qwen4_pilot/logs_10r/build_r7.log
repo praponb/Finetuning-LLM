@@ -1,0 +1,95 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 04:26:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 382 q9r5 trap predictions...
+  r5 [50/382] statuses={'ok': 43, 'py_error': 5, 'syntax': 1, 'columns': 1, 'dropped_too_long': 1}
+  r5 [100/382] statuses={'ok': 87, 'py_error': 8, 'syntax': 3, 'columns': 2, 'dropped_too_long': 1}
+  r5 [150/382] statuses={'ok': 135, 'py_error': 9, 'syntax': 4, 'columns': 2, 'dropped_too_long': 1}
+  r5 [200/382] statuses={'ok': 183, 'py_error': 11, 'syntax': 4, 'columns': 2, 'dropped_too_long': 1}
+  r5 [250/382] statuses={'ok': 231, 'py_error': 12, 'syntax': 5, 'columns': 2, 'dropped_too_long': 1}
+  r5 [300/382] statuses={'ok': 277, 'py_error': 16, 'syntax': 5, 'columns': 2, 'dropped_too_long': 1}
+  r5 [350/382] statuses={'ok': 320, 'py_error': 20, 'syntax': 8, 'columns': 2, 'dropped_too_long': 1}
+  r5 [382/382] statuses={'ok': 348, 'py_error': 24, 'syntax': 8, 'columns': 2, 'dropped_too_long': 1}
+Verifying 360 q9r6 shift-train predictions...
+  r6 [60/360] statuses={'ok': 56, 'py_error': 2, 'rows': 2}
+  r6 [120/360] statuses={'ok': 115, 'py_error': 3, 'rows': 2}
+  r6 [180/360] statuses={'ok': 174, 'py_error': 3, 'rows': 2, 'columns': 1}
+  r6 [240/360] statuses={'ok': 232, 'py_error': 5, 'rows': 2, 'columns': 1}
+  r6 [300/360] statuses={'ok': 290, 'py_error': 6, 'rows': 3, 'columns': 1}
+  r6 [360/360] statuses={'ok': 348, 'py_error': 7, 'rows': 3, 'columns': 2}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {
+    "ok": 348,
+    "py_error": 24,
+    "syntax": 8,
+    "columns": 2,
+    "dropped_too_long": 1
+  },
+  "r6_verify": {
+    "ok": 348,
+    "py_error": 7,
+    "rows": 3,
+    "columns": 2
+  },
+  "pref_raw_pairs": 45,
+  "pref_train": 40,
+  "pref_valid": 5,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 5,
+      "train": 4,
+      "valid": 1
+    },
+    "concat_pipe": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    },
+    "long_col_names": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    },
+    "long_longpipe": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    },
+    "pivot_gsets": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    },
+    "schema_v15": {
+      "raw": 7,
+      "train": 6,
+      "valid": 1
+    },
+    "sql_literals_null": {
+      "raw": 10,
+      "train": 9,
+      "valid": 1
+    },
+    "try_cast_tsdiff": {
+      "raw": 18,
+      "train": 16,
+      "valid": 2
+    }
+  },
+  "replay": {
+    "q9i_too_long": 50,
+    "ok_q9i": 1800,
+    "ok_v15": 1000,
+    "v16_too_long": 129,
+    "ok_v16": 1000,
+    "v8_too_long": 81,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

@@ -3,6 +3,7 @@ adapters*/
 data_*/
 fused*/
 preds_*.jsonl
+logs_10r/preds_*.jsonl
 *.gguf
 *.safetensors
 *.bin
