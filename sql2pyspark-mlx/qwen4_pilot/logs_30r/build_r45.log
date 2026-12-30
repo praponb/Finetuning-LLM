@@ -1,0 +1,76 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/28 05:37:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 500 complex_v8 predictions from data_v8p_1/pool.jsonl...
+  v8 [100/500] statuses={'ok': 99, 'rows': 1}
+  v8 [200/500] statuses={'ok': 196, 'rows': 2, 'py_error': 2}
+  v8 [300/500] statuses={'ok': 294, 'rows': 3, 'py_error': 2, 'columns': 1}
+  v8 [400/500] statuses={'ok': 393, 'rows': 3, 'py_error': 3, 'columns': 1}
+  v8 [500/500] statuses={'ok': 491, 'rows': 3, 'py_error': 4, 'columns': 2}
+Verifying 600 classic predictions from pool.jsonl...
+  classic [100/600] statuses={'ok': 98, 'py_error': 1, 'columns': 1}
+  classic [200/600] statuses={'ok': 195, 'py_error': 3, 'columns': 1, 'dropped_too_long': 1, 'rows': 1}
+  classic [300/600] statuses={'ok': 293, 'py_error': 4, 'columns': 1, 'dropped_too_long': 1, 'rows': 2}
+  classic [400/600] statuses={'ok': 389, 'py_error': 7, 'columns': 2, 'dropped_too_long': 1, 'rows': 2}
+  classic [500/600] statuses={'ok': 489, 'py_error': 7, 'columns': 2, 'dropped_too_long': 1, 'rows': 2}
+  classic [600/600] statuses={'ok': 588, 'py_error': 8, 'columns': 2, 'dropped_too_long': 1, 'rows': 2}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {},
+  "r6_verify": {},
+  "classic_verify": {
+    "ok": 588,
+    "py_error": 8,
+    "columns": 2,
+    "dropped_too_long": 1,
+    "rows": 2
+  },
+  "synth_verify": {},
+  "v8_verify": {
+    "ok": 491,
+    "rows": 3,
+    "py_error": 4,
+    "columns": 2
+  },
+  "pref_raw_pairs": 20,
+  "pref_train": 18,
+  "pref_valid": 2,
+  "pref_by_family": {
+    "complex_v8": {
+      "raw": 6,
+      "train": 5,
+      "valid": 1
+    },
+    "complex_v9": {
+      "raw": 3,
+      "train": 3,
+      "valid": 0
+    },
+    "sql2pyspark-mlx": {
+      "raw": 9,
+      "train": 8,
+      "valid": 1
+    },
+    "targeted_v11": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 46,
+    "ok_q9i": 1800,
+    "v15_too_long": 1,
+    "ok_v15": 1000,
+    "v16_too_long": 160,
+    "ok_v16": 1000,
+    "v8_too_long": 78,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

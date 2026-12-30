@@ -1,0 +1,105 @@
+Loaded mlx-community/Qwen4-35B-A3B-4bit-text (mmap PLE) | active GPU mem: 18.42 GiB
+=== Generating 62 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_holdout.jsonl ===
+  [10/62] holdout010 (0.9s) | total 17s
+  [20/62] holdout020 (2.8s) | total 37s
+  [30/62] holdout030 (1.7s) | total 58s
+  [40/62] holdout040 (2.4s) | total 81s
+  [50/62] holdout050 (2.5s) | total 109s
+  [60/62] holdout060 (2.0s) | total 133s
+  [62/62] holdout062 (2.6s) | total 138s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl: 62 cases in 138.4s | peak 18.82 GiB
+=== Generating 25 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_holdout_v4.jsonl ===
+  [10/25] holdout_v4_010 (4.4s) | total 38s
+  [20/25] holdout_v4_020 (2.3s) | total 69s
+  [25/25] holdout_v4_025 (8.3s) | total 97s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl: 25 cases in 97.3s | peak 19.07 GiB
+=== Generating 30 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_star_probe.jsonl ===
+  [10/30] star010 (1.8s) | total 19s
+  [20/30] star020 (2.2s) | total 38s
+  [30/30] star030 (2.2s) | total 61s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl: 30 cases in 61.4s | peak 19.07 GiB
+=== Generating 150 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_test_fixed.jsonl ===
+  [10/150] gen07769 (3.7s) | total 54s
+  [20/150] gen19034 (8.1s) | total 95s
+  [30/150] gen06651 (17.0s) | total 162s
+  [40/150] gen03018 (3.3s) | total 199s
+  [50/150] gen05869 (2.4s) | total 242s
+  [60/150] gen15929 (19.6s) | total 300s
+  [70/150] gen11378 (5.7s) | total 336s
+  [80/150] gen02345 (1.5s) | total 364s
+  [90/150] gen17792 (10.9s) | total 416s
+  [100/150] gen14270 (3.8s) | total 465s
+  [110/150] gen14913 (2.4s) | total 503s
+  [120/150] gen10362 (22.5s) | total 569s
+  [130/150] gen14747 (4.3s) | total 627s
+  [140/150] gen04041 (4.3s) | total 685s
+  [150/150] gen11720 (1.8s) | total 770s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl: 150 cases in 770.0s | peak 19.63 GiB
+=== Generating 100 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_dev_short.jsonl ===
+  [10/100] dev010 (0.9s) | total 15s
+  [20/100] dev020 (1.0s) | total 32s
+  [30/100] dev030 (2.5s) | total 49s
+  [40/100] dev040 (1.9s) | total 70s
+  [50/100] dev050 (2.1s) | total 89s
+  [60/100] dev060 (2.0s) | total 109s
+  [70/100] dev070 (2.6s) | total 136s
+  [80/100] dev080 (3.2s) | total 162s
+  [90/100] dev090 (2.1s) | total 189s
+  [100/100] dev100 (2.8s) | total 216s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl: 100 cases in 216.2s | peak 19.63 GiB
+=== Generating 200 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_schema_shift.jsonl ===
+  [10/200] c1500065 (3.8s) | total 31s
+  [20/200] c1500062 (3.6s) | total 60s
+  [30/200] c1500113 (4.7s) | total 91s
+  [40/200] c1500066 (2.5s) | total 123s
+  [50/200] c1500087 (1.5s) | total 151s
+  [60/200] c1500092 (3.5s) | total 180s
+  [70/200] c1500072 (4.6s) | total 215s
+  [80/200] c1500094 (2.4s) | total 247s
+  [90/200] c1500018 (4.9s) | total 275s
+  [100/200] a1500012 (10.8s) | total 393s
+  [110/200] a1500026 (2.6s) | total 489s
+  [120/200] n1500041 (4.1s) | total 518s
+  [130/200] n1500005 (2.4s) | total 548s
+  [140/200] n1500015 (1.7s) | total 574s
+  [150/200] q1500027 (3.3s) | total 619s
+  [160/200] q1500041 (4.1s) | total 654s
+  [170/200] q1500029 (6.5s) | total 697s
+  [180/200] s1500006 (3.5s) | total 735s
+  [190/200] s1500021 (4.1s) | total 772s
+  [200/200] s1500015 (4.5s) | total 811s
+Done /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl: 200 cases in 810.9s | peak 19.80 GiB
+=== Generating 25 cases (max_tok=2560): /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_dev_long_25.jsonl ===
+  [10/25] dv000152 (38.7s) | total 293s
+  [20/25] dv000201 (41.3s) | total 582s
+  [25/25] dv000202 (27.5s) | total 737s
+Done /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl: 25 cases in 737.1s | peak 19.98 GiB
+=== Generating 100 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_complex_v8.jsonl ===
+  [10/100] cx05586 (6.3s) | total 194s
+  [20/100] cx01283 (12.3s) | total 365s
+  [30/100] cx04495 (20.5s) | total 486s
+  [40/100] cx11275 (18.6s) | total 592s
+  [50/100] cx02843 (23.9s) | total 759s
+  [60/100] cx09404 (5.0s) | total 918s
+  [70/100] cx11507 (7.2s) | total 1084s
+  [80/100] cx05329 (17.1s) | total 1249s
+  [90/100] cx10752 (22.1s) | total 1438s
+  [100/100] cx09553 (4.4s) | total 1541s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl: 100 cases in 1541.2s | peak 19.98 GiB
+=== Generating 150 cases (max_tok=2048): /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r33_complex_shift.jsonl ===
+  [10/150] x1600038 (9.8s) | total 170s
+  [20/150] x1600092 (41.4s) | total 401s
+  [30/150] x1600106 (16.4s) | total 556s
+  [40/150] x1600359 (18.0s) | total 748s
+  [50/150] x1600329 (14.7s) | total 886s
+  [60/150] x1600138 (15.4s) | total 1091s
+  [70/150] x1600268 (24.8s) | total 1263s
+  [80/150] x1600146 (21.1s) | total 1396s
+  [90/150] x1600395 (21.7s) | total 1563s
+  [100/150] x1600178 (10.2s) | total 1755s
+  [110/150] x1600207 (18.0s) | total 1917s
+  [120/150] x1600051 (6.2s) | total 2117s
+  [130/150] x1600401 (7.8s) | total 2237s
+  [140/150] x1600288 (3.7s) | total 2431s
+  [150/150] x1600396 (12.5s) | total 2620s
+Done /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl: 150 cases in 2619.8s | peak 20.14 GiB

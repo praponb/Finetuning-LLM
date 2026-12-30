@@ -1,0 +1,74 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/29 03:37:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 500 synth-domain predictions from data_synp_2/pool.jsonl...
+  synth [100/500] statuses={'ok': 99, 'py_error': 1}
+  synth [200/500] statuses={'ok': 198, 'py_error': 1, 'rows': 1}
+  synth [300/500] statuses={'ok': 296, 'py_error': 2, 'rows': 2}
+  synth [400/500] statuses={'ok': 396, 'py_error': 2, 'rows': 2}
+  synth [500/500] statuses={'ok': 495, 'py_error': 3, 'rows': 2}
+Verifying 500 complex_v8 predictions from data_v8p_2/pool.jsonl...
+  v8 [100/500] statuses={'ok': 99, 'columns': 1}
+  v8 [200/500] statuses={'ok': 195, 'columns': 3, 'py_error': 1, 'syntax': 1}
+  v8 [300/500] statuses={'ok': 293, 'columns': 3, 'py_error': 2, 'syntax': 2}
+[143.645s][warning][gc,alloc] broadcast-exchange-32: Retried waiting for GCLocker too often allocating 8388608 words
+  v8 [400/500] statuses={'ok': 391, 'columns': 4, 'py_error': 3, 'syntax': 2}
+  v8 [500/500] statuses={'ok': 489, 'columns': 4, 'py_error': 5, 'syntax': 2}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {},
+  "r6_verify": {},
+  "classic_verify": {},
+  "synth_verify": {
+    "ok": 495,
+    "py_error": 3,
+    "rows": 2
+  },
+  "v8_verify": {
+    "ok": 489,
+    "columns": 4,
+    "py_error": 5,
+    "syntax": 2
+  },
+  "pref_raw_pairs": 16,
+  "pref_train": 15,
+  "pref_valid": 1,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 3,
+      "train": 3,
+      "valid": 0
+    },
+    "complex_v8": {
+      "raw": 7,
+      "train": 6,
+      "valid": 1
+    },
+    "complex_v9": {
+      "raw": 4,
+      "train": 4,
+      "valid": 0
+    },
+    "schema_v15": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 44,
+    "ok_q9i": 1800,
+    "v15_too_long": 2,
+    "ok_v15": 1000,
+    "v16_too_long": 154,
+    "ok_v16": 1000,
+    "v8_too_long": 81,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

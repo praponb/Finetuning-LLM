@@ -1,0 +1,74 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/23 11:50:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 382 q9r5 trap predictions...
+  r5 [50/382] statuses={'ok': 49, 'rows': 1, 'dropped_too_long': 1}
+  r5 [100/382] statuses={'ok': 99, 'rows': 1, 'dropped_too_long': 1}
+  r5 [150/382] statuses={'ok': 148, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [200/382] statuses={'ok': 198, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [250/382] statuses={'ok': 248, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [300/382] statuses={'ok': 298, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [350/382] statuses={'ok': 348, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+  r5 [382/382] statuses={'ok': 380, 'rows': 1, 'dropped_too_long': 1, 'py_error': 1}
+Verifying 500 complex_v8 predictions from data_v8p_2/pool.jsonl...
+  v8 [100/500] statuses={'ok': 96, 'rows': 2, 'columns': 1, 'py_error': 1}
+  v8 [200/500] statuses={'ok': 188, 'rows': 2, 'columns': 4, 'py_error': 6}
+  v8 [300/500] statuses={'ok': 285, 'rows': 2, 'columns': 4, 'py_error': 8, 'syntax': 1}
+  v8 [400/500] statuses={'ok': 380, 'rows': 2, 'columns': 5, 'py_error': 12, 'syntax': 1, 'dropped_too_long': 1}
+  v8 [500/500] statuses={'ok': 473, 'rows': 4, 'columns': 6, 'py_error': 16, 'syntax': 1, 'dropped_too_long': 1}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {
+    "ok": 380,
+    "rows": 1,
+    "dropped_too_long": 1,
+    "py_error": 1
+  },
+  "r6_verify": {},
+  "classic_verify": {},
+  "synth_verify": {},
+  "v8_verify": {
+    "ok": 473,
+    "rows": 4,
+    "columns": 6,
+    "py_error": 16,
+    "syntax": 1,
+    "dropped_too_long": 1
+  },
+  "pref_raw_pairs": 27,
+  "pref_train": 25,
+  "pref_valid": 2,
+  "pref_by_family": {
+    "complex_v8": {
+      "raw": 13,
+      "train": 12,
+      "valid": 1
+    },
+    "complex_v9": {
+      "raw": 13,
+      "train": 12,
+      "valid": 1
+    },
+    "hof_aggregate": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 51,
+    "ok_q9i": 1800,
+    "v15_too_long": 1,
+    "ok_v15": 1000,
+    "v16_too_long": 126,
+    "ok_v16": 1000,
+    "v8_too_long": 65,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

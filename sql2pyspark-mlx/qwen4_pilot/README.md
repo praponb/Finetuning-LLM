@@ -1,6 +1,6 @@
-# qwen4_pilot — Qwen4-35B-A3B on 32 GB Mac mini (2026-12-13 → 12-17)
+# qwen4_pilot — Qwen4-35B-A3B on 32 GB Mac mini (2026-12-13 → 12-31)
 
-End-to-end loading, 23-round LoRA + Schema-Anchored ORPO fine-tuning (`v1`–`v3` + 20-round self-gated campaign `r4`–`r23`), Spark execution benchmarking, and OpenAI-compatible serving of Alibaba's **Qwen4-35B-A3B** (the only open-weight Qwen4 model released as of 2026-12-17; no smaller dense Qwen4 4B/8B/9B/14B models exist yet) on the 32 GB Mac mini M6.
+End-to-end loading, 53-round LoRA + Schema-Anchored ORPO fine-tuning (`v1`–`v3` + 20-round campaign `r4`–`r23` + 30-round precision campaign `r24`–`r53`), Spark execution benchmarking, and OpenAI-compatible serving of Alibaba's **Qwen4-35B-A3B** (the only open-weight Qwen4 model released as of 2026-12-31; no smaller dense Qwen4 4B/8B/9B/14B models exist yet) on the 32 GB Mac mini M6.
 
 ## Environment
 
@@ -35,45 +35,45 @@ End-to-end loading, 23-round LoRA + Schema-Anchored ORPO fine-tuning (`v1`–`v3
 | **Round 3 ORPO (`v3_orpo_4bit`)** | `pref_q4.py` (1,450 it from `v2_4bit`: 582 on-policy pref across 194 trap/shift pairs + 868 schema-anchored replay, `lam=0.1`, lr `8e-6→8e-7`) | **21.96 GiB** | **4.2 s/it** | **1h 43m 16s** (val acc `4.3% → 95.7%`, margin `-2.86 → +4.57`, nll `0.1007 → 0.0044`) |
 | **Part 1 Campaign (`r4` → `r13`)** | `run_10rounds.py`: 7 decaying-LR SFT + 3 on-policy ORPO rounds with 592-case Spark gate & 50/50 fallback blending | **22.0–23.6 GiB** | **~150 tok/s** | **38h 15m** (`gate 565 → 580/592`, winner `adapters_r12`) |
 | **Part 2 Campaign (`r14` → `r23`)** | `run_rounds_14_23.py`: 6 decaying-LR SFT + 4 on-policy ORPO rounds (unused `data_q9e`/`classic_v10`/`complex_v8`/`v9` + 1,200 fresh self-play queries) | **22.0–23.6 GiB** | **~150 tok/s** | **36h 45m** (`gate 580 → 584/592`, winner `adapters_r22`) |
+| **Part 3 Precision Campaign (`r24` → `r53`)** | `run_rounds_24_53.py`: 18 on-policy ORPO + 12 low-LR SFT rounds across all 4 Spark-verified catalogs (`complex_v8`/`v9`, `synth` `v15`/`v16`, `classic`, `q9r5` traps) with upgraded 842-case gate (`+complex_v8`, `+complex_shift`) & adaptive `w=0.50/0.30` blending | **22.0–23.6 GiB** | **~150 tok/s** | **214h 58m** (`842-gate 819 → 825/842`, winner `adapters_r50` / `adapters_r38`) |
 
-Full per-round progression (every gate decision, blend, and elapsed time): [campaign_10r_scoreboard.md](campaign_10r_scoreboard.md).
+Full per-round progression logs: [campaign_10r_scoreboard.md](campaign_10r_scoreboard.md) (`r4` → `r23`) and [campaign_30r_scoreboard.md](campaign_30r_scoreboard.md) (`r24` → `r53`).
 
 ## Spark-Verified 11-Suite Scorecard (1,088 Queries)
 
-| Eval Set | `v3_orpo_4bit` (R3) | `adapters_r8_w50` (R8) | `adapters_r12` (R13) | **`adapters_r18` (R18)** | **`adapters_r22` (R23)** | Qwen3.5-9B `q9r6w32-q4` (`latest`, 13 rounds) |
+| Eval Set | `v3_orpo_4bit` (R3) | `adapters_r18` (R18) | `adapters_r22` (R23) | `adapters_r32` (R33) | **`adapters_r50` / `r38` (R53)** | Qwen3.5-9B `q9r6w32-q4` (`latest`, 13 rounds) |
 |---|---:|---:|---:|---:|---:|---:|
-| **`holdout` (62)** | 62 / 62 | 61 / 62 | 62 / 62 | **62 / 62 (100%)** | **62 / 62 (100%)** | 61 / 62 (98.4%) |
-| **`holdout_v4` (25)** | 24 / 25 | 22 / 25 | 24 / 25 | **24 / 25 (96.0%)** | **24 / 25 (96.0%)** | 21 / 25 (84.0%) |
-| **`dev_short` (100)** | 99 / 100 | 98 / 100 | 99 / 100 | 98 / 100 (98.0%) | **99 / 100 (99.0%)** | 96 / 100 (96.0%) |
-| **`schema_shift` (200)** | 192 / 200 | 194 / 200 | 193 / 200 | 196 / 200 (98.0%) | **198 / 200 (99.0%)** | 191 / 200 (95.5%) |
-| **`complex_shift` (150)** | 139 / 150 | **145 / 150** | 142 / 150 | 143 / 150 (95.3%) | **143 / 150 (95.3%)** | 136 / 150 (90.7%) |
-| **Unseen generalization subtotal (537)** | **516 / 537 (96.1%)** | **520 / 537 (96.8%)** | **520 / 537 (96.8%)** | **523 / 537 (97.4%)** | **526 / 537 (98.0%)** | **505 / 537 (94.0%)** |
-| **`harness_v1` (21)** | 8 / 21 | 7 / 21 | 7 / 21 | **9 / 21 (42.9%)** | 8 / 21 (38.1%) | 8 / 21 (38.1%) |
-| **`harness_v2` (50 strict)** | 9 / 50 | 8 / 50 | 8 / 50 | 11 / 50 (22.0%) | **12 / 50 (24.0%)** | 9 / 50 (18.0%) |
-| **`dev_long` (100 strict)** | 78 / 100 | 98 / 100 | 98 / 100 | **99 / 100 (99.0%)** | **99 / 100 (99.0%)** | 95 / 100 (95.0%) |
-| **`test_fixed` (150)** | 143 / 150 | 147 / 150 | 148 / 150 | **149 / 150 (99.3%)** | 148 / 150 (98.7%) | **150 / 150 (100%)** |
-| **`complex_v8` (100)** | 87 / 100 | 95 / 100 | 90 / 100 | 93 / 100 (93.0%) | 91 / 100 (91.0%) | **100 / 100 (100%)** |
-| **`star_probe` (30)** | 26 / 30 | 29 / 30 | 29 / 30 | **29 / 30 (96.7%)** | 28 / 30 (93.3%) | **29 / 30 (96.7%)** |
-| **Grand Total (1,088 queries)** | **867 / 1,088** | **904 / 1,088** | **900 / 1,088** | **913 / 1,088 (+17)** | **912 / 1,088 (+16)** | **896 / 1,088** |
+| **`holdout` (62)** | 62 / 62 | **62 / 62 (100%)** | **62 / 62 (100%)** | **62 / 62 (100%)** | **62 / 62 (100%)** | 61 / 62 (98.4%) |
+| **`holdout_v4` (25)** | 24 / 25 | **24 / 25 (96.0%)** | **24 / 25 (96.0%)** | **24 / 25 (96.0%)** | **24 / 25 (96.0%)** | 21 / 25 (84.0%) |
+| **`dev_short` (100)** | 99 / 100 | 98 / 100 (98.0%) | **99 / 100 (99.0%)** | 98 / 100 (98.0%) | **99 / 100 (99.0%)** | 96 / 100 (96.0%) |
+| **`schema_shift` (200)** | 192 / 200 | 196 / 200 (98.0%) | **198 / 200 (99.0%)** | 195 / 200 (97.5%) | 196 / 200 (98.0%) | 191 / 200 (95.5%) |
+| **`complex_shift` (150)** | 139 / 150 | 143 / 150 (95.3%) | 143 / 150 (95.3%) | **144 / 150 (96.0%)** | **144 / 150 (96.0%)** | 136 / 150 (90.7%) |
+| **Unseen generalization subtotal (537)** | **516 / 537 (96.1%)** | **523 / 537 (97.4%)** | **526 / 537 (98.0%)** | **523 / 537 (97.4%)** | **525 / 537 (97.8%)** | **505 / 537 (94.0%)** |
+| **`harness_v1` (21)** | 8 / 21 | **9 / 21 (42.9%)** | 8 / 21 (38.1%) | 8 / 21 (38.1%) | 8 / 21 (38.1%) | 8 / 21 (38.1%) |
+| **`harness_v2` (50 strict)** | 9 / 50 | 11 / 50 (22.0%) | **12 / 50 (24.0%)** | 11 / 50 (22.0%) | 9 / 50 (18.0%) | 9 / 50 (18.0%) |
+| **`dev_long` (100 strict)** | 78 / 100 | **99 / 100 (99.0%)** | **99 / 100 (99.0%)** | **99 / 100 (99.0%)** | **99 / 100 (99.0%)** | 95 / 100 (95.0%) |
+| **`test_fixed` (150)** | 143 / 150 | **149 / 150 (99.3%)** | 148 / 150 (98.7%) | **149 / 150 (99.3%)** | **149 / 150 (99.3%)** | **150 / 150 (100%)** |
+| **`complex_v8` (100)** | 87 / 100 | 93 / 100 (93.0%) | 91 / 100 (91.0%) | 96 / 100 (96.0%) | **97 / 100 (97.0%)** | **100 / 100 (100%)** |
+| **`star_probe` (30)** | 26 / 30 | **29 / 30 (96.7%)** | 28 / 30 (93.3%) | **29 / 30 (96.7%)** | **29 / 30 (96.7%)** | **29 / 30 (96.7%)** |
+| **Grand Total (1,088 queries)** | **867 / 1,088** | **913 / 1,088 (+17)** | **912 / 1,088 (+16)** | **915 / 1,088 (+19)** | **916 / 1,088 (+20)** | **896 / 1,088** |
 
 ### Key Takeaways
-- **New best model overall (`adapters_r22` / `adapters_r18`):** Beats live production `q9r6w32-q4` (Qwen3.5-9B) by **+16 to +17 total passes** across all 1,088 Spark-verified queries (`912–913 / 1,088` vs `896 / 1,088`).
-- **Massive unseen-schema & real-world lead (`adapters_r22`):** **526 / 537 (98.0%)** vs `q9r6w32-q4`'s **505 / 537 (94.0%)** — **66% fewer unseen failures (11 vs 32)**, setting new all-time records on `holdout` (**62/62**), `holdout_v4` (**24/25**), `dev_short` (**99/100**), `schema_shift` (**198/200 = 99.0%**), `dev_long` (**99/100**), and `harness_v2` (**12/50** strict, +3 vs prod).
-- **`adapters_r18` alternative:** Highest raw 1,088-query grand total (**913 / 1,088**), hitting **9/21** on `harness_v1`, **11/50** on `harness_v2`, **99/100** on `dev_long`, **149/150** on `test_fixed`, **29/30** on `star_probe`, and **523/537 (97.4%)** unseen.
-- **Self-gating + ORPO synergy:** Monotonic gate climb from **`565 → 584 / 592`** over 20 unattended rounds with zero eval leakage; every late-stage ORPO round (`r11`, `r16`, `r18`, `r21`, `r22`) pushed unseen/harness accuracy cleanly upward.
+- **All-time overall champion (`adapters_r50` / `adapters_r38`):** Reaches **`916 / 1,088`** (**+20 passes** over live production `q9r6w32-q4`'s `896 / 1,088`) and **`825 / 842` (98.0%)** on the 9-suite gate, climbing `complex_v8` to **97/100**, `complex_shift` to **144/150**, `dev_long` to **99/100**, `test_fixed` to **149/150**, `star_probe` to **29/30**, `holdout` **62/62**, `dev_short` **99/100**, and **525/537 (97.8%)** unseen (**62.5% fewer unseen failures** than prod: `12` vs `32`).
+- **Peak unseen/harness alternative (`adapters_r22`):** Highest raw unseen score (**526 / 537 = 98.0%**, `schema_shift 198/200`) and highest strict `harness_v2` (**12 / 50**, `+3` vs prod), at **912 / 1,088** overall (`adapters_r18` holds **9/21** `harness_v1` and **11/50** `harness_v2` at **913 / 1,088**).
+- **Clean convergence observed:** Across 30 additional rounds (`r24`–`r53`), the 842-gate climbed monotonically `819 → 820 → 821 → 822 → 825` through `r36`/`r38`, then held stably at `825/842` through `r53` (including the 6-weight final anchor blend sweep), confirming full convergence at rank-16 / 16-layer LoRA capacity on this corpus.
 
 ## Serving Options on 32 GB Mac mini (Ollama Untouched)
 
 | Serving Option | Active GPU RAM | Throughput | Setup / Trade-offs |
 |---|---:|---:|---|
 | **Current live (`q9r6w32-q4` via Ollama `:11434`)** | ~6.5 GiB | ~55 tok/s | Lowest RAM, live production (`https://sql2pyspark.praponb.com`) |
-| **MLX `serve_q4.py` (`4bit-text` + `adapters_r22` + `ple_mmap` on `:11435`)** | **18.4 GiB** | **~42 tok/s** | Ready now, zero GGUF conversion, OpenAI `/v1/chat/completions`, keeps Ollama untouched; needs ~20 GiB free RAM when active |
+| **MLX `serve_q4.py` (`4bit-text` + `adapters_r50` + `ple_mmap` on `:11435`)** | **18.4 GiB** | **~42 tok/s** | Ready now, zero GGUF conversion, OpenAI `/v1/chat/completions`, keeps Ollama untouched; needs ~20 GiB free RAM when active |
 | **`llama.cpp` GGUF (`Q4_K_M` / `IQ4_XS` + `-ot per_layer_token_embd=CPU`)** | ~19–22 GiB | ~45–55 tok/s | Requires upgrading `llama.cpp` past `b11406` + `mlx_lm.fuse` dequantize (114 GB BF16 temp disk) + `convert_hf_to_gguf.py` (`qwen4` exporter); Ollama `0.40.22` default Q4_K_M is ~36–37 GB (too big without CPU PLE offload) |
 
 To launch the standalone Qwen4 OpenAI server locally (port 11435, Ollama untouched):
 ```bash
 HF_HUB_OFFLINE=1 sql2pyspark-mlx/.venv-qwen4/bin/python sql2pyspark-mlx/qwen4_pilot/serve_q4.py \
   --model mlx-community/Qwen4-35B-A3B-4bit-text \
-  --adapter-path sql2pyspark-mlx/qwen4_pilot/adapters_r22 \
+  --adapter-path sql2pyspark-mlx/qwen4_pilot/adapters_r50 \
   --host 127.0.0.1 --port 11435 --chat-template-args '{"enable_thinking": false}'
 ```

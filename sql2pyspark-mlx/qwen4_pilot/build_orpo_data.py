@@ -128,6 +128,10 @@ def main() -> None:
     ap.add_argument("--r6-preds", default="")
     ap.add_argument("--classic-pool", action="append", default=[],
                     help="repeatable pool.jsonl:preds.jsonl using classic schemas.py tables")
+    ap.add_argument("--synth-pool", action="append", default=[],
+                    help="repeatable pool.jsonl:preds.jsonl using synth_catalog.py training domains")
+    ap.add_argument("--v8-pool", action="append", default=[],
+                    help="repeatable pool.jsonl:preds.jsonl using complex_v8/catalog.py tables")
     ap.add_argument("--out", default=str(HERE / "data_orpo"))
     ap.add_argument("--max-per-fam", type=int, default=45)
     ap.add_argument("--max-tok", type=int, default=2400)
@@ -200,15 +204,21 @@ def main() -> None:
             if idx % 50 == 0 or idx == len(r5_preds):
                 print(f"  r5 [{idx}/{len(r5_preds)}] statuses={dict(r5_stats)}", flush=True)
 
-    # 2. Verify q9r6 training-domain schema/complex pool + optional classic pools
+    # 2. Verify q9r6 training-domain schema/complex pool + optional classic/synth/v8 pools
     classic_frames = {k: v.cache() for k, v in classic_schemas.make_dataframes(spark, seed=7).items()}
     base_ns = {"F": F, "Window": Window, "spark": spark}
     r6_stats = Counter()
+    synth_frames: dict = {}
+
+    def ensure_synth_frames() -> dict:
+        if not synth_frames:
+            doms = [v for d, v in sc.CATALOG.items() if d not in sc.HELDOUT_DOMAINS]
+            synth_tables = [t for v in doms for t in list(v["tables"]) + [v["nested"]]]
+            synth_frames.update({k: v.cache() for k, v in sc.make_dataframes(spark, tables=synth_tables).items()})
+        return synth_frames
 
     if a.r6_pool and a.r6_preds:
-        doms = [v for d, v in sc.CATALOG.items() if d not in sc.HELDOUT_DOMAINS]
-        synth_tables = [t for v in doms for t in v["tables"] + [v["nested"]]]
-        synth_frames = {k: v.cache() for k, v in sc.make_dataframes(spark, tables=synth_tables).items()}
+        ensure_synth_frames()
         r6_pool = {d["id"]: d for d in (json.loads(x) for x in Path(a.r6_pool).read_text().splitlines() if x.strip())}
         r6_preds = [json.loads(x) for x in Path(a.r6_preds).read_text().splitlines() if x.strip()]
         print(f"Verifying {len(r6_preds)} q9r6 shift-train predictions...", flush=True)
@@ -241,6 +251,86 @@ def main() -> None:
                         r6_stats["dropped_too_long"] += 1
             if idx % 60 == 0 or idx == len(r6_preds):
                 print(f"  r6 [{idx}/{len(r6_preds)}] statuses={dict(r6_stats)}", flush=True)
+
+    synth_stats = Counter()
+    for spec in a.synth_pool:
+        ensure_synth_frames()
+        ppath, rpath = spec.split(":", 1)
+        spool = {d["id"]: d for d in (json.loads(x) for x in Path(ppath).read_text().splitlines() if x.strip())}
+        spreds = [json.loads(x) for x in Path(rpath).read_text().splitlines() if x.strip()]
+        print(f"Verifying {len(spreds)} synth-domain predictions from {Path(ppath).parent.name}/{Path(ppath).name}...", flush=True)
+        for idx, pr in enumerate(spreds, 1):
+            item = dict(spool[pr["id"]])
+            item["catalog"] = "synth"
+            code = ev.extract_code(pr["reply"])
+            ok, status, detail = verify_r6_item(spark, item, code, synth_frames, classic_frames, base_ns)
+            synth_stats[status] += 1
+            if not ok:
+                chosen = fmt_code_fence(item["reference"])
+                rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
+                if chosen != rejected and rejected:
+                    msgs = [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
+                    ]
+                    if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
+                        raw_pairs.append(
+                            {
+                                "id": item["id"],
+                                "source": item.get("source", "synth"),
+                                "family": item.get("family") or item.get("source", "synth"),
+                                "status": status,
+                                "messages": msgs,
+                                "chosen": chosen,
+                                "rejected": rejected,
+                            }
+                        )
+                    else:
+                        synth_stats["dropped_too_long"] += 1
+            if idx % 100 == 0 or idx == len(spreds):
+                print(f"  synth [{idx}/{len(spreds)}] statuses={dict(synth_stats)}", flush=True)
+
+    v8_stats = Counter()
+    v8_frames: dict = {}
+    for spec in a.v8_pool:
+        if not v8_frames:
+            sys.path.insert(0, str(MLX / "complex_v8"))
+            import catalog as v8_catalog  # noqa: E402
+            v8_frames.update({k: v.cache() for k, v in v8_catalog.make_dataframes(spark).items()})
+        ppath, rpath = spec.split(":", 1)
+        vpool = {d["id"]: d for d in (json.loads(x) for x in Path(ppath).read_text().splitlines() if x.strip())}
+        vpreds = [json.loads(x) for x in Path(rpath).read_text().splitlines() if x.strip()]
+        print(f"Verifying {len(vpreds)} complex_v8 predictions from {Path(ppath).parent.name}/{Path(ppath).name}...", flush=True)
+        for idx, pr in enumerate(vpreds, 1):
+            item = dict(vpool[pr["id"]])
+            item["catalog"] = "synth"  # route to passed-in v8_frames slot
+            code = ev.extract_code(pr["reply"])
+            ok, status, detail = verify_r6_item(spark, item, code, v8_frames, classic_frames, base_ns)
+            v8_stats[status] += 1
+            if not ok:
+                chosen = fmt_code_fence(item["reference"])
+                rejected = fmt_code_fence(code) if code.strip() else pr["reply"].strip()
+                if chosen != rejected and rejected:
+                    msgs = [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": f"Convert SQL to PySpark:\n```sql\n{item['sql'].strip()}\n```"},
+                    ]
+                    if ntok_pair(msgs, chosen) <= a.max_tok and ntok_pair(msgs, rejected) <= a.max_tok:
+                        raw_pairs.append(
+                            {
+                                "id": item["id"],
+                                "source": item.get("source", "complex_v8"),
+                                "family": item.get("family") or item.get("source", "complex_v8"),
+                                "status": status,
+                                "messages": msgs,
+                                "chosen": chosen,
+                                "rejected": rejected,
+                            }
+                        )
+                    else:
+                        v8_stats["dropped_too_long"] += 1
+            if idx % 100 == 0 or idx == len(vpreds):
+                print(f"  v8 [{idx}/{len(vpreds)}] statuses={dict(v8_stats)}", flush=True)
 
     classic_stats = Counter()
     for spec in a.classic_pool:
@@ -316,7 +406,7 @@ def main() -> None:
         ev_norm |= rd_sql(p)
 
     heldout_tables = {
-        t
+        getattr(t, "name", str(t))
         for d, v in sc.CATALOG.items()
         if d in sc.HELDOUT_DOMAINS
         for t in (list(v["tables"]) + [v["nested"]])
@@ -367,6 +457,9 @@ def main() -> None:
     stats = {
         "r5_verify": dict(r5_stats),
         "r6_verify": dict(r6_stats),
+        "classic_verify": dict(classic_stats),
+        "synth_verify": dict(synth_stats),
+        "v8_verify": dict(v8_stats),
         "pref_raw_pairs": len(raw_pairs),
         "pref_train": len(pref_tr),
         "pref_valid": len(pref_va),
