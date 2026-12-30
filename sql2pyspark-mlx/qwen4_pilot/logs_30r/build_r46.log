@@ -1,0 +1,71 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/28 13:10:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 500 synth-domain predictions from data_synp_1/pool.jsonl...
+  synth [100/500] statuses={'ok': 98, 'rows': 1, 'py_error': 1}
+  synth [200/500] statuses={'ok': 197, 'rows': 1, 'py_error': 2}
+  synth [300/500] statuses={'ok': 296, 'rows': 1, 'py_error': 3}
+  synth [400/500] statuses={'ok': 392, 'rows': 3, 'py_error': 5}
+  synth [500/500] statuses={'ok': 490, 'rows': 3, 'py_error': 7}
+Verifying 340 classic predictions from pool.jsonl...
+  classic [100/340] statuses={'ok': 96, 'rows': 3, 'py_error': 1}
+  classic [200/340] statuses={'ok': 193, 'rows': 4, 'py_error': 2, 'columns': 1}
+  classic [300/340] statuses={'ok': 289, 'rows': 7, 'py_error': 3, 'columns': 1}
+  classic [340/340] statuses={'ok': 328, 'rows': 7, 'py_error': 4, 'columns': 1}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {},
+  "r6_verify": {},
+  "classic_verify": {
+    "ok": 328,
+    "rows": 7,
+    "py_error": 4,
+    "columns": 1
+  },
+  "synth_verify": {
+    "ok": 490,
+    "rows": 3,
+    "py_error": 7
+  },
+  "v8_verify": {},
+  "pref_raw_pairs": 22,
+  "pref_train": 18,
+  "pref_valid": 4,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 5,
+      "train": 4,
+      "valid": 1
+    },
+    "gen": {
+      "raw": 6,
+      "train": 5,
+      "valid": 1
+    },
+    "schema_v15": {
+      "raw": 5,
+      "train": 4,
+      "valid": 1
+    },
+    "v12": {
+      "raw": 6,
+      "train": 5,
+      "valid": 1
+    }
+  },
+  "replay": {
+    "q9i_too_long": 50,
+    "ok_q9i": 1800,
+    "ok_v15": 1000,
+    "v16_too_long": 141,
+    "ok_v16": 1000,
+    "v8_too_long": 54,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

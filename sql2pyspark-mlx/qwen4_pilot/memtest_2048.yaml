@@ -1,0 +1,37 @@
+model: mlx-community/Qwen4-35B-A3B-3bit-text
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: qwen4_pilot/data_memtest_2048
+seed: 42
+num_layers: 16
+batch_size: 1
+iters: 6
+val_batches: 2
+learning_rate: 5e-5
+steps_per_report: 2
+steps_per_eval: 6
+save_every: 6
+adapter_path: qwen4_pilot/adapters_memtest_2048
+max_seq_length: 2048
+grad_checkpoint: true
+grad_accumulation_steps: 2
+clear_cache_threshold: 256MB
+mask_prompt: true
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 32.0
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - linear_attn.in_proj_qkv
+    - linear_attn.in_proj_z
+    - linear_attn.in_proj_a
+    - linear_attn.in_proj_b
+    - linear_attn.out_proj
+    - mlp.shared_expert.gate_proj
+    - mlp.shared_expert.up_proj
+    - mlp.shared_expert.down_proj

@@ -1,0 +1,57 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 23:42:57 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 360 q9r6 shift-train predictions...
+  r6 [60/360] statuses={'ok': 58, 'py_error': 1, 'dropped_too_long': 1, 'rows': 1}
+  r6 [120/360] statuses={'ok': 117, 'py_error': 1, 'dropped_too_long': 1, 'rows': 1, 'syntax': 1}
+  r6 [180/360] statuses={'ok': 176, 'py_error': 1, 'dropped_too_long': 1, 'rows': 2, 'syntax': 1}
+  r6 [240/360] statuses={'ok': 235, 'py_error': 2, 'dropped_too_long': 1, 'rows': 2, 'syntax': 1}
+  r6 [300/360] statuses={'ok': 293, 'py_error': 2, 'dropped_too_long': 1, 'rows': 4, 'syntax': 1}
+  r6 [360/360] statuses={'ok': 353, 'py_error': 2, 'dropped_too_long': 1, 'rows': 4, 'syntax': 1}
+Verifying 400 classic predictions from fix_pool.jsonl...
+  classic [100/400] statuses={'ok': 100}
+  classic [200/400] statuses={'ok': 200}
+  classic [300/400] statuses={'ok': 300}
+  classic [400/400] statuses={'ok': 400}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {},
+  "r6_verify": {
+    "ok": 353,
+    "py_error": 2,
+    "dropped_too_long": 1,
+    "rows": 4,
+    "syntax": 1
+  },
+  "pref_raw_pairs": 5,
+  "pref_train": 5,
+  "pref_valid": 0,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 3,
+      "train": 3,
+      "valid": 0
+    },
+    "schema_v15": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 53,
+    "ok_q9i": 1800,
+    "v15_too_long": 2,
+    "ok_v15": 1000,
+    "v16_too_long": 143,
+    "ok_v16": 1000,
+    "v8_too_long": 82,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

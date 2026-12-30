@@ -1,0 +1,25 @@
+Loaded mlx-community/Qwen4-35B-A3B-4bit-text (mmap PLE) | active GPU mem: 18.42 GiB
+=== Generating 100 cases (max_tok=2560): /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r43_full_dev_long.jsonl ===
+  [10/100] dv000220 (41.0s) | total 272s
+  [20/100] dv000044 (20.1s) | total 575s
+  [30/100] dv000203 (26.2s) | total 863s
+  [40/100] dv000025 (29.9s) | total 1196s
+  [50/100] dv000200 (33.6s) | total 1459s
+  [60/100] dv000138 (24.1s) | total 1740s
+  [70/100] dv000120 (35.3s) | total 2046s
+  [80/100] dv000095 (13.2s) | total 2280s
+  [90/100] dv000190 (19.6s) | total 2561s
+  [100/100] dv000065 (25.1s) | total 2834s
+Done /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl: 100 cases in 2834.0s | peak 19.98 GiB
+=== Generating 21 cases (max_tok=4096): /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r43_full_harness_v1.jsonl ===
+  [10/21] harness_Q06a (11.5s) | total 109s
+  [20/21] harness_Q11b (7.8s) | total 200s
+  [21/21] harness_Q12 (104.3s) | total 304s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl: 21 cases in 304.0s | peak 20.38 GiB
+=== Generating 50 cases (max_tok=4096): /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite_v2.jsonl -> /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_30r/preds_r43_full_harness_v2.jsonl ===
+  [10/50] harness_Q06a (11.2s) | total 105s
+  [20/50] harness_Q11b (7.6s) | total 194s
+  [30/50] harness_Q17b (10.6s) | total 508s
+  [40/50] harness_Q22c (9.3s) | total 663s
+  [50/50] harness_Q26 (103.0s) | total 865s
+Done /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite_v2.jsonl: 50 cases in 864.7s | peak 20.38 GiB

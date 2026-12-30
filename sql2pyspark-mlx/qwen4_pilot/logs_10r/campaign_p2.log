@@ -1,0 +1,593 @@
+Starting Part 2 (r14 -> r23) from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12 (gate 580/592)
+
+==================== ROUND R14: SFT: unused data_q9e slice C + classic_v10 + star_pool ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12 (gate 580/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r14.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_holdout.jsonl
+  [score] r14 | holdout: 61/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_holdout_v4.jsonl
+  [score] r14 | holdout_v4: 23/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_star_probe.jsonl
+  [score] r14 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_test_fixed.jsonl
+  [score] r14 | test_fixed: 147/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_dev_short.jsonl
+  [score] r14 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r14 | schema_shift: 195/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_dev_long_25.jsonl
+  [score] r14 | dev_long_25: 25/25
+[r14] Raw gate 577/592 vs prev 580/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_holdout.jsonl
+  [score] r14_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_holdout_v4.jsonl
+  [score] r14_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_star_probe.jsonl
+  [score] r14_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_test_fixed.jsonl
+  [score] r14_w50 | test_fixed: 146/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_dev_short.jsonl
+  [score] r14_w50 | dev_short: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r14_w50 | schema_shift: 197/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r14_w50_dev_long_25.jsonl
+  [score] r14_w50 | dev_long_25: 24/25
+[r14] Gate decision: blend_w50 -> adapters_r14_w50 (581/592)
+
+==================== ROUND R15: SFT: unused complex_v8/v9 + targeted_v11..14 + schema/complex anchor ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14_w50 (gate 581/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r15.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_holdout.jsonl
+  [score] r15 | holdout: 61/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_holdout_v4.jsonl
+  [score] r15 | holdout_v4: 23/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_star_probe.jsonl
+  [score] r15 | star_probe: 27/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_test_fixed.jsonl
+  [score] r15 | test_fixed: 147/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_dev_short.jsonl
+  [score] r15 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r15 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_dev_long_25.jsonl
+  [score] r15 | dev_long_25: 25/25
+[r15] Raw gate 577/592 vs prev 581/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14_w50 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_holdout.jsonl
+  [score] r15_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_holdout_v4.jsonl
+  [score] r15_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_star_probe.jsonl
+  [score] r15_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_test_fixed.jsonl
+  [score] r15_w50 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_dev_short.jsonl
+  [score] r15_w50 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r15_w50 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r15_w50_dev_long_25.jsonl
+  [score] r15_w50 | dev_long_25: 25/25
+[r15] Gate decision: blend_w50 -> adapters_r15_w50 (583/592)
+
+==================== ROUND R16: ORPO #4: on-policy r15 rollouts on 600 fresh selfplay/pool.jsonl (A) ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50 --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_sp_a/pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_pool_sp_a.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/build_orpo_data.py --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_r16 --seed 2216 --classic-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_sp_a/pool.jsonl:/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_pool_sp_a.jsonl
+[r16] Only 9 preference failures found — model already aced pool! Copying /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50.
+
+$ cp -R /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50 /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_holdout.jsonl
+  [score] r16 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_holdout_v4.jsonl
+  [score] r16 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_star_probe.jsonl
+  [score] r16 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_test_fixed.jsonl
+  [score] r16 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_dev_short.jsonl
+  [score] r16 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r16 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r16_dev_long_25.jsonl
+  [score] r16 | dev_long_25: 25/25
+
+==================== ROUND R17: SFT: nested_v20 + harness_pilot + data_q9h2 long multi-CTE refresh ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r17.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r17 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_holdout.jsonl
+  [score] r17 | holdout: 61/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_holdout_v4.jsonl
+  [score] r17 | holdout_v4: 23/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_star_probe.jsonl
+  [score] r17 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_test_fixed.jsonl
+  [score] r17 | test_fixed: 146/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_dev_short.jsonl
+  [score] r17 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r17 | schema_shift: 194/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_dev_long_25.jsonl
+  [score] r17 | dev_long_25: 24/25
+[r17] Raw gate 575/592 vs prev 583/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r17 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r17_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r17_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_holdout.jsonl
+  [score] r17_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_holdout_v4.jsonl
+  [score] r17_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_star_probe.jsonl
+  [score] r17_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_test_fixed.jsonl
+  [score] r17_w50 | test_fixed: 148/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_dev_short.jsonl
+  [score] r17_w50 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r17_w50 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r17_w50_dev_long_25.jsonl
+  [score] r17_w50 | dev_long_25: 25/25
+[r17] Gate decision: keep_prev -> adapters_r16 (583/592)
+
+==================== ROUND R18: ORPO #5: on-policy r17 rollouts on q9r5 traps + q9r6 shift + star (Midpoint Full Eval) ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r5/pool.jsonl:0:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_r5.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r6/pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_r6.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/star_pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_star.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/build_orpo_data.py --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_r18 --seed 2218 --r5-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r5/pool.jsonl --r5-preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_r5.jsonl --r6-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r6/pool.jsonl --r6-preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_r6.jsonl --classic-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/star_pool.jsonl:/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_pool_star.jsonl
+[r18] Only 6 preference failures found — model already aced pool! Copying /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16.
+
+$ cp -R /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16 /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_holdout.jsonl
+  [score] r18 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_holdout_v4.jsonl
+  [score] r18 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_star_probe.jsonl
+  [score] r18 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_test_fixed.jsonl
+  [score] r18 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_dev_short.jsonl
+  [score] r18 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r18 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_dev_long_25.jsonl
+  [score] r18 | dev_long_25: 25/25
+
+=== Running Full 11-Suite Eval for r18_full (adapters_r18) ===
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 --set /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl:100:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_complex_v8.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl:150:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_complex_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:0:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_dev_long.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl:0:4096 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_harness_v1.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite_v2.jsonl:0:4096 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_harness_v2.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_complex_v8.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v8/eval_tables.py
+  [score] r18_full | complex_v8: 93/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_complex_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/complex_shift_tables.py
+  [score] r18_full | complex_shift: 143/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_dev_long.jsonl
+  [score] r18_full | dev_long: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r18_full_harness_v1.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/harness_tables.py
+  [score] r18_full | harness_v1: 9/21
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/eval/harness_strict.py --v2 /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/tmp_r18_full_harness_v2.json
+  [score] r18_full | harness_v2: 11/50
+
+==================== ROUND R19: SFT: unused data_q9e slice D + classic_v10 + schema_v15 anchor ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r19.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r19 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_holdout.jsonl
+  [score] r19 | holdout: 61/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_holdout_v4.jsonl
+  [score] r19 | holdout_v4: 23/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_star_probe.jsonl
+  [score] r19 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_test_fixed.jsonl
+  [score] r19 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_dev_short.jsonl
+  [score] r19 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r19 | schema_shift: 195/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_dev_long_25.jsonl
+  [score] r19 | dev_long_25: 25/25
+[r19] Raw gate 579/592 vs prev 583/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r19 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r19_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r19_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_holdout.jsonl
+  [score] r19_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_holdout_v4.jsonl
+  [score] r19_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_star_probe.jsonl
+  [score] r19_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_test_fixed.jsonl
+  [score] r19_w50 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_dev_short.jsonl
+  [score] r19_w50 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r19_w50 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r19_w50_dev_long_25.jsonl
+  [score] r19_w50 | dev_long_25: 25/25
+[r19] Gate decision: keep_prev -> adapters_r18 (583/592)
+
+==================== ROUND R20: SFT: full-diversity hard mix (complex_v8/v16 + nested_v20 + long_v21b) ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r20.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r20 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_holdout.jsonl
+  [score] r20 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_holdout_v4.jsonl
+  [score] r20 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_star_probe.jsonl
+  [score] r20 | star_probe: 27/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_test_fixed.jsonl
+  [score] r20 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_dev_short.jsonl
+  [score] r20 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r20 | schema_shift: 195/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_dev_long_25.jsonl
+  [score] r20 | dev_long_25: 24/25
+[r20] Raw gate 579/592 vs prev 583/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r20 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r20_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r20_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_holdout.jsonl
+  [score] r20_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_holdout_v4.jsonl
+  [score] r20_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_star_probe.jsonl
+  [score] r20_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_test_fixed.jsonl
+  [score] r20_w50 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_dev_short.jsonl
+  [score] r20_w50 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r20_w50 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r20_w50_dev_long_25.jsonl
+  [score] r20_w50 | dev_long_25: 25/25
+[r20] Gate decision: keep_prev -> adapters_r18 (583/592)
+
+==================== ROUND R21: ORPO #6: on-policy r20 rollouts on 600 fresh selfplay/pool.jsonl (B) + fix_pool ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 (gate 583/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18 --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_sp_b/pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_pool_sp_b.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/fix_pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_pool_fix.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/build_orpo_data.py --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_r21 --seed 2221 --classic-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/fix_pool.jsonl:/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_pool_fix.jsonl --classic-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_sp_b/pool.jsonl:/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_pool_sp_b.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/pref_q4.py --resume-adapter-dir qwen4_pilot/adapters_r18 --out qwen4_pilot/adapters_r21 --data qwen4_pilot/data_r21 --replay qwen4_pilot/data_r21/replay.jsonl --epochs 4 --replay-ratio 53.14 --max-iters 1200 --lam 0.1 --lr 2e-06 --lr-end 2e-07 --warmup 20 --grad-accum 4 --max-tokens 2400 --save-every 200 --eval-every 400 --report-every 25 --seed 221
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r21 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_holdout.jsonl
+  [score] r21 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_holdout_v4.jsonl
+  [score] r21 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_star_probe.jsonl
+  [score] r21 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_test_fixed.jsonl
+  [score] r21 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_dev_short.jsonl
+  [score] r21 | dev_short: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r21 | schema_shift: 197/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r21_dev_long_25.jsonl
+  [score] r21 | dev_long_25: 25/25
+
+==================== ROUND R22: ORPO #7: on-policy r21 rollouts on q9r5 traps + q9r6 shift + star ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r21 (gate 584/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r21 --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r5/pool.jsonl:0:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_r5.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r6/pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_r6.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/star_pool.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_star.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/build_orpo_data.py --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/data_r22 --seed 2222 --r5-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r5/pool.jsonl --r5-preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_r5.jsonl --r6-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/q9r6/pool.jsonl --r6-preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_r6.jsonl --classic-pool /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen35_pilot/selfplay/star_pool.jsonl:/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_pool_star.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/pref_q4.py --resume-adapter-dir qwen4_pilot/adapters_r21 --out qwen4_pilot/adapters_r22 --data qwen4_pilot/data_r22 --replay qwen4_pilot/data_r22/replay.jsonl --epochs 4 --replay-ratio 96.00 --max-iters 1000 --lam 0.1 --lr 1.8e-06 --lr-end 1.8e-07 --warmup 20 --grad-accum 4 --max-tokens 2400 --save-every 200 --eval-every 400 --report-every 25 --seed 222
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_holdout.jsonl
+  [score] r22 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_holdout_v4.jsonl
+  [score] r22 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_star_probe.jsonl
+  [score] r22 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_test_fixed.jsonl
+  [score] r22 | test_fixed: 148/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_dev_short.jsonl
+  [score] r22 | dev_short: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r22 | schema_shift: 198/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r22_dev_long_25.jsonl
+  [score] r22 | dev_long_25: 25/25
+
+==================== ROUND R23: SFT: final ultra-low-LR balanced polish + blend sweep + Full 11-Suite Eval ====================
+Starting from active adapter: /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 (gate 584/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u qwen4_pilot/lora_q4.py -c qwen4_pilot/logs_10r/lora_r23.yaml
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_holdout.jsonl
+  [score] r23 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_holdout_v4.jsonl
+  [score] r23 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_star_probe.jsonl
+  [score] r23 | star_probe: 27/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_test_fixed.jsonl
+  [score] r23 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_dev_short.jsonl
+  [score] r23 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r23 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_dev_long_25.jsonl
+  [score] r23 | dev_long_25: 24/25
+[r23] Raw gate 580/592 vs prev 584/592 -> trying 50/50 blend...
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_holdout.jsonl
+  [score] r23_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_holdout_v4.jsonl
+  [score] r23_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_star_probe.jsonl
+  [score] r23_w50 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_test_fixed.jsonl
+  [score] r23_w50 | test_fixed: 149/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_dev_short.jsonl
+  [score] r23_w50 | dev_short: 98/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r23_w50 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_w50_dev_long_25.jsonl
+  [score] r23_w50 | dev_long_25: 24/25
+[r23] Gate decision: keep_prev -> adapters_r22 (584/592)
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 --w 0.5 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_vs_r13_w50
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_vs_r13_w50 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_holdout.jsonl
+  [score] r23_vs_r13_w50 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_holdout_v4.jsonl
+  [score] r23_vs_r13_w50 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_star_probe.jsonl
+  [score] r23_vs_r13_w50 | star_probe: 29/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_test_fixed.jsonl
+  [score] r23_vs_r13_w50 | test_fixed: 147/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_dev_short.jsonl
+  [score] r23_vs_r13_w50 | dev_short: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r23_vs_r13_w50 | schema_shift: 195/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w50_dev_long_25.jsonl
+  [score] r23_vs_r13_w50 | dev_long_25: 25/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/blend_adapters.py --a /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12 --b /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 --w 0.7 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_vs_r13_w70
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r23_vs_r13_w70 --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_holdout.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_holdout_v4.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_star_probe.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_test_fixed.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_dev_short.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl:0:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_schema_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:25:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_dev_long_25.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_holdout.jsonl
+  [score] r23_vs_r13_w70 | holdout: 62/62
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/holdout_v4.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_holdout_v4.jsonl
+  [score] r23_vs_r13_w70 | holdout_v4: 24/25
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/star_probe.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_star_probe.jsonl
+  [score] r23_vs_r13_w70 | star_probe: 28/30
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/test_fixed.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_test_fixed.jsonl
+  [score] r23_vs_r13_w70 | test_fixed: 148/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/dev_short.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_dev_short.jsonl
+  [score] r23_vs_r13_w70 | dev_short: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/schema_v15/data/schema_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_schema_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/schema_shift_tables.py
+  [score] r23_vs_r13_w70 | schema_shift: 196/200
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_vs_r13_w70_dev_long_25.jsonl
+  [score] r23_vs_r13_w70 | dev_long_25: 25/25
+
+=== Running Full 11-Suite Eval for r23_full (adapters_r22) ===
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv-qwen4/bin/python -u /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/generate_eval.py --model mlx-community/Qwen4-35B-A3B-4bit-text --adapter /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22 --set /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl:100:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_complex_v8.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl:150:2048 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_complex_shift.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl:0:2560 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_dev_long.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl:0:4096 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_harness_v1.jsonl --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite_v2.jsonl:0:4096 --out /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_harness_v2.jsonl
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/complex_v8_test.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_complex_v8.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v8/eval_tables.py
+  [score] r23_full | complex_v8: 91/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/complex_v16/data/complex_shift_meta.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_complex_shift.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/complex_shift_tables.py
+  [score] r23_full | complex_shift: 143/150
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_dev_long.py --set /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/long_v21/dev_long.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_dev_long.jsonl
+  [score] r23_full | dev_long: 99/100
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/score_eval.py --set /Users/praponb/GitHub/Finetuning-LLM/eval/harness_suite.jsonl --preds /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/preds_r23_full_harness_v1.jsonl --tables /Users/praponb/GitHub/Finetuning-LLM/eval/harness_tables.py
+  [score] r23_full | harness_v1: 8/21
+
+$ /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/.venv/bin/python /Users/praponb/GitHub/Finetuning-LLM/eval/harness_strict.py --v2 /Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/logs_10r/tmp_r23_full_harness_v2.json
+  [score] r23_full | harness_v2: 12/50
+
+=== PART 2 (r14 -> r23) COMPLETE ===
+# Qwen4-35B-A3B-4bit 10-Round Campaign Scoreboard (`r4` → `r13`)
+
+Updated: 2026-12-17 20:00:10 +07
+Active best adapter: `/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22` (gate `584/592`)
+
+## Per-Round Gate Progression (`holdout` 62, `v4` 25, `star` 30, `fixed` 150, `dev_short` 100, `schema_shift` 200, `dev_long_25` 25)
+
+| Round | Type | Decision | `holdout` | `v4` | `star` | `fixed` | `dev_short` | `schema_shift` | `dev_long_25` | **Gate / 592** | Elapsed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v3_orpo` (start) | ORPO | baseline | 62 | 24 | 26 | 143 | 99 | 192 | 19 | **565** | — |
+| `r4` | sft | blend_w50 | 61 | 23 | 27 | 147 | 98 | 192 | 21 | **569** | 180.7m |
+| `r5` | sft | promote | 61 | 23 | 27 | 146 | 98 | 192 | 25 | **572** | 175.4m |
+| `r6` | sft | keep_prev | 61 | 23 | 27 | 146 | 98 | 192 | 25 | **572** | 221.0m |
+| `r7` | orpo | blend_w50 | 61 | 23 | 29 | 148 | 98 | 194 | 23 | **576** | 292.2m |
+| `r8` | sft | blend_w50 | 61 | 22 | 29 | 147 | 98 | 194 | 25 | **576** | 204.0m |
+| `r9` | sft | promote | 61 | 23 | 29 | 148 | 97 | 195 | 24 | **577** | 146.0m |
+| `r10` | sft | blend_w50 | 61 | 23 | 29 | 147 | 98 | 195 | 25 | **578** | 202.3m |
+| `r11` | orpo | promote | 62 | 24 | 29 | 148 | 99 | 193 | 25 | **580** | 212.4m |
+| `r12` | orpo | promote | 62 | 24 | 29 | 148 | 99 | 193 | 25 | **580** | 121.4m |
+| `r13` | sft | keep_prev | 62 | 24 | 29 | 148 | 99 | 193 | 25 | **580** | 263.5m |
+| `r14` | sft | blend_w50 | 62 | 24 | 29 | 146 | 99 | 197 | 24 | **581** | 179.3m |
+| `r15` | sft | blend_w50 | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 213.1m |
+| `r16` | orpo | promote | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 88.2m |
+| `r17` | sft | keep_prev | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 198.6m |
+| `r18` | orpo | promote | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 175.0m |
+| `r19` | sft | keep_prev | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 177.5m |
+| `r20` | sft | keep_prev | 62 | 24 | 29 | 149 | 98 | 196 | 25 | **583** | 209.6m |
+| `r21` | orpo | promote | 62 | 24 | 28 | 149 | 99 | 197 | 25 | **584** | 184.5m |
+| `r22` | orpo | promote | 62 | 24 | 28 | 148 | 99 | 198 | 25 | **584** | 243.2m |
+| `r23` | sft | keep_prev | 62 | 24 | 28 | 148 | 99 | 198 | 25 | **584** | 260.2m |
+
+## Full 11-Suite Spark Evaluations (1,088 Queries)
+
+| Checkpoint | `holdout` | `v4` | `dev_short` | `schema_shift` | `complex_shift` | **Unseen / 537** | `harness_v1` | `harness_v2` | `dev_long` | `fixed` | `complex_v8` | `star` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `q9r6w32-q4` (prod) | 61 | 21 | 96 | 191 | 136 | **505 (94.0%)** | 8 | 9 | 95 | 150 | 100 | 29 |
+| `v3_orpo_4bit` (start) | 62 | 24 | 99 | 192 | 139 | **516 (96.1%)** | 8 | 9 | 78 | 143 | 87 | 26 |
+| `r8 (adapters_r8_w50)` | 61 | 22 | 98 | 194 | 145 | **520 (96.8%)** | 7 | 8 | 98 | 147 | 95 | 29 |
+| `r13 (adapters_r12)` | 62 | 24 | 99 | 193 | 142 | **520 (96.8%)** | 7 | 8 | 98 | 148 | 90 | 29 |
+| `r18 (adapters_r18)` | 62 | 24 | 98 | 196 | 143 | **523 (97.4%)** | 9 | 11 | 99 | 149 | 93 | 29 |
+| `r23 (adapters_r22)` | 62 | 24 | 99 | 198 | 143 | **526 (98.0%)** | 8 | 12 | 99 | 148 | 91 | 28 |
+

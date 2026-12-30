@@ -1,0 +1,648 @@
+{
+  "baseline_gate": {
+    "holdout": 62,
+    "holdout_v4": 24,
+    "star_probe": 26,
+    "test_fixed": 143,
+    "dev_short": 99,
+    "schema_shift": 192,
+    "dev_long_25": 19
+  },
+  "active_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22",
+  "active_gate": {
+    "holdout": 62,
+    "holdout_v4": 24,
+    "star_probe": 28,
+    "test_fixed": 148,
+    "dev_short": 99,
+    "schema_shift": 198,
+    "dev_long_25": 25
+  },
+  "active_gate_total": 584,
+  "history": [
+    {
+      "id": "r4",
+      "type": "sft",
+      "desc": "SFT: data_q9e deep Pass A + star_pool",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 28,
+        "test_fixed": 146,
+        "dev_short": 97,
+        "schema_shift": 191,
+        "dev_long_25": 18
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 27,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 192,
+        "dev_long_25": 21
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r4_w50",
+      "minutes": 180.7,
+      "meta": {}
+    },
+    {
+      "id": "r5",
+      "type": "sft",
+      "desc": "SFT: data_q9h2 fixed long multi-CTE + nested_v20",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 27,
+        "test_fixed": 146,
+        "dev_short": 98,
+        "schema_shift": 192,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 27,
+        "test_fixed": 146,
+        "dev_short": 98,
+        "schema_shift": 192,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r5",
+      "minutes": 175.4,
+      "meta": {}
+    },
+    {
+      "id": "r6",
+      "type": "sft",
+      "desc": "SFT: hard complex (v8/v9/v16) + shift + v11..14 + star",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 22,
+        "star_probe": 27,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 187,
+        "dev_long_25": 24
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 27,
+        "test_fixed": 146,
+        "dev_short": 98,
+        "schema_shift": 192,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r5",
+      "minutes": 221.0,
+      "meta": {}
+    },
+    {
+      "id": "r7",
+      "type": "orpo",
+      "desc": "ORPO #1: on-policy r6 rollouts on q9r5 traps + q9r6 shift-train",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 146,
+        "dev_short": 98,
+        "schema_shift": 192,
+        "dev_long_25": 22
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 98,
+        "schema_shift": 194,
+        "dev_long_25": 23
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r7_w50",
+      "minutes": 292.2,
+      "meta": {
+        "pref_train": 40,
+        "pref_valid": 5,
+        "epochs": 4,
+        "max_iters": 1200
+      }
+    },
+    {
+      "id": "r8",
+      "type": "sft",
+      "desc": "SFT: balanced q9h2 + q9e consolidation (Midpoint Full Eval)",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 22,
+        "star_probe": 29,
+        "test_fixed": 145,
+        "dev_short": 98,
+        "schema_shift": 194,
+        "dev_long_25": 23
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 22,
+        "star_probe": 29,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 194,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r8_w50",
+      "minutes": 204.0,
+      "meta": {}
+    },
+    {
+      "id": "r9",
+      "type": "sft",
+      "desc": "SFT: data_q9e deep Pass B (fresh slice) + v8",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 97,
+        "schema_shift": 195,
+        "dev_long_25": 24
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 97,
+        "schema_shift": 195,
+        "dev_long_25": 24
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r9",
+      "minutes": 146.0,
+      "meta": {}
+    },
+    {
+      "id": "r10",
+      "type": "sft",
+      "desc": "SFT: nested_v20 + long_v21b + schema/complex anchor",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 194,
+        "dev_long_25": 23
+      },
+      "chosen_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 195,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r10_w50",
+      "minutes": 202.3,
+      "meta": {}
+    },
+    {
+      "id": "r11",
+      "type": "orpo",
+      "desc": "ORPO #2: on-policy r10 rollouts on q9r5 traps + fix_pool + star_pool",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 193,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 193,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r11",
+      "minutes": 212.4,
+      "meta": {
+        "pref_train": 52,
+        "pref_valid": 30,
+        "epochs": 4,
+        "max_iters": 1200
+      }
+    },
+    {
+      "id": "r12",
+      "type": "orpo",
+      "desc": "ORPO #3: on-policy r11 rollouts on q9r6 shift-train + fix_pool",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 193,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 193,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12",
+      "minutes": 121.4,
+      "meta": {
+        "skipped_orpo_few_fails": 5
+      }
+    },
+    {
+      "id": "r13",
+      "type": "sft",
+      "desc": "SFT: final low-LR balanced polish + blend sweep + Full Eval",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 194,
+        "dev_long_25": 23
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 193,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r12",
+      "minutes": 263.5,
+      "meta": {}
+    },
+    {
+      "id": "r14",
+      "type": "sft",
+      "desc": "SFT: unused data_q9e slice C + classic_v10 + star_pool",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 28,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 195,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 146,
+        "dev_short": 99,
+        "schema_shift": 197,
+        "dev_long_25": 24
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r14_w50",
+      "minutes": 179.3,
+      "meta": {}
+    },
+    {
+      "id": "r15",
+      "type": "sft",
+      "desc": "SFT: unused complex_v8/v9 + targeted_v11..14 + schema/complex anchor",
+      "decision": "blend_w50",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 27,
+        "test_fixed": 147,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r15_w50",
+      "minutes": 213.1,
+      "meta": {}
+    },
+    {
+      "id": "r16",
+      "type": "orpo",
+      "desc": "ORPO #4: on-policy r15 rollouts on 600 fresh selfplay/pool.jsonl (A)",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16",
+      "minutes": 88.2,
+      "meta": {
+        "skipped_orpo_few_fails": 9
+      }
+    },
+    {
+      "id": "r17",
+      "type": "sft",
+      "desc": "SFT: nested_v20 + harness_pilot + data_q9h2 long multi-CTE refresh",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 29,
+        "test_fixed": 146,
+        "dev_short": 98,
+        "schema_shift": 194,
+        "dev_long_25": 24
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r16",
+      "minutes": 198.6,
+      "meta": {}
+    },
+    {
+      "id": "r18",
+      "type": "orpo",
+      "desc": "ORPO #5: on-policy r17 rollouts on q9r5 traps + q9r6 shift + star (Midpoint Full Eval)",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18",
+      "minutes": 175.0,
+      "meta": {
+        "skipped_orpo_few_fails": 6
+      }
+    },
+    {
+      "id": "r19",
+      "type": "sft",
+      "desc": "SFT: unused data_q9e slice D + classic_v10 + schema_v15 anchor",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 61,
+        "holdout_v4": 23,
+        "star_probe": 28,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 195,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18",
+      "minutes": 177.5,
+      "meta": {}
+    },
+    {
+      "id": "r20",
+      "type": "sft",
+      "desc": "SFT: full-diversity hard mix (complex_v8/v16 + nested_v20 + long_v21b)",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 27,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 195,
+        "dev_long_25": 24
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 29,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r18",
+      "minutes": 209.6,
+      "meta": {}
+    },
+    {
+      "id": "r21",
+      "type": "orpo",
+      "desc": "ORPO #6: on-policy r20 rollouts on 600 fresh selfplay/pool.jsonl (B) + fix_pool",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 28,
+        "test_fixed": 149,
+        "dev_short": 99,
+        "schema_shift": 197,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 28,
+        "test_fixed": 149,
+        "dev_short": 99,
+        "schema_shift": 197,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r21",
+      "minutes": 184.5,
+      "meta": {
+        "pref_train": 21,
+        "pref_valid": 2,
+        "epochs": 4,
+        "max_iters": 1200
+      }
+    },
+    {
+      "id": "r22",
+      "type": "orpo",
+      "desc": "ORPO #7: on-policy r21 rollouts on q9r5 traps + q9r6 shift + star",
+      "decision": "promote",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 28,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 198,
+        "dev_long_25": 25
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 28,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 198,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22",
+      "minutes": 243.2,
+      "meta": {
+        "pref_train": 10,
+        "pref_valid": 0,
+        "epochs": 4,
+        "max_iters": 1000
+      }
+    },
+    {
+      "id": "r23",
+      "type": "sft",
+      "desc": "SFT: final ultra-low-LR balanced polish + blend sweep + Full 11-Suite Eval",
+      "decision": "keep_prev",
+      "raw_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 27,
+        "test_fixed": 149,
+        "dev_short": 98,
+        "schema_shift": 196,
+        "dev_long_25": 24
+      },
+      "chosen_gate": {
+        "holdout": 62,
+        "holdout_v4": 24,
+        "star_probe": 28,
+        "test_fixed": 148,
+        "dev_short": 99,
+        "schema_shift": 198,
+        "dev_long_25": 25
+      },
+      "chosen_adapter": "/Users/praponb/GitHub/Finetuning-LLM/sql2pyspark-mlx/qwen4_pilot/adapters_r22",
+      "minutes": 260.2,
+      "meta": {}
+    }
+  ],
+  "full_evals": {
+    "r8 (adapters_r8_w50)": {
+      "holdout": 61,
+      "holdout_v4": 22,
+      "star_probe": 29,
+      "test_fixed": 147,
+      "dev_short": 98,
+      "schema_shift": 194,
+      "dev_long_25": 25,
+      "complex_v8": 95,
+      "complex_shift": 145,
+      "dev_long": 98,
+      "harness_v1": 7,
+      "harness_v2": 8
+    },
+    "r13 (adapters_r12)": {
+      "holdout": 62,
+      "holdout_v4": 24,
+      "star_probe": 29,
+      "test_fixed": 148,
+      "dev_short": 99,
+      "schema_shift": 193,
+      "dev_long_25": 25,
+      "complex_v8": 90,
+      "complex_shift": 142,
+      "dev_long": 98,
+      "harness_v1": 7,
+      "harness_v2": 8
+    },
+    "r18 (adapters_r18)": {
+      "holdout": 62,
+      "holdout_v4": 24,
+      "star_probe": 29,
+      "test_fixed": 149,
+      "dev_short": 98,
+      "schema_shift": 196,
+      "dev_long_25": 25,
+      "complex_v8": 93,
+      "complex_shift": 143,
+      "dev_long": 99,
+      "harness_v1": 9,
+      "harness_v2": 11
+    },
+    "r23 (adapters_r22)": {
+      "holdout": 62,
+      "holdout_v4": 24,
+      "star_probe": 28,
+      "test_fixed": 148,
+      "dev_short": 99,
+      "schema_shift": 198,
+      "dev_long_25": 25,
+      "complex_v8": 91,
+      "complex_shift": 143,
+      "dev_long": 99,
+      "harness_v1": 8,
+      "harness_v2": 12
+    }
+  }
+}

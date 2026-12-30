@@ -1,0 +1,71 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 20:23:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 382 q9r5 trap predictions...
+  r5 [50/382] statuses={'ok': 50}
+  r5 [100/382] statuses={'ok': 100}
+  r5 [150/382] statuses={'ok': 150}
+  r5 [200/382] statuses={'ok': 198, 'py_error': 2}
+  r5 [250/382] statuses={'ok': 246, 'py_error': 4}
+  r5 [300/382] statuses={'ok': 295, 'py_error': 5}
+  r5 [350/382] statuses={'ok': 343, 'py_error': 7}
+  r5 [382/382] statuses={'ok': 375, 'py_error': 7}
+Verifying 400 classic predictions from fix_pool.jsonl...
+  classic [100/400] statuses={'py_error': 98, 'ok': 2}
+  classic [200/400] statuses={'py_error': 198, 'ok': 2}
+  classic [300/400] statuses={'py_error': 269, 'ok': 27, 'rows': 3, 'syntax': 1}
+  classic [400/400] statuses={'py_error': 293, 'ok': 103, 'rows': 3, 'syntax': 1}
+Verifying 400 classic predictions from star_pool.jsonl...
+  classic [100/400] statuses={'py_error': 293, 'ok': 203, 'rows': 3, 'syntax': 1}
+  classic [200/400] statuses={'py_error': 293, 'ok': 303, 'rows': 3, 'syntax': 1}
+  classic [300/400] statuses={'py_error': 293, 'ok': 403, 'rows': 3, 'syntax': 1}
+  classic [400/400] statuses={'py_error': 293, 'ok': 503, 'rows': 3, 'syntax': 1}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {
+    "ok": 375,
+    "py_error": 7
+  },
+  "r6_verify": {},
+  "pref_raw_pairs": 304,
+  "pref_train": 52,
+  "pref_valid": 30,
+  "pref_by_family": {
+    "fix_gen": {
+      "raw": 297,
+      "train": 45,
+      "valid": 30
+    },
+    "long_literals": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    },
+    "pivot_gsets": {
+      "raw": 2,
+      "train": 2,
+      "valid": 0
+    },
+    "try_cast_tsdiff": {
+      "raw": 4,
+      "train": 4,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 47,
+    "ok_q9i": 1800,
+    "v15_too_long": 2,
+    "ok_v15": 1000,
+    "v16_too_long": 135,
+    "ok_v16": 1000,
+    "v8_too_long": 65,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}

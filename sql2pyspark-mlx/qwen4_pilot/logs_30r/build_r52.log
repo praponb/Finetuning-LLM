@@ -1,0 +1,98 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/30 04:36:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Verifying 500 synth-domain predictions from data_synp_3/pool.jsonl...
+  synth [100/500] statuses={'ok': 97, 'rows': 1, 'py_error': 2}
+[31.829s][warning][gc,alloc] broadcast-exchange-89: Retried waiting for GCLocker too often allocating 8388608 words
+  synth [200/500] statuses={'ok': 195, 'rows': 1, 'py_error': 3, 'columns': 1}
+  synth [300/500] statuses={'ok': 294, 'rows': 1, 'py_error': 4, 'columns': 1}
+  synth [400/500] statuses={'ok': 391, 'rows': 2, 'py_error': 6, 'columns': 1}
+  synth [500/500] statuses={'ok': 485, 'rows': 4, 'py_error': 10, 'columns': 1}
+Verifying 500 complex_v8 predictions from data_v8p_3/pool.jsonl...
+[88.420s][warning][gc,alloc] broadcast-exchange-10: Retried waiting for GCLocker too often allocating 8388608 words
+  v8 [100/500] statuses={'ok': 100}
+  v8 [200/500] statuses={'ok': 197, 'py_error': 2, 'syntax': 1}
+  v8 [300/500] statuses={'ok': 296, 'py_error': 2, 'syntax': 1, 'columns': 1}
+  v8 [400/500] statuses={'ok': 392, 'py_error': 2, 'syntax': 1, 'columns': 2, 'rows': 3}
+  v8 [500/500] statuses={'ok': 487, 'py_error': 3, 'syntax': 1, 'columns': 4, 'rows': 5}
+Verifying 600 classic predictions from pool.jsonl...
+  classic [100/600] statuses={'ok': 99, 'py_error': 1}
+  classic [200/600] statuses={'ok': 198, 'py_error': 2}
+  classic [300/600] statuses={'ok': 297, 'py_error': 3}
+  classic [400/600] statuses={'ok': 396, 'py_error': 3, 'rows': 1}
+  classic [500/600] statuses={'ok': 495, 'py_error': 4, 'rows': 1}
+  classic [600/600] statuses={'ok': 595, 'py_error': 4, 'rows': 1}
+
+=== ORPO DATA SUMMARY ===
+{
+  "r5_verify": {},
+  "r6_verify": {},
+  "classic_verify": {
+    "ok": 595,
+    "py_error": 4,
+    "rows": 1
+  },
+  "synth_verify": {
+    "ok": 485,
+    "rows": 4,
+    "py_error": 10,
+    "columns": 1
+  },
+  "v8_verify": {
+    "ok": 487,
+    "py_error": 3,
+    "syntax": 1,
+    "columns": 4,
+    "rows": 5
+  },
+  "pref_raw_pairs": 32,
+  "pref_train": 28,
+  "pref_valid": 4,
+  "pref_by_family": {
+    "complex_v16": {
+      "raw": 9,
+      "train": 8,
+      "valid": 1
+    },
+    "complex_v8": {
+      "raw": 7,
+      "train": 6,
+      "valid": 1
+    },
+    "complex_v9": {
+      "raw": 6,
+      "train": 5,
+      "valid": 1
+    },
+    "schema_v15": {
+      "raw": 6,
+      "train": 5,
+      "valid": 1
+    },
+    "sql2pyspark-mlx": {
+      "raw": 1,
+      "train": 1,
+      "valid": 0
+    },
+    "targeted_v12": {
+      "raw": 3,
+      "train": 3,
+      "valid": 0
+    }
+  },
+  "replay": {
+    "q9i_too_long": 52,
+    "ok_q9i": 1800,
+    "v15_too_long": 2,
+    "ok_v15": 1000,
+    "v16_too_long": 162,
+    "ok_v16": 1000,
+    "v8_too_long": 72,
+    "ok_v8": 800,
+    "ok_v13": 400
+  },
+  "replay_total": 5000
+}
